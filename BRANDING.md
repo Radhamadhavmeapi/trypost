@@ -78,4 +78,4 @@ Checked against upstream `main` before treating as flaky. Re-run once; only fix 
 |---|---|---|---|
 | `ChangelogTest > a browser Back between two entries of the same page closes the modal too` | Fails 1 of last 6 runs | Failed every run | Race in the test (copied `history.state` before Inertia wrote it); fixed with one wait, see above. |
 | `CalendarDragAndDropTest > two drops in a row both land` | Not seen failing in the last 10 runs | Failed once (a0ec1ee); earlier runs passed | Two back-to-back synthetic drags; re-run pending. Recheck in the pre-deploy full run. |
-| `Feature/Admin/UserControllerTest > the search matches a user…` (backend) | Not part of our changes (admin user search) | Failed once on MySQL (earlier) and once on PostgreSQL (7695e832) | Order/match of random factory names; re-run once. |
+| `Feature/Admin/UserControllerTest > the search matches a user…` (backend) | Not part of our changes (admin user search) | Failed 3 times (MySQL, PostgreSQL, MySQL at 85c720dc); passes on re-run | Likely the "a lone zero" case: it searches for "0" and the admin's email is random fake data, which sometimes contains a 0. Upstream test; not changed by us. |
