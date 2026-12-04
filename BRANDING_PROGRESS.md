@@ -50,7 +50,15 @@ Branch `aiwazz`; upstream = https://github.com/trypostit/trypost. Every changed 
 - [ ] First green build
 
 ## Phase 6: Deploy
-- [ ] Before snapshot, backup, disk check, pull, switch tag, migrate, health checks, rollback plan
+User decisions (2026-12-04): no disk upgrade; make room safely; **stop line is now 2 GB free** (was 3 GB).
+- [ ] Before snapshot (disk, RAM, containers, image tag **and digest** of the running TryPost image; AiWazz URLs return 200)
+- [ ] Backup `/opt/aiwazz-video/trypost/` (compose, env, overrides) + Postgres dump to `/root/backups/<date>-branding/`
+- [ ] Free space, Docker first: `docker builder prune`, remove dangling images
+- [ ] Free space outside Docker, **list items + sizes and get the user's OK first**: `apt-get clean`, journald vacuum to 200 MB, rotated/compressed logs older than 7 days in `/var/log` and `/www/wwwlogs`, aaPanel temp/backup files only if clearly temporary. Never AiWazz data.
+- [ ] Rollback = re-pull the recorded old tag/digest from the registry; the old local image may be removed before the pull if space needs it. Note: Docker won't remove an image a running container uses, so that path means stopping TryPost briefly (short downtime) before the pull.
+- [ ] Stop and tell the user if free space would drop under 2 GB at any point
+- [ ] Pull `:<sha>`, point compose at it, keep overrides, APP_NAME, Reverb, migrate, caches, health checks; roll back at once on failure
+- [ ] After: report disk free + RAM; aiwazz.in, login.aiwazz.in, 127.0.0.1:8100 return 200; /legal/* serve their text
 - [ ] `scripts/update-aiwazz-publish.sh`
 
 ## Open items / blockers
