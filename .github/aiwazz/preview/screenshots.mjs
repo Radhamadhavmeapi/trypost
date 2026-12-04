@@ -33,7 +33,7 @@ const PAGES = [
         path: '/legal/data-deletion',
         guest: true,
     },
-    { name: '02-dashboard', path: '/' },
+    { name: '02-dashboard', path: '/dashboard' },
     { name: '03-calendar-week', path: '/schedule/calendar/week' },
     { name: '04-calendar-month', path: '/schedule/calendar/month' },
     { name: '05-queue', path: '/schedule' },
