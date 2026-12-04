@@ -21,6 +21,7 @@ import { Button } from '@/components/ui/button';
 import { useConnectChannelDialog } from '@/composables/app/useConnectChannelDialog';
 import { openPostComposer } from '@/composables/app/useGlobalPostComposer';
 import { useWorkspaceAbilities } from '@/composables/app/useWorkspaceAbilities';
+import { getPlatformLabel } from '@/composables/usePlatformLogo';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { channelName, type SidebarChannel } from '@/types/app/channel';
 
@@ -263,7 +264,7 @@ const statusTone = (status: string): string =>
             </div>
 
             <section
-                class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+                class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4"
                 data-testid="aiwazz-dashboard-kpis"
             >
                 <article
@@ -303,7 +304,7 @@ const statusTone = (status: string): string =>
                             v-if="kpi.points && kpi.stroke"
                             viewBox="0 0 100 32"
                             preserveAspectRatio="none"
-                            class="h-9 w-24 shrink-0 overflow-visible"
+                            class="h-9 w-14 shrink-0 overflow-visible sm:w-24"
                             aria-hidden="true"
                         >
                             <polyline
@@ -342,6 +343,7 @@ const statusTone = (status: string): string =>
                             v-for="point in series.published"
                             :key="point.date"
                             class="group relative flex h-full flex-1 items-end"
+                            :title="`${formatDay(point.date)}: ${point.count}`"
                         >
                             <div
                                 class="w-full rounded-t-[3px] transition-[filter]"
@@ -354,11 +356,6 @@ const statusTone = (status: string): string =>
                                     height: `${Math.max(point.count ? 6 : 2, (point.count / chartMax) * 100)}%`,
                                 }"
                             />
-                            <span
-                                class="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2 rounded-md bg-foreground px-1.5 py-0.5 text-[11px] whitespace-nowrap text-background opacity-0 group-hover:opacity-100"
-                                >{{ formatDay(point.date) }} ·
-                                {{ point.count }}</span
-                            >
                         </div>
                     </div>
                     <div
@@ -414,7 +411,8 @@ const statusTone = (status: string): string =>
                                             ? 'text-warning'
                                             : 'text-subtle-foreground'
                                     "
-                                    >{{
+                                    >{{ getPlatformLabel(channel.platform) }} ·
+                                    {{
                                         channel.status &&
                                         channel.status !== 'connected'
                                             ? $t('aiwazz.needs_reconnect')
@@ -487,7 +485,10 @@ const statusTone = (status: string): string =>
                         >
                             <ChannelAvatar
                                 :platform="post.platform ?? ''"
-                                :name="post.channel ?? ''"
+                                :name="
+                                    post.channel ??
+                                    getPlatformLabel(post.platform ?? '')
+                                "
                                 :src="post.avatar"
                                 :size="32"
                                 ring="card"
@@ -499,8 +500,17 @@ const statusTone = (status: string): string =>
                                 <p
                                     class="mt-0.5 truncate text-xs text-subtle-foreground"
                                 >
-                                    {{ post.channel }} ·
-                                    {{ formatAt(post.at) }}
+                                    {{
+                                        [
+                                            post.channel,
+                                            getPlatformLabel(
+                                                post.platform ?? '',
+                                            ),
+                                            formatAt(post.at),
+                                        ]
+                                            .filter(Boolean)
+                                            .join(' · ')
+                                    }}
                                 </p>
                             </div>
                             <span
