@@ -95,6 +95,8 @@ User decisions (2026-12-04): no disk upgrade; make room safely; **stop line is n
 - [ ] Server env `APP_URL=https://publish.aiwazz.in` (check without printing other values), then `/legal/privacy`, `/legal/terms`, `/legal/data-deletion` show "publish.aiwazz.in" and no "localhost".
 - [ ] After login the app lands on `/dashboard`; `/` redirects there.
 
-### Phase 4 batch 3 (in progress)
+### Phase 4 batch 3 (done)
 - [x] Screenshot review fixes: sidebar footer wrap, single auth footer block, IG/FB/YT panel rows, legal pages use APP_URL, dashboard is home
 - [x] MCP authorise screen, page header style
+- [x] Reviewed screenshots of calendar, queue, composer, channels, insights, settings, API keys, MCP authorise in light/dark, desktop/mobile: all sit cleanly in the new shell; no per-page overrides needed
+- [ ] Phase 5: `AIWAZZ_REVERB_APP_KEY` secret not set yet; image job skips the build until it is
