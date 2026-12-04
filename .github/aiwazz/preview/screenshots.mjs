@@ -1,8 +1,9 @@
 // AiWazz Publish preview: screenshot the key pages in light + dark mode at
 // desktop and mobile widths. Usage: node screenshots.mjs <outDir> <seed.json>
-import { chromium } from 'playwright';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash, randomBytes } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+import { chromium } from 'playwright';
 
 const BASE = process.env.PREVIEW_URL ?? 'http://localhost:8000';
 const PASSWORD = process.env.DEMO_PASSWORD ?? 'preview-password';
@@ -39,7 +40,14 @@ const PAGES = [
 
 const VIEWPORTS = [
     { name: 'desktop', width: 1440, height: 900, deviceScaleFactor: 1 },
-    { name: 'mobile', width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+    {
+        name: 'mobile',
+        width: 390,
+        height: 844,
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true,
+    },
 ];
 const THEMES = ['light', 'dark'];
 
@@ -79,22 +87,41 @@ for (const vp of VIEWPORTS) {
                     await page.getByTestId('login-email').fill(seed.email);
                     await page.getByTestId('login-password').fill(PASSWORD);
                     await Promise.all([
-                        page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 20000 }),
+                        page.waitForURL(
+                            (u) => !u.pathname.startsWith('/login'),
+                            { timeout: 20000 },
+                        ),
                         page.getByTestId('login-submit').click(),
                     ]);
                     loggedIn = true;
                 }
-                const res = await page.goto(`${BASE}${p.path}`, { waitUntil: 'load', timeout: 30000 });
+                const res = await page.goto(`${BASE}${p.path}`, {
+                    waitUntil: 'load',
+                    timeout: 30000,
+                });
                 const status = res?.status() ?? 0;
                 if (p.guest && theme === 'dark') {
                     // Guests have no saved theme; force dark to check dark styles.
-                    await page.evaluate(() => document.documentElement.classList.add('dark'));
+                    await page.evaluate(() =>
+                        document.documentElement.classList.add('dark'),
+                    );
                 }
                 await settle(page);
-                await page.screenshot({ path: `${outDir}/${file}`, fullPage: true });
-                shots.push({ page: p.name, theme, viewport: vp.name, file, url: page.url().replace(BASE, '') });
+                await page.screenshot({
+                    path: `${outDir}/${file}`,
+                    fullPage: true,
+                });
+                shots.push({
+                    page: p.name,
+                    theme,
+                    viewport: vp.name,
+                    file,
+                    url: page.url().replace(BASE, ''),
+                });
                 if (status >= 500 || errors.length) {
-                    failures.push(`${file}: HTTP ${status}${errors.length ? `, JS errors: ${errors.join(' | ')}` : ''}`);
+                    failures.push(
+                        `${file}: HTTP ${status}${errors.length ? `, JS errors: ${errors.join(' | ')}` : ''}`,
+                    );
                 }
             } catch (e) {
                 failures.push(`${file}: ${e.message.split('\n')[0]}`);
@@ -105,7 +132,10 @@ for (const vp of VIEWPORTS) {
 }
 await browser.close();
 
-writeFileSync(`${outDir}/manifest.json`, JSON.stringify({ shots, failures }, null, 2));
+writeFileSync(
+    `${outDir}/manifest.json`,
+    JSON.stringify({ shots, failures }, null, 2),
+);
 console.log(`Captured ${shots.length} screenshots.`);
 if (failures.length) {
     console.error(`Problems:\n- ${failures.join('\n- ')}`);

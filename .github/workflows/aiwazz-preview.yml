@@ -19,11 +19,24 @@ permissions:
   contents: read
 
 jobs:
+  # Upstream's own lint.yml runs the linters in fix mode and never fails, and
+  # upstream main does not pass them in check mode (hundreds of files). So we
+  # gate on what we own: every file changed or added versus upstream main
+  # must pass Pint, Prettier and ESLint in check mode.
   lint:
-    name: Lint (check only)
+    name: Lint our changes (check only)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Files changed versus upstream
+        run: |
+          git fetch -q --no-tags https://github.com/trypostit/trypost main:refs/remotes/upstream/main
+          BASE=$(git merge-base HEAD upstream/main)
+          git diff --name-only --diff-filter=ACMR "$BASE" HEAD > "$RUNNER_TEMP/changed.txt"
+          echo "Changed versus upstream ($(wc -l < "$RUNNER_TEMP/changed.txt") files):"; cat "$RUNNER_TEMP/changed.txt"
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -40,13 +53,22 @@ jobs:
           npm ci --no-audit --no-fund
 
       - name: Pint
-        run: vendor/bin/pint --test
+        run: |
+          mapfile -t files < <(grep -E '\.php$' "$RUNNER_TEMP/changed.txt" | grep -vE '\.blade\.php$' || true)
+          if [ ${#files[@]} -eq 0 ]; then echo "No PHP changes"; exit 0; fi
+          vendor/bin/pint --test "${files[@]}"
 
       - name: Prettier
-        run: npm run format:check
+        run: |
+          mapfile -t files < <(grep -E '\.(ts|js|mjs|vue|css|json)$' "$RUNNER_TEMP/changed.txt" | grep -vE '^(public|resources/views/mail)/|package-lock\.json$' || true)
+          if [ ${#files[@]} -eq 0 ]; then echo "No front-end changes"; exit 0; fi
+          npx prettier --check "${files[@]}"
 
       - name: ESLint
-        run: npx eslint .
+        run: |
+          mapfile -t files < <(grep -E '\.(ts|js|mjs|vue)$' "$RUNNER_TEMP/changed.txt" | grep -vE '^(public|resources/js/components/ui)/' || true)
+          if [ ${#files[@]} -eq 0 ]; then echo "No script changes"; exit 0; fi
+          npx eslint "${files[@]}"
 
   tests:
     name: Upstream tests
