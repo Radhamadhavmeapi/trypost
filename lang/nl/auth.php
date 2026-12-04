@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'Kan je e-mailadres niet ophalen van GitHub. Maak je GitHub-e-mailadres openbaar of verleen de e-mailscope en probeer het opnieuw.',
 
     'login' => [
-        'title' => 'Inloggen bij AiWazz Publish',
+        'title' => 'Inloggen bij AiWazz',
         'page_title' => 'Inloggen',
         'email' => 'E-mailadres',
         'password' => 'Wachtwoord',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'Maak een AiWazz Publish-account',
+        'title' => 'Maak een AiWazz-account',
         'page_title' => 'Registreren',
         'name' => 'Naam',
         'name_placeholder' => 'Volledige naam',

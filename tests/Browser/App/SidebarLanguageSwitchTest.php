@@ -177,12 +177,12 @@ test('the user menu has a help and support submenu with the support links', func
     $page = visit(route('app.calendar'));
     waitFor($page, '@sidebar-workspace-menu');
 
-    openSidebarSubmenu($page, '@sidebar-support-trigger', '@sidebar-support-help-center');
+    openSidebarSubmenu($page, '@sidebar-support-trigger', '@sidebar-support-whatsapp');
 
     $links = [
         'links' => array_merge(...array_map(
             fn (string $key) => elementsMap($page, "@sidebar-support-{$key}", "element.getAttribute('href')"),
-            ['help-center', 'discord', 'feature-requests', 'github'],
+            ['whatsapp', 'email', 'github'],
         )),
         'chat' => elementsMap($page, '@sidebar-support-chat', 'true') !== [],
         'status' => elementsMap($page, '@sidebar-support-status iframe', "element.getAttribute('src')")[0] ?? null,
@@ -197,11 +197,11 @@ test('the user menu has a help and support submenu with the support links', func
         ->and($links['chat'])->toBe(! $selfHosted)
         ->and($links['status'])->toBe($selfHosted ? null : 'https://status.trypost.it/badge?theme=light')
         ->and($links['statusColorScheme'])->toBe($selfHosted ? null : 'light')
+        // AiWazz: support is WhatsApp + email; community is the fork's source code.
         ->and($links['links'])->toBe([
-            'https://docs.trypost.it',
-            'https://trypost.it/discord',
-            'https://github.com/orgs/trypostit/discussions/categories/feature-requests',
-            'https://github.com/trypostit',
+            'https://wa.me/919167696213',
+            'mailto:radhamadhavwebstore@gmail.com',
+            'https://github.com/Radhamadhavmeapi/trypost',
         ]);
 
     $page->assertNoJavaScriptErrors();

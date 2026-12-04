@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'GitHub에서 이메일을 가져올 수 없습니다. GitHub 이메일을 공개로 설정하거나 이메일 권한을 부여한 후 다시 시도하세요.',
 
     'login' => [
-        'title' => 'AiWazz Publish에 로그인',
+        'title' => 'AiWazz에 로그인',
         'page_title' => '로그인',
         'email' => '이메일 주소',
         'password' => '비밀번호',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'AiWazz Publish 계정 만들기',
+        'title' => 'AiWazz 계정 만들기',
         'page_title' => '회원가입',
         'name' => '이름',
         'name_placeholder' => '전체 이름',

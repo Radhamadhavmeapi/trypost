@@ -133,7 +133,7 @@ return [
         'heading' => '投稿が公開されました',
         'body' => 'ワークスペース :workspace の投稿が正常に公開されました。',
         'button' => 'SNSで投稿を見る',
-        'open_in_app' => 'AiWazz Publishで開く',
+        'open_in_app' => 'AiWazzで開く',
     ],
 
     'webhook_paused' => [

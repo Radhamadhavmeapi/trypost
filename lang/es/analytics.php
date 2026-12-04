@@ -477,7 +477,7 @@ return [
         'button' => 'Ver racha',
         'title' => '{1} Racha de :count semana|[0,*] Racha de :count semanas',
         'top' => 'Top :percent%',
-        'rank_tooltip' => 'Comparado con otros usuarios de AiWazz Publish',
+        'rank_tooltip' => 'Comparado con otros usuarios de AiWazz',
         'keep_going' => '¡Buen trabajo! Programa una publicación para la próxima semana y mantén la racha.',
         'post_this_week' => 'Aún no has publicado esta semana. Programa una publicación para mantener tu racha.',
         'schedule' => 'Programar publicación',

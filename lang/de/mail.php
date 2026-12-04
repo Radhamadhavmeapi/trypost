@@ -133,7 +133,7 @@ return [
         'heading' => 'Dein Beitrag wurde veröffentlicht',
         'body' => 'Dein Beitrag im Workspace :workspace wurde erfolgreich veröffentlicht.',
         'button' => 'Im Netzwerk ansehen',
-        'open_in_app' => 'In AiWazz Publish öffnen',
+        'open_in_app' => 'In AiWazz öffnen',
     ],
 
     'webhook_paused' => [

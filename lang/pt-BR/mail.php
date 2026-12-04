@@ -133,7 +133,7 @@ return [
         'heading' => 'Sua publicação foi ao ar',
         'body' => 'Sua publicação na área de trabalho :workspace foi publicada com sucesso.',
         'button' => 'Ver na rede social',
-        'open_in_app' => 'Abrir no AiWazz Publish',
+        'open_in_app' => 'Abrir no AiWazz',
     ],
 
     'webhook_paused' => [

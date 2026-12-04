@@ -50,7 +50,7 @@ return [
             'calendar_tooltip' => 'Sieh alle geplanten und veröffentlichten Posts an einem Ort, nach Monat oder Woche.',
             'ai' => 'KI-Schreibassistent',
             'ai_tooltip' => 'Schreibe und überarbeite deine Posts mit KI und passe den Ton an – in deiner Sprache.',
-            'mcp' => 'AiWazz Publish in Claude oder ChatGPT nutzen',
+            'mcp' => 'AiWazz in Claude oder ChatGPT nutzen',
             'mcp_tooltip' => 'Verbinde Claude, ChatGPT oder eine andere KI. Lass sie Posts erstellen und planen, deine Warteschlange füllen, Ideen ordnen und dein Wachstum zeigen.',
             'repurpose' => 'Automatisches Video-Reposting',
             'repurpose_tooltip' => 'Ein Video auf Instagram gepostet? AiWazz Publish veröffentlicht es automatisch erneut auf TikTok, YouTube, Facebook und deinen anderen Netzwerken.',

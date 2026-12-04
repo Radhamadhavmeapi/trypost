@@ -133,7 +133,7 @@ return [
         'heading' => '게시물이 발행되었습니다',
         'body' => '워크스페이스 :workspace의 게시물이 정상적으로 발행되었습니다.',
         'button' => '소셜 미디어에서 보기',
-        'open_in_app' => 'AiWazz Publish에서 열기',
+        'open_in_app' => 'AiWazz에서 열기',
     ],
 
     'webhook_paused' => [

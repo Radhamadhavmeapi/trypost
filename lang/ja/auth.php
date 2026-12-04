@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'GitHub からメールアドレスを取得できませんでした。GitHub のメールアドレスを公開するか、email スコープを許可してから、もう一度お試しください。',
 
     'login' => [
-        'title' => 'AiWazz Publish にログイン',
+        'title' => 'AiWazz にログイン',
         'page_title' => 'ログイン',
         'email' => 'メールアドレス',
         'password' => 'パスワード',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'AiWazz Publish アカウントを作成',
+        'title' => 'AiWazz アカウントを作成',
         'page_title' => '登録',
         'name' => '名前',
         'name_placeholder' => '氏名',

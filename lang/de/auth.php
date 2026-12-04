@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'Deine E-Mail-Adresse konnte nicht von GitHub abgerufen werden. Mache deine GitHub-E-Mail-Adresse öffentlich oder erteile die Berechtigung für den E-Mail-Zugriff und versuche es dann erneut.',
 
     'login' => [
-        'title' => 'Bei AiWazz Publish anmelden',
+        'title' => 'Bei AiWazz anmelden',
         'page_title' => 'Anmelden',
         'email' => 'E-Mail-Adresse',
         'password' => 'Passwort',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'AiWazz Publish-Konto erstellen',
+        'title' => 'AiWazz-Konto erstellen',
         'page_title' => 'Registrieren',
         'name' => 'Name',
         'name_placeholder' => 'Vollständiger Name',

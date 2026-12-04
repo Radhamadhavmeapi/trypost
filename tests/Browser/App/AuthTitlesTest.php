@@ -13,19 +13,19 @@ test('login shows the new title without a description and links to register', fu
     $page = visit(route('login'));
     waitFor($page, '@login-sign-up-link');
 
-    $page->assertSeeIn('@auth-title', 'Log in to AiWazz Publish')
+    $page->assertSeeIn('@auth-title', 'Log in to AiWazz')
         ->assertDontSee('Enter your email and password below to log in')
         ->click('@login-sign-up-link');
 
     waitFor($page, '@register-log-in-link');
 
-    $page->assertSeeIn('@auth-title', 'Create a AiWazz Publish account')
+    $page->assertSeeIn('@auth-title', 'Create an AiWazz account')
         ->assertDontSee('Create your account and start scheduling posts across every network.')
         ->click('@register-log-in-link');
 
     waitFor($page, '@login-sign-up-link');
 
-    $page->assertSeeIn('@auth-title', 'Log in to AiWazz Publish')->assertNoJavaScriptErrors();
+    $page->assertSeeIn('@auth-title', 'Log in to AiWazz')->assertNoJavaScriptErrors();
 });
 
 test('typing a password ticks each requirement', function () {

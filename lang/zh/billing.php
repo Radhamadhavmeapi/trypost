@@ -50,7 +50,7 @@ return [
             'calendar_tooltip' => '在一个地方按月或按周查看所有已排期和已发布的帖子。',
             'ai' => 'AI 写作助手',
             'ai_tooltip' => '用 AI 撰写、改写帖子并调整语气，支持你的语言。',
-            'mcp' => '在 Claude 或 ChatGPT 中使用 AiWazz Publish',
+            'mcp' => '在 Claude 或 ChatGPT 中使用 AiWazz',
             'mcp_tooltip' => '连接 Claude、ChatGPT 或其他 AI。让它创建和排期帖子、填充队列、整理点子，并展示你的增长。',
             'repurpose' => '视频自动转发',
             'repurpose_tooltip' => '在 Instagram 发了视频？AiWazz Publish 会自动把它转发到 TikTok、YouTube、Facebook 和你的其他平台。',

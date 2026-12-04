@@ -50,7 +50,7 @@ return [
             'calendar_tooltip' => 'Planlanan ve yayınlanan tüm gönderilerini tek yerde, aylık ya da haftalık gör.',
             'ai' => 'Yapay zekâ yazma asistanı',
             'ai_tooltip' => 'Gönderilerini yapay zekâyla yaz, yeniden yaz ve tonunu ayarla; kendi dilinde.',
-            'mcp' => 'AiWazz Publish’u Claude veya ChatGPT’den kullan',
+            'mcp' => 'AiWazz’u Claude veya ChatGPT’den kullan',
             'mcp_tooltip' => 'Claude, ChatGPT veya başka bir yapay zekâ bağla. Gönderi oluşturmasını ve planlamasını, sıranı doldurmasını, fikirleri düzenlemesini ve büyümeni göstermesini iste.',
             'repurpose' => 'Otomatik video yeniden paylaşımı',
             'repurpose_tooltip' => 'Instagram’da bir video mu paylaştın? AiWazz Publish onu otomatik olarak TikTok, YouTube, Facebook ve diğer ağlarında yeniden paylaşır.',

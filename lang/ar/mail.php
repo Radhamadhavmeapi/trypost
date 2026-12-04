@@ -133,7 +133,7 @@ return [
         'heading' => 'تم نشر منشورك',
         'body' => 'تم نشر منشورك في مساحة العمل :workspace بنجاح.',
         'button' => 'عرض على الشبكة',
-        'open_in_app' => 'فتح في AiWazz Publish',
+        'open_in_app' => 'فتح في AiWazz',
     ],
 
     'webhook_paused' => [

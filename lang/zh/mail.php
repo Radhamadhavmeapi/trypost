@@ -133,7 +133,7 @@ return [
         'heading' => '内容已发布',
         'body' => '工作区 :workspace 中的内容已成功发布。',
         'button' => '在社交平台查看',
-        'open_in_app' => '在 AiWazz Publish 中打开',
+        'open_in_app' => '在 AiWazz 中打开',
     ],
 
     'webhook_paused' => [

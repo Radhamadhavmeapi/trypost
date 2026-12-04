@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'Δεν ήταν δυνατή η ανάκτηση του email σας από το GitHub. Κάντε δημόσιο το email σας στο GitHub ή παραχωρήστε το scope email και δοκιμάστε ξανά.',
 
     'login' => [
-        'title' => 'Σύνδεση στο AiWazz Publish',
+        'title' => 'Σύνδεση στο AiWazz',
         'page_title' => 'Σύνδεση',
         'email' => 'Διεύθυνση email',
         'password' => 'Κωδικός πρόσβασης',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'Δημιουργία λογαριασμού AiWazz Publish',
+        'title' => 'Δημιουργία λογαριασμού AiWazz',
         'page_title' => 'Εγγραφή',
         'name' => 'Όνομα',
         'name_placeholder' => 'Ονοματεπώνυμο',

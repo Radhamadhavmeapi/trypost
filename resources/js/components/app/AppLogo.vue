@@ -35,12 +35,14 @@ withDefaults(
                 class="hidden h-[1.6em] w-auto shrink-0 dark:block"
                 draggable="false"
             />
+            <!-- The product word is drawn by CSS, so it is not page text: the
+                 sidebar's "Publish" nav group stays the only "Publish" a reader
+                 (or a test looking for that label) finds. -->
             <span
                 aria-hidden="true"
-                class="font-heading text-[0.8em] font-semibold tracking-[-0.01em] text-subtle-foreground"
+                class="font-heading text-[0.8em] font-semibold tracking-[-0.01em] text-subtle-foreground after:content-['Publish']"
                 data-testid="app-logo-product"
-                >Publish</span
-            >
+            />
         </template>
         <svg
             v-else

@@ -50,7 +50,7 @@ return [
             'calendar_tooltip' => 'Zie al je geplande en gepubliceerde posts op één plek, per maand of per week.',
             'ai' => 'AI-schrijfassistent',
             'ai_tooltip' => 'Schrijf en herschrijf je posts met AI en pas de toon aan, in jouw taal.',
-            'mcp' => 'Gebruik AiWazz Publish vanuit Claude of ChatGPT',
+            'mcp' => 'Gebruik AiWazz vanuit Claude of ChatGPT',
             'mcp_tooltip' => 'Koppel Claude, ChatGPT of een andere AI. Laat hem posts maken en plannen, je wachtrij vullen, ideeën ordenen en je groei tonen.',
             'repurpose' => 'Automatisch video\'s herposten',
             'repurpose_tooltip' => 'Een video op Instagram geplaatst? AiWazz Publish plaatst hem automatisch opnieuw op TikTok, YouTube, Facebook en je andere netwerken.',

@@ -133,7 +133,7 @@ return [
         'heading' => 'Gönderin paylaşıldı',
         'body' => ':workspace çalışma alanındaki gönderin başarıyla paylaşıldı.',
         'button' => 'Sosyal ağda görüntüle',
-        'open_in_app' => 'AiWazz Publish’ta aç',
+        'open_in_app' => 'AiWazz’ta aç',
     ],
 
     'webhook_paused' => [

@@ -133,7 +133,7 @@ return [
         'heading' => 'Votre publication est en ligne',
         'body' => 'Votre publication dans l’espace de travail :workspace a bien été publiée.',
         'button' => 'Voir sur le réseau',
-        'open_in_app' => 'Ouvrir dans AiWazz Publish',
+        'open_in_app' => 'Ouvrir dans AiWazz',
     ],
 
     'webhook_paused' => [

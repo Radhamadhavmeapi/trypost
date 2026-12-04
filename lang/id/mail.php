@@ -133,7 +133,7 @@ return [
         'heading' => 'Postinganmu sudah terbit',
         'body' => 'Postinganmu di workspace :workspace berhasil diterbitkan.',
         'button' => 'Lihat di media sosial',
-        'open_in_app' => 'Buka di AiWazz Publish',
+        'open_in_app' => 'Buka di AiWazz',
     ],
 
     'webhook_paused' => [

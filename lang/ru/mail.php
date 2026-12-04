@@ -133,7 +133,7 @@ return [
         'heading' => 'Ваш пост опубликован',
         'body' => 'Ваш пост в рабочем пространстве :workspace успешно опубликован.',
         'button' => 'Открыть в соцсети',
-        'open_in_app' => 'Открыть в AiWazz Publish',
+        'open_in_app' => 'Открыть в AiWazz',
     ],
 
     'webhook_paused' => [

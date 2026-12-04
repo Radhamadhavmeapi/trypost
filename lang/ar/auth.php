@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'تعذر جلب بريدك الإلكتروني من GitHub. اجعل بريدك على GitHub عامًا أو امنح نطاق الوصول إلى البريد، ثم حاول مرة أخرى.',
 
     'login' => [
-        'title' => 'تسجيل الدخول إلى AiWazz Publish',
+        'title' => 'تسجيل الدخول إلى AiWazz',
         'page_title' => 'تسجيل الدخول',
         'email' => 'البريد الإلكتروني',
         'password' => 'كلمة المرور',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'أنشئ حساب AiWazz Publish',
+        'title' => 'أنشئ حساب AiWazz',
         'page_title' => 'التسجيل',
         'name' => 'الاسم',
         'name_placeholder' => 'الاسم الكامل',

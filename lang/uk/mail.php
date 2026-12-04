@@ -133,7 +133,7 @@ return [
         'heading' => 'Ваш допис опубліковано',
         'body' => 'Ваш допис у робочому просторі :workspace успішно опубліковано.',
         'button' => 'Відкрити в соцмережі',
-        'open_in_app' => 'Відкрити в AiWazz Publish',
+        'open_in_app' => 'Відкрити в AiWazz',
     ],
 
     'webhook_paused' => [

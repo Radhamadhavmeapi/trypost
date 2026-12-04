@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => '无法从 GitHub 获取你的邮箱。请将你的 GitHub 邮箱设为公开，或授予邮箱权限后重试。',
 
     'login' => [
-        'title' => '登录 AiWazz Publish',
+        'title' => '登录 AiWazz',
         'page_title' => '登录',
         'email' => '邮箱地址',
         'password' => '密码',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => '创建 AiWazz Publish 账户',
+        'title' => '创建 AiWazz 账户',
         'page_title' => '注册',
         'name' => '姓名',
         'name_placeholder' => '全名',

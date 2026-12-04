@@ -133,7 +133,7 @@ return [
         'heading' => 'Η δημοσίευσή σας δημοσιεύτηκε',
         'body' => 'Η δημοσίευσή σας στον χώρο εργασίας :workspace ολοκληρώθηκε με επιτυχία.',
         'button' => 'Προβολή στο δίκτυο',
-        'open_in_app' => 'Άνοιγμα στο AiWazz Publish',
+        'open_in_app' => 'Άνοιγμα στο AiWazz',
     ],
 
     'webhook_paused' => [

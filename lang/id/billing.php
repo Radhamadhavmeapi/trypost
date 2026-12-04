@@ -50,7 +50,7 @@ return [
             'calendar_tooltip' => 'Lihat semua postingan yang terjadwal dan sudah terbit di satu tempat, per bulan atau per minggu.',
             'ai' => 'Asisten menulis AI',
             'ai_tooltip' => 'Tulis, tulis ulang, dan sesuaikan gaya bahasa postinganmu dengan AI, dalam bahasamu sendiri.',
-            'mcp' => 'Jalankan AiWazz Publish dari Claude atau ChatGPT',
+            'mcp' => 'Jalankan AiWazz dari Claude atau ChatGPT',
             'mcp_tooltip' => 'Hubungkan Claude, ChatGPT, atau AI lain. Minta AI membuat dan menjadwalkan postingan, mengisi antreanmu, merapikan ide, dan menunjukkan pertumbuhan akunmu.',
             'repurpose' => 'Posting ulang video otomatis',
             'repurpose_tooltip' => 'Baru posting video di Instagram? AiWazz Publish otomatis memposting ulang video itu ke TikTok, YouTube, Facebook, dan platform media sosialmu yang lain.',

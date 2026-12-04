@@ -762,11 +762,11 @@ html {
 /* AiWazz Publish: the brand gradient is a signature, used only on the main
  * "New" button, the active-nav bar, the logo (artwork) and the dashboard
  * greeting word. Don't use it anywhere else. */
-@utility bg-brand-gradient {
+@utility brand-gradient {
     background-image: var(--brand-gradient);
 }
 
-@utility text-brand-gradient {
+@utility brand-gradient-text {
     background-image: var(--brand-gradient);
     background-clip: text;
     -webkit-background-clip: text;

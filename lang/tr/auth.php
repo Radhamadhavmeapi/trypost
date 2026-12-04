@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'GitHub\'dan e-postanız alınamadı. GitHub e-postanızı herkese açık yapın veya e-posta iznini verin, ardından tekrar deneyin.',
 
     'login' => [
-        'title' => 'AiWazz Publish\'a giriş yapın',
+        'title' => 'AiWazz\'a giriş yapın',
         'page_title' => 'Giriş yap',
         'email' => 'E-posta adresi',
         'password' => 'Parola',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'AiWazz Publish hesabı oluşturun',
+        'title' => 'AiWazz hesabı oluşturun',
         'page_title' => 'Kayıt ol',
         'name' => 'Ad',
         'name_placeholder' => 'Ad soyad',

@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'Не вдалося отримати ваш email з GitHub. Зробіть email публічним або надайте доступ до email, потім спробуйте ще раз.',
 
     'login' => [
-        'title' => 'Вхід у AiWazz Publish',
+        'title' => 'Вхід у AiWazz',
         'page_title' => 'Вхід',
         'email' => 'Адреса email',
         'password' => 'Пароль',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'Створіть акаунт AiWazz Publish',
+        'title' => 'Створіть акаунт AiWazz',
         'page_title' => 'Реєстрація',
         'name' => 'Ім’я',
         'name_placeholder' => 'Повне ім’я',

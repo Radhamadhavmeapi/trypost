@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'Kami tidak bisa mengambil emailmu dari GitHub. Jadikan email GitHub-mu publik atau berikan izin akses email, lalu coba lagi.',
 
     'login' => [
-        'title' => 'Masuk ke AiWazz Publish',
+        'title' => 'Masuk ke AiWazz',
         'page_title' => 'Masuk',
         'email' => 'Alamat email',
         'password' => 'Kata sandi',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'Buat akun AiWazz Publish',
+        'title' => 'Buat akun AiWazz',
         'page_title' => 'Daftar',
         'name' => 'Nama',
         'name_placeholder' => 'Nama lengkap',

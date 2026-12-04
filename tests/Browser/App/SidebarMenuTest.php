@@ -275,6 +275,7 @@ test('the main sidebar navigation is ordered and the logo is the brand artwork w
                 images: logo.querySelectorAll('img').length,
                 visible: visible.length,
                 text: visible[0]?.textContent.trim(),
+                product: visible[0] ? getComputedStyle(visible[0].querySelector('[data-testid="app-logo-product"]'), '::after').content : null,
                 mark: visible[0]?.querySelector('svg') !== null,
             };
         })()
@@ -282,7 +283,8 @@ test('the main sidebar navigation is ordered and the logo is the brand artwork w
         // AiWazz: the logo is the brand-kit artwork (light + dark images) plus the product word.
         'images' => 2,
         'visible' => 1,
-        'text' => 'Publish',
+        'text' => '',
+        'product' => '"Publish"',
         'mark' => false,
     ])
         ->and($page->script("getComputedStyle(document.querySelector('[data-testid=\"sidebar-logo\"] [data-testid=\"app-logo-product\"]')).fontFamily"))->toContain('Poppins');

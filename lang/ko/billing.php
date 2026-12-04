@@ -50,7 +50,7 @@ return [
             'calendar_tooltip' => '예약된 게시물과 게시된 게시물을 한곳에서 월별 또는 주별로 확인하세요.',
             'ai' => 'AI 글쓰기 어시스턴트',
             'ai_tooltip' => 'AI로 게시물을 쓰고, 다시 쓰고, 톤을 조정하세요. 내 언어로요.',
-            'mcp' => 'Claude나 ChatGPT에서 AiWazz Publish 사용',
+            'mcp' => 'Claude나 ChatGPT에서 AiWazz 사용',
             'mcp_tooltip' => 'Claude, ChatGPT 또는 다른 AI를 연결하세요. 게시물 작성과 예약, 대기열 채우기, 아이디어 정리, 성장 확인을 요청할 수 있어요.',
             'repurpose' => '동영상 자동 재게시',
             'repurpose_tooltip' => 'Instagram에 동영상을 올렸나요? AiWazz Publish가 TikTok, YouTube, Facebook 등 다른 네트워크에 자동으로 재게시해요.',

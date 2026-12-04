@@ -133,7 +133,7 @@ return [
         'heading' => 'Tu publicación salió',
         'body' => 'Tu publicación en el espacio de trabajo :workspace se publicó correctamente.',
         'button' => 'Ver en la red social',
-        'open_in_app' => 'Abrir en AiWazz Publish',
+        'open_in_app' => 'Abrir en AiWazz',
     ],
 
     'webhook_paused' => [

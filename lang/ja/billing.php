@@ -50,7 +50,7 @@ return [
             'calendar_tooltip' => '予約済み・公開済みの投稿を、月表示や週表示でまとめて確認できます。',
             'ai' => 'AIライティングアシスタント',
             'ai_tooltip' => 'AIで投稿を作成・書き直し、トーンも調整。あなたの言語で使えます。',
-            'mcp' => 'ClaudeやChatGPTからAiWazz Publishを操作',
+            'mcp' => 'ClaudeやChatGPTからAiWazzを操作',
             'mcp_tooltip' => 'Claude、ChatGPT、その他のAIを接続。投稿の作成と予約、キューの補充、アイデアの整理、成長の確認を頼めます。',
             'repurpose' => '動画の自動再投稿',
             'repurpose_tooltip' => 'Instagramに動画を投稿しましたか？AiWazz PublishがTikTok、YouTube、Facebookなど他のSNSに自動で再投稿します。',

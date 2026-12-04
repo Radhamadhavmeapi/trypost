@@ -133,7 +133,7 @@ return [
         'heading' => 'Je post is gepubliceerd',
         'body' => 'Je post in de werkruimte :workspace is succesvol gepubliceerd.',
         'button' => 'Bekijk op social media',
-        'open_in_app' => 'Open in AiWazz Publish',
+        'open_in_app' => 'Open in AiWazz',
     ],
 
     'webhook_paused' => [

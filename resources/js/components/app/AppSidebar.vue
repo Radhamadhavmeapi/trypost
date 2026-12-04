@@ -157,7 +157,7 @@ const mainNavItems = computed<NavItem[]>(() => [
                             <DropdownMenu>
                                 <DropdownMenuTrigger as-child>
                                     <Button
-                                        class="relative h-9 w-full justify-center gap-1.5 rounded-lg bg-primary-strong bg-brand-gradient font-medium text-primary-strong-foreground shadow-xs hover:bg-primary-text-hover hover:brightness-110 data-[state=open]:bg-primary-text-hover data-[state=open]:brightness-110 dark:hover:bg-primary dark:data-[state=open]:bg-primary group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:px-0"
+                                        class="relative h-9 w-full justify-center gap-1.5 rounded-lg bg-primary-strong brand-gradient font-medium text-primary-strong-foreground shadow-xs hover:bg-primary-text-hover hover:brightness-110 data-[state=open]:bg-primary-text-hover data-[state=open]:brightness-110 dark:hover:bg-primary dark:data-[state=open]:bg-primary group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:px-0"
                                         :aria-label="$t('sidebar.new')"
                                         data-testid="sidebar-new"
                                     >
