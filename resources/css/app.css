@@ -13,7 +13,7 @@
  * Source: brand/brand.json, from the AiWazz Brand Kit v1.0. Variable NAMES are
  * upstream's; only values changed, so components keep working and upstream
  * merges stay small. Roles kept from upstream:
- *   --primary         soft brand tint (highlights, active rows; dark: button)
+ *   --primary         light: soft brand tint (highlights); dark: solid indigo button, white text
  *   --primary-strong  solid brand colour (light-mode primary button)
  * Royal Indigo #2D36DB = primary-strong / text / ring. Neutrals: cool slate
  * anchored on Cloud #F4F6FB, Slate #64748B, Midnight Navy #070D25; dark mode
@@ -21,6 +21,7 @@
 :root,
 [data-light-theme] {
     --background: #ffffff;
+    --canvas: #f4f6fb;
     --foreground: #111729;
     --card: #ffffff;
     --card-foreground: #111729;
@@ -127,6 +128,7 @@
 
 .dark {
     --background: #0a0a0b;
+    --canvas: #0a0a0b;
     --raised: #1c1e23;
     --foreground: #f4f6fb;
     --card: #17191e;
@@ -135,11 +137,11 @@
     --popover-foreground: #f4f6fb;
     --tooltip: #383a3f;
     --tooltip-foreground: #ffffff;
-    --primary: #8b93f5;
-    --primary-foreground: #0a0a0b;
-    --primary-hover: #a5acf8;
-    --primary-strong: #8b93f5;
-    --primary-strong-foreground: #0a0a0b;
+    --primary: #3b45e3;
+    --primary-foreground: #ffffff;
+    --primary-hover: #4f58eb;
+    --primary-strong: #3b45e3;
+    --primary-strong-foreground: #ffffff;
     --primary-subtle: #161a45;
     --primary-selected: #8b93f533;
     --secondary: #2c2e33;
@@ -242,6 +244,7 @@
 
 @theme inline {
     --color-background: var(--background);
+    --color-canvas: var(--canvas);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
     --color-card-foreground: var(--card-foreground);
@@ -754,4 +757,32 @@ html {
     @media (prefers-reduced-motion: no-preference) {
         animation: streak-sway 2.4s ease-in-out infinite;
     }
+}
+
+/* AiWazz Publish: the brand gradient is a signature, used only on the main
+ * "New" button, the active-nav bar, the logo (artwork) and the dashboard
+ * greeting word. Don't use it anywhere else. */
+@utility bg-brand-gradient {
+    background-image: var(--brand-gradient);
+}
+
+@utility text-brand-gradient {
+    background-image: var(--brand-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+[data-sidebar='menu-button'][data-active='true'] {
+    position: relative;
+}
+
+[data-sidebar='menu-button'][data-active='true']::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.375rem;
+    inset-inline-start: 0;
+    width: 3px;
+    border-radius: 9999px;
+    background-image: var(--brand-gradient);
 }

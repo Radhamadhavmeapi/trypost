@@ -33,5 +33,8 @@
         <env name="FILESYSTEM_DISK" value="local"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <!-- AiWazz: off in AiWazz Publish, on for the upstream tests. -->
+        <env name="CHANGELOG_ENABLED" value="true"/>
+        <env name="MCP_PROMPT_ENABLED" value="true"/>
     </php>
 </phpunit>

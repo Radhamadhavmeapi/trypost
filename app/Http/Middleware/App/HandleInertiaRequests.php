@@ -176,6 +176,10 @@ class HandleInertiaRequests extends Middleware
      */
     private function mcpPrompt(?User $user): ?array
     {
+        if (! config('trypost.mcp_prompt.enabled')) {
+            return null; // AiWazz: the prompt is hidden.
+        }
+
         $workspace = $user?->currentWorkspace;
 
         if (blank($workspace) || $workspace->account?->hasAppAccess() !== true) {

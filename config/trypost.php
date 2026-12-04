@@ -33,7 +33,8 @@ return [
     */
 
     'changelog' => [
-        'enabled' => (bool) env('CHANGELOG_ENABLED', true),
+        // AiWazz: off unless asked for (TryPost's own release notes).
+        'enabled' => (bool) env('CHANGELOG_ENABLED', false),
         'path' => resource_path('changelog'),
     ],
 
@@ -50,6 +51,20 @@ return [
 
     'tours' => [
         'enabled' => (bool) env('TOURS_ENABLED', true),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | "Connect an AI" prompt (AiWazz)
+    |--------------------------------------------------------------------------
+    |
+    | The card that invites a user to connect an AI over MCP. AiWazz Publish
+    | hides it; the upstream tests turn it back on (phpunit.xml).
+    |
+    */
+
+    'mcp_prompt' => [
+        'enabled' => (bool) env('MCP_PROMPT_ENABLED', false),
     ],
 
     /*

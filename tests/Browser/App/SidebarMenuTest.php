@@ -244,7 +244,7 @@ test('workspaces without a logo use the brand colors in the workspace menu', fun
     $page->assertNoJavaScriptErrors();
 });
 
-test('the main sidebar navigation is ordered and the logo is the vector mark with the wordmark', function () {
+test('the main sidebar navigation is ordered and the logo is the brand artwork with the product word', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create([
         'user_id' => $user->id,
@@ -279,12 +279,13 @@ test('the main sidebar navigation is ordered and the logo is the vector mark wit
             };
         })()
     JS))->toMatchArray([
-        'images' => 0,
+        // AiWazz: the logo is the brand-kit artwork (light + dark images) plus the product word.
+        'images' => 2,
         'visible' => 1,
-        'text' => 'trypost.it',
-        'mark' => true,
+        'text' => 'Publish',
+        'mark' => false,
     ])
-        ->and($page->script("getComputedStyle(document.querySelector('[data-testid=\"sidebar-logo\"] [data-testid=\"app-logo\"]')).fontFamily"))->toContain('Roboto Slab');
+        ->and($page->script("getComputedStyle(document.querySelector('[data-testid=\"sidebar-logo\"] [data-testid=\"app-logo-product\"]')).fontFamily"))->toContain('Poppins');
 
     $page->assertNoJavaScriptErrors();
 });

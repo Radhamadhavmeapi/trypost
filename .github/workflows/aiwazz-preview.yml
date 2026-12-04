@@ -57,23 +57,20 @@ jobs:
           composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
           npm ci --no-audit --no-fund
 
-      - name: Pint
+      - name: Upstream copy (to tell our style issues from upstream's)
         run: |
-          mapfile -t files < <(grep -E '\.php$' "$RUNNER_TEMP/changed.txt" | grep -vE '\.blade\.php$' || true)
-          if [ ${#files[@]} -eq 0 ]; then echo "No PHP changes"; exit 0; fi
-          vendor/bin/pint --test "${files[@]}"
+          git worktree add -q "$RUNNER_TEMP/upstream" upstream/main
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/upstream/node_modules"
+          ln -s "$PWD/vendor" "$RUNNER_TEMP/upstream/vendor"
+
+      - name: Pint
+        run: .github/aiwazz/lint-changed.sh pint "$RUNNER_TEMP/changed.txt" "$RUNNER_TEMP/upstream"
 
       - name: Prettier
-        run: |
-          mapfile -t files < <(grep -E '\.(ts|js|mjs|vue|css|json)$' "$RUNNER_TEMP/changed.txt" | grep -vE '^(public|resources/views/mail)/|package-lock\.json$' || true)
-          if [ ${#files[@]} -eq 0 ]; then echo "No front-end changes"; exit 0; fi
-          npx prettier --check "${files[@]}"
+        run: .github/aiwazz/lint-changed.sh prettier "$RUNNER_TEMP/changed.txt" "$RUNNER_TEMP/upstream"
 
       - name: ESLint
-        run: |
-          mapfile -t files < <(grep -E '\.(ts|js|mjs|vue)$' "$RUNNER_TEMP/changed.txt" | grep -vE '^(public|resources/js/components/ui)/' || true)
-          if [ ${#files[@]} -eq 0 ]; then echo "No script changes"; exit 0; fi
-          npx eslint "${files[@]}"
+        run: .github/aiwazz/lint-changed.sh eslint "$RUNNER_TEMP/changed.txt" "$RUNNER_TEMP/upstream"
 
   tests:
     name: Upstream tests

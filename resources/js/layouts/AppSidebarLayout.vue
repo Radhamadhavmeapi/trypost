@@ -63,12 +63,12 @@ watch(isCompactViewport, (isCompact) => {
 </script>
 
 <template>
-    <SidebarProvider v-model:open="sidebarOpen" class="bg-sidebar">
+    <SidebarProvider v-model:open="sidebarOpen" class="bg-canvas">
         <slot name="sidebar">
             <AppSidebar />
         </slot>
         <SidebarInset
-            class="min-w-0 overflow-hidden max-md:bg-sidebar md:my-2 md:me-2 md:rounded-xl md:border md:border-border md:bg-card"
+            class="min-w-0 overflow-hidden max-md:bg-canvas md:my-2 md:ms-2 md:me-2 md:rounded-xl md:border md:border-border md:bg-card md:shadow-xs"
             data-testid="app-content-shell"
         >
             <ImpersonationBanner />

@@ -121,7 +121,7 @@ const mainNavItems = computed<NavItem[]>(() => [
 </script>
 
 <template>
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" class="md:border-e md:border-sidebar-border">
         <SidebarHeader
             class="flex-row items-center justify-between gap-3 px-4 pt-4 pb-0 group-data-[collapsible=icon]:px-2.5"
         >
@@ -156,7 +156,7 @@ const mainNavItems = computed<NavItem[]>(() => [
                             <DropdownMenu>
                                 <DropdownMenuTrigger as-child>
                                     <Button
-                                        class="relative h-9 w-full justify-center gap-1.5 rounded-lg bg-primary-strong font-medium text-primary-strong-foreground hover:bg-primary-text-hover data-[state=open]:bg-primary-text-hover dark:hover:bg-primary dark:data-[state=open]:bg-primary group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:px-0"
+                                        class="relative h-9 w-full justify-center gap-1.5 rounded-lg bg-primary-strong bg-brand-gradient font-medium text-primary-strong-foreground shadow-xs hover:bg-primary-text-hover hover:brightness-110 data-[state=open]:bg-primary-text-hover data-[state=open]:brightness-110 dark:hover:bg-primary dark:data-[state=open]:bg-primary group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:px-0"
                                         :aria-label="$t('sidebar.new')"
                                         data-testid="sidebar-new"
                                     >

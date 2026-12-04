@@ -18,7 +18,7 @@ import {
 } from '@/posthog';
 import { syncPreferences } from '@/preferences';
 
-const appName = import.meta.env.VITE_APP_NAME || 'TryPost.it';
+const appName = import.meta.env.VITE_APP_NAME || 'AiWazz Publish';
 
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
