@@ -163,7 +163,7 @@ test('signing in again after an interrupted impersonation clears its mark and hi
 
     $this->withSession([Impersonation::SESSION_KEY => $this->admin->id])
         ->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
-        ->assertRedirect(route('app.calendar'));
+        ->assertRedirect(route('aiwazz.dashboard')); // AiWazz: login lands on the dashboard
 
     $this->assertAuthenticatedAs($user);
     expect(session()->has(Impersonation::SESSION_KEY))->toBeFalse();
