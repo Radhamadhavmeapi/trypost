@@ -39,6 +39,7 @@ const workspaces = computed<Workspace[]>(
 
 /** The sidebar section the current page belongs to, by URL prefix. */
 const SECTIONS: [string, string][] = [
+    ['/dashboard', 'aiwazz.nav'],
     ['/create', 'sidebar.create'],
     ['/schedule', 'sidebar.groups.posts'],
     ['/posts', 'sidebar.groups.posts'],

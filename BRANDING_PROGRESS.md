@@ -42,7 +42,7 @@ Branch `aiwazz`; upstream = https://github.com/trypostit/trypost. Every changed 
 ## Phase 4: UI restyle
 - [ ] Tokens (light + dark), self-hosted fonts
 - [x] Batch 1: sidebar (workspace pill, uppercase labels, pill badges, gradient active bar) + top bar (toggle, breadcrumb, ⌘K search, theme, account). No usage meter / upgrade card: self-hosted has no plans or limits to show.
-- [ ] Dashboard/home
+- [x] Batch 2: dashboard at /dashboard (greeting, KPI sparklines, 30-day chart, channels, upcoming/recent, banners); read-only controller; 17-locale copy in lang/*/aiwazz.php
 - [ ] Shared components, auth split layout, MCP authorise screen
 - [ ] Key pages, responsive, dark mode
 - [ ] Local Docker run, seeded data, Playwright screenshots → `screenshots/`

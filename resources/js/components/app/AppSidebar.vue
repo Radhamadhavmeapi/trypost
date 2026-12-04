@@ -5,6 +5,7 @@ import {
     IconCalendarEvent,
     IconTrendingUp,
     IconFileText,
+    IconLayoutDashboard,
     IconLayoutGrid,
     IconPlus,
     IconRepeat,
@@ -48,6 +49,7 @@ import { useConnectChannelDialog } from '@/composables/app/useConnectChannelDial
 import { openPostComposer } from '@/composables/app/useGlobalPostComposer';
 import { usePublishView } from '@/composables/app/usePublishView';
 import { useWorkspaceAbilities } from '@/composables/app/useWorkspaceAbilities';
+import { dashboard as aiwazzDashboard } from '@/routes/aiwazz';
 import { insights } from '@/routes/app';
 import { index as ideasIndex, create as createIdea } from '@/routes/app/create/ideas';
 import { index as repurposes } from '@/routes/app/repurposes';
@@ -87,6 +89,12 @@ const scheduledPostsCount = computed(() =>
 );
 
 const mainNavItems = computed<NavItem[]>(() => [
+    // AiWazz: home dashboard
+    {
+        title: trans('aiwazz.nav'),
+        href: aiwazzDashboard.url(),
+        icon: IconLayoutDashboard,
+    },
     ...(canCreatePost.value
         ? [
               {
