@@ -15,12 +15,13 @@ Branch `aiwazz`; upstream = https://github.com/trypostit/trypost. Every changed 
 - [x] Screenshots → artifact and `aiwazz-screenshots` branch (baseline = first run, latest = each run)
 - [x] `aiwazz-image.yml`: GHCR build gated on a green preview
 - [x] Run 1 (20137c1): all upstream tests green; seed bug + strict-lint failures fixed in db2ca27
-- [ ] First green preview run (baseline = db2ca27, TryPost look)
+- [x] First green preview run (baseline = db2ca27, TryPost look)
 - Lint gate = files changed vs upstream only: upstream main itself fails Prettier (428 files) and ESLint import/order (415) in check mode.
 
 ## Phase 2: Design direction ⏳
 - [x] AiWazz tokens (light + dark) in `app.css`, self-hosted fonts (contrast-checked)
-- [ ] Preview screenshots of calendar/dashboard with the new tokens
+- [x] Preview screenshots with the new tokens (491d751): lint, backend tests, browser shards 1+3 and screenshots green
+- [ ] **Waiting for the user's OK on the direction**
 - [ ] **Wait for OK on direction**
 
 ## Phase 3: Branding
@@ -50,6 +51,8 @@ Branch `aiwazz`; upstream = https://github.com/trypostit/trypost. Every changed 
 - [ ] `scripts/update-aiwazz-publish.sh`
 
 ## Open items / blockers
+- Upstream browser tests are flaky on upstream main too (7 of 10 recent runs red). `ChangelogTest > a browser Back between two entries` fails upstream as well (run 47150167645). Re-run the failed job before treating a browser failure as ours.
+- Phase 3: login page shows TryPost customer testimonials and a G2 badge; remove or replace (not ours to show). MCP "connect an AI" prompt also shows over pages.
 - No local Docker by decision: all builds and previews run on GitHub Actions.
 - WhatsApp support: https://wa.me/919167696213 (Phase 3).
 - `AIWAZZ_REVERB_APP_KEY` repo secret not set yet (image workflow stops until it is).
