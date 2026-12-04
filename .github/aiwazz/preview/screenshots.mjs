@@ -26,6 +26,13 @@ const authorizeQuery = new URLSearchParams({
 
 const PAGES = [
     { name: '01-login', path: '/login', guest: true },
+    { name: '01a-legal-privacy', path: '/legal/privacy', guest: true },
+    { name: '01b-legal-terms', path: '/legal/terms', guest: true },
+    {
+        name: '01c-legal-data-deletion',
+        path: '/legal/data-deletion',
+        guest: true,
+    },
     { name: '02-dashboard', path: '/' },
     { name: '03-calendar-week', path: '/schedule/calendar/week' },
     { name: '04-calendar-month', path: '/schedule/calendar/month' },

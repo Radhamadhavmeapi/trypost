@@ -30,7 +30,8 @@ Branch `aiwazz`; upstream = https://github.com/trypostit/trypost. Every changed 
 - [x] Logos: sidebar (full + icon), auth, MCP authorise, emails (maizzle rebuilt), favicon set, share images
 - [x] Changelog/What's New off by default; Discord/community/docs links replaced; GTM/Affonso render nothing without ids (none set)
 - [x] Support links → WhatsApp https://wa.me/919167696213 + radhamadhavwebstore@gmail.com
-- [x] Footer: privacy, terms, data deletion (login.aiwazz.in/legal/*) + "Powered by open-source TryPost · Source code"
+- [x] Footer: privacy, terms, data deletion + "Powered by open-source TryPost · Source code"
+- [x] Real legal pages served by the app: /legal/privacy, /legal/terms, /legal/data-deletion (login.aiwazz.in/legal/* is only the voice app's empty shell, so not used). Data-deletion URL is the one to give Meta.
 - [x] Login: TryPost testimonials + G2 badge replaced by an AiWazz brand panel
 - [ ] Screenshots checked
 

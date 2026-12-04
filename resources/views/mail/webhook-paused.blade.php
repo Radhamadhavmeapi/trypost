@@ -104,6 +104,13 @@ $direction = Locale::tryFrom(app()->getLocale())?->direction() ?? 'ltr';
                   <a href="mailto:radhamadhavwebstore@gmail.com" style="color: #5a5a59; text-decoration: underline">radhamadhavwebstore@gmail.com</a>
                 </p>
                 <p style="margin: 12px 0 0">
+                  <a href="{{ config('trypost.legal.privacy_url') }}" target="_blank" style="color: #5a5a59; text-decoration: underline">Privacy</a>
+                  &nbsp;&middot;&nbsp;
+                  <a href="{{ config('trypost.legal.terms_url') }}" target="_blank" style="color: #5a5a59; text-decoration: underline">Terms</a>
+                  &nbsp;&middot;&nbsp;
+                  <a href="{{ config('trypost.legal.data_deletion_url') }}" target="_blank" style="color: #5a5a59; text-decoration: underline">Data deletion</a>
+                </p>
+                <p style="margin: 12px 0 0">
                   &copy; {{ date('Y') }} AiWazz &middot; Powered by open-source TryPost &middot;
                   <a href="https://github.com/Radhamadhavmeapi/trypost" target="_blank" style="color: #5a5a59; text-decoration: underline">Source code</a>
                 </p>

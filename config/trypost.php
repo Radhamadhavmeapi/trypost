@@ -79,10 +79,10 @@ return [
     */
 
     'legal' => [
-        // AiWazz: the legal pages live on login.aiwazz.in.
-        'terms_url' => ConfigEnvironment::baseUrl('LEGAL_TERMS_URL', 'https://login.aiwazz.in/legal/terms'),
-        'privacy_url' => ConfigEnvironment::baseUrl('LEGAL_PRIVACY_URL', 'https://login.aiwazz.in/legal/privacy'),
-        'data_deletion_url' => ConfigEnvironment::baseUrl('LEGAL_DATA_DELETION_URL', 'https://login.aiwazz.in/legal/data-deletion'),
+        // AiWazz: the legal pages are served by this app (routes/aiwazz.php).
+        'terms_url' => ConfigEnvironment::baseUrl('LEGAL_TERMS_URL', ConfigEnvironment::baseUrl('APP_URL', 'http://localhost').'/legal/terms'),
+        'privacy_url' => ConfigEnvironment::baseUrl('LEGAL_PRIVACY_URL', ConfigEnvironment::baseUrl('APP_URL', 'http://localhost').'/legal/privacy'),
+        'data_deletion_url' => ConfigEnvironment::baseUrl('LEGAL_DATA_DELETION_URL', ConfigEnvironment::baseUrl('APP_URL', 'http://localhost').'/legal/data-deletion'),
     ],
 
     /*
