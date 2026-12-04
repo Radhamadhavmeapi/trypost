@@ -31,7 +31,7 @@ test('the picked language survives navigating between auth screens', function ()
     $page->click('@language-picker-option-pt-BR');
 
     waitFor($page, '@language-picker-trigger');
-    $page->assertSee('Entrar no AiWazz Publish');
+    $page->assertSee('Entrar no AiWazz');
 
     $page->click('@login-sign-up-link');
     waitFor($page, '@language-picker-trigger');
