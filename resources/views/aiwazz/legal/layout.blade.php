@@ -36,11 +36,15 @@
             .legal-nav a[aria-current="page"] { background: var(--primary-subtle); color: var(--primary-text); font-weight: 600; }
             .legal-card { background: var(--card); border: 1px solid var(--border); border-radius: .875rem; padding: 2.5rem clamp(1.25rem, 4vw, 3rem); box-shadow: 0 1px 2px rgb(15 23 42 / .05); }
             .legal-card h1 { font-family: var(--font-heading); font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 .5rem; }
-            .legal-meta { color: var(--subtle-foreground); font-size: .875rem; margin: 0 0 2rem; }
+            .legal-card .legal-meta { color: var(--subtle-foreground); font-size: .875rem; margin: 0 0 2rem; }
             .legal-card h2 { font-family: var(--font-heading); font-size: 1.2rem; margin: 2.25rem 0 .75rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
             .legal-card h3 { font-size: 1rem; margin: 1.5rem 0 .5rem; }
             .legal-card p, .legal-card li { line-height: 1.7; font-size: .975rem; color: var(--foreground); }
-            .legal-card ul, .legal-card ol { padding-inline-start: 1.4rem; }
+            .legal-card p { margin: .75rem 0; }
+            .legal-card ul, .legal-card ol { padding-inline-start: 1.4rem; margin: .75rem 0; }
+            .legal-card ul { list-style: disc; }
+            .legal-card ol { list-style: decimal; }
+            .legal-card li::marker { color: var(--subtle-foreground); }
             .legal-card li { margin: .3rem 0; }
             .legal-card a { color: var(--primary-text); text-underline-offset: 3px; }
             .legal-card a:hover { color: var(--primary-text-hover); }
