@@ -4,7 +4,7 @@ name: AiWazz preview
 # production image, start it with Postgres + Redis, seed demo data and
 # screenshot the key pages (light/dark, desktop/mobile). Screenshots are
 # uploaded as an artifact and published to the `aiwazz-screenshots` branch.
-# The image publish workflow (aiwazz-image.yml) runs only after this passes.
+# The last job calls aiwazz-image.yml (push to GHCR) only after all of that passes.
 
 on:
   push:
@@ -178,3 +178,13 @@ jobs:
         run: |
           docker compose logs app | tail -n 300
           docker compose exec -T app sh -c 'tail -n 100 storage/logs/*.log' || true
+
+  image:
+    name: Publish image
+    needs: [lint, tests, screenshots]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/aiwazz'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/aiwazz-image.yml
+    secrets: inherit
