@@ -88,7 +88,7 @@ const kpis = computed(() => [
         points: props.series.scheduled,
         icon: IconCalendarTime,
         tone: 'text-primary-text bg-primary-subtle',
-        stroke: 'var(--primary)',
+        stroke: 'var(--primary-text)',
     },
     {
         key: 'published',
