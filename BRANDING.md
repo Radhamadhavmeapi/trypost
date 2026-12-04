@@ -52,3 +52,13 @@ Design tokens source: `brand/brand.json` in the AiWazz project folder (outside t
 | `lang/*/{auth,mail,analytics,billing}.php` (5 keys) | "AiWazz Publish" → "AiWazz" in `auth.login.title`, `auth.register.title`, `mail.*.open_in_app`, `analytics.posting_streak.rank_tooltip`, `billing.plans.features.mcp` | Upstream's SingleLineCopyTest caps these one-line labels; the full name overflows them. |
 | `tests/Browser/App/SidebarLanguageSwitchTest.php` | Expected support links → WhatsApp, email, fork source | Matches the new help menu. |
 | `tests/Browser/App/ChangelogTest.php` (+1 wait) | "Back between two entries" waits until Inertia has written its page into `history.state` before copying the entry | The test raced Inertia's async history write (fails on upstream main too, 1 in 6; every time on our build). Real Back navigation is unaffected. |
+| `.github/workflows/tests.yml` (input `browser`), `aiwazz-preview.yml` (`full_browser_suite`) | Pushes run lint, backend tests, legal-page check, screenshots; the upstream browser suite runs only from a manual "Run workflow" with `full_browser_suite` ticked | User's speed-up rule: full browser suite once, before the Phase 6 deploy. Upstream's own push/PR runs are unchanged (input defaults to true). |
+
+## Known-flaky upstream browser tests
+
+Checked against upstream `main` before treating as flaky. Re-run once; only fix failures our changes cause.
+
+| Test | Upstream main | Our branch | Status |
+|---|---|---|---|
+| `ChangelogTest > a browser Back between two entries of the same page closes the modal too` | Fails 1 of last 6 runs | Failed every run | Race in the test (copied `history.state` before Inertia wrote it); fixed with one wait, see above. |
+| `CalendarDragAndDropTest > two drops in a row both land` | Not seen failing in the last 10 runs | Failed once (a0ec1ee); earlier runs passed | Two back-to-back synthetic drags; re-run pending. Recheck in the pre-deploy full run. |

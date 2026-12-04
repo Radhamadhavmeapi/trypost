@@ -10,6 +10,11 @@ on:
   push:
     branches: [aiwazz]
   workflow_dispatch:
+    inputs:
+      full_browser_suite:
+        description: Also run the full upstream browser suite (once, before a deploy)
+        type: boolean
+        default: false
 
 concurrency:
   group: aiwazz-preview-${{ github.ref }}
@@ -75,6 +80,9 @@ jobs:
   tests:
     name: Upstream tests
     uses: ./.github/workflows/tests.yml
+    with:
+      # Every push: backend tests only. Browser suite: manual run before a deploy.
+      browser: ${{ github.event_name == 'workflow_dispatch' && inputs.full_browser_suite }}
 
   screenshots:
     name: Preview screenshots

@@ -35,6 +35,10 @@ Branch `aiwazz`; upstream = https://github.com/trypostit/trypost. Every changed 
 - [x] Login: TryPost testimonials + G2 badge replaced by an AiWazz brand panel
 - [ ] Screenshots checked
 
+## CI rule (user, 2026-12-04)
+- Every push: lint, backend tests, legal-page check, screenshots. Full browser suite once before Phase 6 (Actions → AiWazz preview → Run workflow → tick "full browser suite"); failures re-run once, then compared with upstream main; known-flaky list in BRANDING.md.
+- Phase 4 in batches: (1) shell + sidebar + top bar, (2) dashboard, (3) pages.
+
 ## Phase 4: UI restyle
 - [ ] Tokens (light + dark), self-hosted fonts
 - [ ] Sidebar + top bar to MsgCrm/MeAPI reference; ⌘K palette (already exists upstream, restyle)
