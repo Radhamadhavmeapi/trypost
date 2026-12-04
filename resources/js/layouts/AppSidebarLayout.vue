@@ -9,6 +9,7 @@ import { ref, watch } from 'vue';
 import AppHeader from '@/components/app/AppHeader.vue';
 import AppLogo from '@/components/app/AppLogo.vue';
 import AppSidebar from '@/components/app/AppSidebar.vue';
+import AppTopBar from '@/components/app/AppTopBar.vue';
 import ChangelogDialog from '@/components/app/changelog/ChangelogDialog.vue';
 import ConnectChannelDialog from '@/components/app/channels/ConnectChannelDialog.vue';
 import CommandPalette from '@/components/app/command-palette/CommandPalette.vue';
@@ -68,7 +69,7 @@ watch(isCompactViewport, (isCompact) => {
             <AppSidebar />
         </slot>
         <SidebarInset
-            class="min-w-0 overflow-hidden max-md:bg-canvas md:my-2 md:ms-2 md:me-2 md:rounded-xl md:border md:border-border md:bg-card md:shadow-xs"
+            class="min-w-0 overflow-hidden bg-canvas"
             data-testid="app-content-shell"
         >
             <ImpersonationBanner />
@@ -88,8 +89,9 @@ watch(isCompactViewport, (isCompact) => {
                     <AppLogo class="text-[19px]" />
                 </Link>
             </div>
+            <AppTopBar />
             <div
-                class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-card max-md:mx-2 max-md:rounded-t-xl max-md:border max-md:border-b-0 max-md:border-border"
+                class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-card max-md:mx-2 max-md:rounded-t-xl max-md:border max-md:border-b-0 max-md:border-border md:me-3 md:mb-3 md:ms-2 md:rounded-xl md:border md:border-border md:shadow-xs"
             >
                 <AppHeader v-if="$slots['header'] || $slots['header-actions']">
                     <template v-if="$slots['header']" #left>

@@ -16,6 +16,7 @@ import { computed, ref } from 'vue';
 import { index as postsIndex } from '@/actions/App/Http/Controllers/App/PostController';
 import AiwazzFooter from '@/components/app/AiwazzFooter.vue';
 import AppLogo from '@/components/app/AppLogo.vue';
+import SidebarWorkspacePill from '@/components/app/SidebarWorkspacePill.vue';
 import ChangelogCard from '@/components/app/changelog/ChangelogCard.vue';
 import InviteMemberDialog from '@/components/app/members/InviteMemberDialog.vue';
 import NavChannels from '@/components/app/NavChannels.vue';
@@ -145,6 +146,7 @@ const mainNavItems = computed<NavItem[]>(() => [
                 <PostingStreakBadge :streak="postingStreak" />
             </div>
         </SidebarHeader>
+        <SidebarWorkspacePill />
 
         <SidebarContent class="gap-0">
             <div
