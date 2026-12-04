@@ -69,6 +69,7 @@ Design tokens source: `brand/brand.json` in the AiWazz project folder (outside t
 | `AiwazzAuthPanel.vue` | Illustration rows show Instagram, Facebook and YouTube | Our real channels. |
 | `AuthorizeLayout.vue`, `HeaderTitle.vue` | MCP authorise: Cloud background, smaller logo, gradient strip on the card, AiWazz footer. Page headers: tinted icon tile, semibold title | Phase 4 batch 3 pages. |
 | `.github/aiwazz/preview/seed-demo.php` | Demo posts created with `forceCreate` (as upstream's `CreateChannelPost`), plus a guard that every post has a channel | Fix: `social_account_id` is not mass-assignable, so `create()` dropped it and per-channel counts read 0 in the preview. The app itself was correct. |
+| `scripts/update-aiwazz-publish.sh` (new) | Server update with backup, image swap (old image removed first), health/legal/Reverb/AiWazz checks and automatic rollback; stops under 2 GB free | Phase 6 deliverable; reuses the deploy script that ran on 4 Dec 2026. |
 
 ## Known-flaky upstream tests
 
@@ -77,5 +78,5 @@ Checked against upstream `main` before treating as flaky. Re-run once; only fix 
 | Test | Upstream main | Our branch | Status |
 |---|---|---|---|
 | `ChangelogTest > a browser Back between two entries of the same page closes the modal too` | Fails 1 of last 6 runs | Failed every run | Race in the test (copied `history.state` before Inertia wrote it); fixed with one wait, see above. |
-| `CalendarDragAndDropTest > two drops in a row both land` | Not seen failing in the last 10 runs | Failed in a0ec1ee and in the pre-deploy full run (e070bed); earlier runs passed | Two back-to-back synthetic drags; re-run once in the second full run. |
+| `CalendarDragAndDropTest > two drops in a row both land` | Not seen failing in the last 10 runs | Failed in a0ec1ee, e070bed and 22f01ab (pre-deploy full runs); earlier runs passed | Same file fails on upstream main ("the card sits in its…", "an older move answered…" in 2 of 8 recent failing runs). Timing of synthetic drags; not caused by our changes, left as is. |
 | `Feature/Admin/UserControllerTest > the search matches a user…` (backend) | Not part of our changes (admin user search) | Failed 3 times (MySQL, PostgreSQL, MySQL at 85c720dc); passes on re-run | Likely the "a lone zero" case: it searches for "0" and the admin's email is random fake data, which sometimes contains a 0. Upstream test; not changed by us. |

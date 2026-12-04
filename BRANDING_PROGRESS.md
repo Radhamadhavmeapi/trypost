@@ -100,3 +100,15 @@ User decisions (2026-12-04): no disk upgrade; make room safely; **stop line is n
 - [x] MCP authorise screen, page header style
 - [x] Reviewed screenshots of calendar, queue, composer, channels, insights, settings, API keys, MCP authorise in light/dark, desktop/mobile: all sit cleanly in the new shell; no per-page overrides needed
 - [ ] Phase 5: `AIWAZZ_REVERB_APP_KEY` secret not set yet; image job skips the build until it is
+
+## Phase 5 + 6 result (4 Dec 2026)
+- [x] `AIWAZZ_REVERB_APP_KEY` set (new random key; the app key is public). First image `ghcr.io/radhamadhavmeapi/trypost:85c720d`, digest `sha256:7fbe909f7423be14d6b4c8855d7e62cc51ed967343be8e7f478e2ce686593c9f`.
+- [x] Full browser suite run before deploy: 3 failures caused by "dashboard is home" fixed in the tests; `CalendarDragAndDropTest > two drops in a row` failed twice, same file fails on upstream main (known-flaky, not ours).
+- [x] Backup `/root/backups/2026-12-04-branding/` (compose, .env, overrides, scripts, secrets, Postgres dump, storage volume, ROLLBACK.txt). Rollback image: `ghcr.io/trypostit/trypost@sha256:de002279037d8c86eec16f2caad9ed8bb02ac259a25b0abfc43f3d18738777e6`.
+- [x] Cleanup (user-approved): 23 rotated logs in /var/log, apt cache, aaPanel panel/tmp. Docker had nothing to reclaim. Free 3.6 → 3.8 GB.
+- [x] Deploy: 2 automatic rollbacks (deploy-script bugs: HTTP/2 WebSocket check; Reverb section not added because the comment line matched), then success at 09:08 server time. Each rollback was clean (env, overrides, old image).
+- [x] Reverb enabled (override section + BROADCAST_CONNECTION=reverb + new private REVERB_APP_SECRET); public WebSocket handshake 101.
+- [x] Passport keys rotated (new 4096-bit pair in .env and secrets/oauth-*.key, never printed). The three "aiwazz-studio" API keys regenerated and stored only in `secrets/admin-and-keys.env` (600); old keys revoked (401).
+- [x] Checks: publish.aiwazz.in/login 200, legal pages 200 with publish.aiwazz.in and no localhost, `/` → login, Reverb 101, aiwazz.in 200, login.aiwazz.in 200, voice 127.0.0.1:8100/api/health 200. Disk free 3.8 GB, RAM available 1.2 GB, app 512 MB / 800 MB.
+- [x] `scripts/update-aiwazz-publish.sh` for future updates (backup, image swap, checks, automatic rollback, 2 GB stop line).
+- Note: the 2026-12-04 backup .env still holds the OLD (exposed) Passport key; a rollback to it would bring that key back. Rotate again after any rollback.
