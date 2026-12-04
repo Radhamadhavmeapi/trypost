@@ -18,8 +18,9 @@ test('back on the workspaces list returns to the app', function () {
     waitFor($page, '@workspaces-back');
 
     $page->click('@workspaces-back');
-    waitForPath($page, parse_url(route('app.calendar'), PHP_URL_PATH));
+    // AiWazz: home is the dashboard
+    waitForPath($page, parse_url(route('aiwazz.dashboard'), PHP_URL_PATH));
 
-    $page->assertPathIs(parse_url(route('app.calendar'), PHP_URL_PATH))
+    $page->assertPathIs(parse_url(route('aiwazz.dashboard'), PHP_URL_PATH))
         ->assertNoJavaScriptErrors();
 });

@@ -187,6 +187,9 @@ test('where one user left a tour is never where it opens for the next user signe
     $page->type('@login-email', $next->email)
         ->type('@login-password', 'password')
         ->click('@login-submit');
+    // AiWazz: login lands on the dashboard; open Publish in the same tab.
+    waitForPath($page, route('aiwazz.dashboard', absolute: false));
+    $page->navigate(route('app.posts.index'));
     waitForOpen($page, '@tour-publish-views-views-content');
     $page->click('@tour-publish-views-views-next');
     waitForGone($page, '@tour-backdrop');
