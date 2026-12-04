@@ -1,0 +1,152 @@
+name: AiWazz preview
+
+# On every push to `aiwazz`: lint, run the upstream test suite, and build the
+# production image, start it with Postgres + Redis, seed demo data and
+# screenshot the key pages (light/dark, desktop/mobile). Screenshots are
+# uploaded as an artifact and published to the `aiwazz-screenshots` branch.
+# The image publish workflow (aiwazz-image.yml) runs only after this passes.
+
+on:
+  push:
+    branches: [aiwazz]
+  workflow_dispatch:
+
+concurrency:
+  group: aiwazz-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint (check only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+          npm ci --no-audit --no-fund
+
+      - name: Pint
+        run: vendor/bin/pint --test
+
+      - name: Prettier
+        run: npm run format:check
+
+      - name: ESLint
+        run: npx eslint .
+
+  tests:
+    name: Upstream tests
+    uses: ./.github/workflows/tests.yml
+
+  screenshots:
+    name: Preview screenshots
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 45
+    env:
+      DEMO_PASSWORD: preview-password
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build production image (linux/amd64)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          target: production
+          platforms: linux/amd64
+          load: true
+          tags: aiwazz-publish:preview
+          build-args: |
+            VITE_APP_NAME=AiWazz Publish
+            VITE_REVERB_APP_KEY=preview-reverb-key
+            VITE_REVERB_HOST=localhost
+            VITE_REVERB_PORT=8080
+            VITE_REVERB_SCHEME=http
+            BUILD_COMMIT=${{ github.sha }}
+          cache-from: type=gha,scope=aiwazz-amd64
+          cache-to: type=gha,mode=max,scope=aiwazz-amd64
+
+      - name: Generate throwaway keys
+        run: |
+          openssl genrsa -out "$RUNNER_TEMP/oauth-private.key" 4096 2>/dev/null
+          openssl rsa -in "$RUNNER_TEMP/oauth-private.key" -pubout -out "$RUNNER_TEMP/oauth-public.key" 2>/dev/null
+          {
+            echo "APP_KEY=base64:$(openssl rand -base64 32)"
+            echo "PASSPORT_PRIVATE_KEY<<EOF"; cat "$RUNNER_TEMP/oauth-private.key"; echo "EOF"
+            echo "PASSPORT_PUBLIC_KEY<<EOF"; cat "$RUNNER_TEMP/oauth-public.key"; echo "EOF"
+          } >> "$GITHUB_ENV"
+
+      - name: Start app + Postgres + Redis
+        working-directory: .github/aiwazz/preview
+        run: |
+          docker compose up -d
+          for i in $(seq 1 90); do
+            if curl -fsS http://localhost:8000/up >/dev/null 2>&1; then echo "App is up after ${i}x2s"; exit 0; fi
+            sleep 2
+          done
+          echo "App did not become healthy"; docker compose logs app | tail -n 200; exit 1
+
+      - name: Seed demo data
+        working-directory: .github/aiwazz/preview
+        run: |
+          docker compose exec -T -e DEMO_PASSWORD app php aiwazz-seed-demo.php | tee "$RUNNER_TEMP/seed.log"
+          grep '^AIWAZZ_SEED=' "$RUNNER_TEMP/seed.log" | sed 's/^AIWAZZ_SEED=//' > "$RUNNER_TEMP/seed.json"
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Install Playwright
+        run: |
+          PW_VERSION=$(node -p "require('./package-lock.json').packages['node_modules/playwright'].version")
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund "playwright@${PW_VERSION}"
+          npx playwright install --with-deps chromium
+          cp "$GITHUB_WORKSPACE/.github/aiwazz/preview/screenshots.mjs" .
+
+      - name: Take screenshots
+        working-directory: ${{ runner.temp }}/pw
+        run: node screenshots.mjs "$RUNNER_TEMP/screenshots" "$RUNNER_TEMP/seed.json"
+
+      - name: Upload screenshots artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: aiwazz-screenshots-${{ github.sha }}
+          path: ${{ runner.temp }}/screenshots
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publish to aiwazz-screenshots branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! ls "$RUNNER_TEMP"/screenshots/*.png >/dev/null 2>&1; then echo "No screenshots to publish"; exit 0; fi
+          bash .github/aiwazz/preview/publish-screenshots.sh "$RUNNER_TEMP/screenshots" "$GITHUB_SHA"
+
+      - name: App logs on failure
+        if: failure()
+        working-directory: .github/aiwazz/preview
+        run: |
+          docker compose logs app | tail -n 300
+          docker compose exec -T app sh -c 'tail -n 100 storage/logs/*.log' || true

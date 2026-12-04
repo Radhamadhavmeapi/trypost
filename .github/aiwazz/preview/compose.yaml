@@ -1,0 +1,71 @@
+# AiWazz Publish: throwaway preview stack for GitHub Actions only.
+# Runs the production image built in the same job against a fresh Postgres and
+# Redis. All secrets here are generated per run or are dummy values.
+name: aiwazz-preview
+
+services:
+    app:
+        image: aiwazz-publish:preview
+        environment:
+            APP_NAME: 'AiWazz Publish'
+            APP_ENV: production
+            APP_DEBUG: 'false'
+            APP_KEY: ${APP_KEY}
+            APP_URL: http://localhost:8000
+            SELF_HOSTED: 'true'
+            TOURS_ENABLED: 'false'
+            DB_CONNECTION: pgsql
+            DB_HOST: pgsql
+            DB_PORT: '5432'
+            DB_DATABASE: trypost
+            DB_USERNAME: trypost
+            DB_PASSWORD: preview-only
+            REDIS_HOST: redis
+            REDIS_PORT: '6379'
+            QUEUE_CONNECTION: redis
+            CACHE_STORE: redis
+            SESSION_DRIVER: database
+            BROADCAST_CONNECTION: reverb
+            REVERB_APP_ID: '1001'
+            REVERB_APP_KEY: preview-reverb-key
+            REVERB_APP_SECRET: preview-reverb-secret
+            REVERB_HOST: localhost
+            REVERB_PORT: '8080'
+            REVERB_SCHEME: http
+            PASSPORT_PRIVATE_KEY: ${PASSPORT_PRIVATE_KEY}
+            PASSPORT_PUBLIC_KEY: ${PASSPORT_PUBLIC_KEY}
+            FILESYSTEM_DISK: public
+            MAIL_MAILER: log
+        ports:
+            - '8000:80'
+            - '8080:8080'
+        volumes:
+            # No queue workers or scheduler: demo channels have fake tokens and
+            # must never call a real network.
+            - ./supervisord.conf:/etc/supervisor/conf.d/supervisord.conf:ro
+            - ./seed-demo.php:/var/www/html/aiwazz-seed-demo.php:ro
+        depends_on:
+            pgsql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+
+    pgsql:
+        image: postgres:16-alpine
+        environment:
+            POSTGRES_DB: trypost
+            POSTGRES_USER: trypost
+            POSTGRES_PASSWORD: preview-only
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U trypost -d trypost']
+            interval: 5s
+            timeout: 5s
+            retries: 20
+
+    redis:
+        image: redis:7-alpine
+        healthcheck:
+            test: ['CMD', 'redis-cli', 'ping']
+            interval: 5s
+            timeout: 3s
+            retries: 20

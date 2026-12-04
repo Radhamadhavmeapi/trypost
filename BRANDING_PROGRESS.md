@@ -10,6 +10,12 @@ Branch `aiwazz`; upstream = https://github.com/trypostit/trypost. Every changed 
 - [x] `../brand/brand.json` written (colours, neutral scale, states, fonts, radius, logo paths, usage rules)
 - [x] UI architecture read and summarised (see "File map" below)
 
+## Preview pipeline (no local Docker; plan change 2026-12-04) ⏳
+- [x] `aiwazz-preview.yml`: lint + upstream tests + compose preview + seeded demo data + screenshots
+- [x] Screenshots → artifact and `aiwazz-screenshots` branch (baseline = first run, latest = each run)
+- [x] `aiwazz-image.yml`: GHCR build gated on a green preview
+- [ ] First green preview run
+
 ## Phase 2: Design direction ⏳
 - [ ] Apply new tokens to one screen (calendar) and screenshot
 - [ ] **Wait for OK on direction**
@@ -41,8 +47,9 @@ Branch `aiwazz`; upstream = https://github.com/trypostit/trypost. Every changed 
 - [ ] `scripts/update-aiwazz-publish.sh`
 
 ## Open items / blockers
-- Docker Desktop or OrbStack is **not installed** on this Mac (needed for Phase 2 screenshot and Phase 4 testing).
-- WhatsApp support number needed (Phase 3).
+- No local Docker by decision: all builds and previews run on GitHub Actions.
+- WhatsApp support: https://wa.me/919167696213 (Phase 3).
+- `AIWAZZ_REVERB_APP_KEY` repo secret not set yet (image workflow stops until it is).
 - No dashboard page exists upstream: `/` redirects to the calendar. A home dashboard means one new page + route (see Phase 4 note in BRANDING.md once decided).
 
 ## File map (what controls what)
