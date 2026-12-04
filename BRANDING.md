@@ -53,15 +53,6 @@ Design tokens source: `brand/brand.json` in the AiWazz project folder (outside t
 | `tests/Browser/App/SidebarLanguageSwitchTest.php` | Expected support links → WhatsApp, email, fork source | Matches the new help menu. |
 | `tests/Browser/App/ChangelogTest.php` (+1 wait) | "Back between two entries" waits until Inertia has written its page into `history.state` before copying the entry | The test raced Inertia's async history write (fails on upstream main too, 1 in 6; every time on our build). Real Back navigation is unaffected. |
 | `.github/workflows/tests.yml` (input `browser`), `aiwazz-preview.yml` (`full_browser_suite`) | Pushes run lint, backend tests, legal-page check, screenshots; the upstream browser suite runs only from a manual "Run workflow" with `full_browser_suite` ticked | User's speed-up rule: full browser suite once, before the Phase 6 deploy. Upstream's own push/PR runs are unchanged (input defaults to true). |
-
-## Known-flaky upstream browser tests
-
-Checked against upstream `main` before treating as flaky. Re-run once; only fix failures our changes cause.
-
-| Test | Upstream main | Our branch | Status |
-|---|---|---|---|
-| `ChangelogTest > a browser Back between two entries of the same page closes the modal too` | Fails 1 of last 6 runs | Failed every run | Race in the test (copied `history.state` before Inertia wrote it); fixed with one wait, see above. |
-| `CalendarDragAndDropTest > two drops in a row both land` | Not seen failing in the last 10 runs | Failed once (a0ec1ee); earlier runs passed | Two back-to-back synthetic drags; re-run pending. Recheck in the pre-deploy full run. |
 | `resources/js/components/app/AppTopBar.vue` (new), `AppSidebarLayout.vue` | Desktop top bar on the Cloud canvas: sidebar toggle, breadcrumb (workspace › section), search button opening the existing ⌘K palette, theme toggle, account menu. The page now sits in a white card below it (same test ids; mobile bar unchanged) | Phase 4 shell to the MsgCrm/MeAPI reference. Reuses existing translated strings, no new lang keys. |
 | `resources/js/components/app/SidebarWorkspacePill.vue` (new), `AppSidebar.vue` (+2 lines) | Workspace switcher pill under the logo, opening the existing workspace menu | Phase 4 sidebar reference (MeAPI / WBoTCRM / WaBaCRM switching). |
 | `resources/css/app.css` (Phase 4) | Sidebar group labels uppercase/small caps style, pill count badges, medium-weight active row | Reference style via data attributes, so the shadcn sidebar components stay untouched. |
@@ -77,3 +68,13 @@ Checked against upstream `main` before treating as flaky. Re-run once; only fix 
 | `AuthSplitLayout.vue` | Consent line and legal/source links merged into one block under the form (was two stacked footers) | Screenshot review. |
 | `AiwazzAuthPanel.vue` | Illustration rows show Instagram, Facebook and YouTube | Our real channels. |
 | `AuthorizeLayout.vue`, `HeaderTitle.vue` | MCP authorise: Cloud background, smaller logo, gradient strip on the card, AiWazz footer. Page headers: tinted icon tile, semibold title | Phase 4 batch 3 pages. |
+
+## Known-flaky upstream tests
+
+Checked against upstream `main` before treating as flaky. Re-run once; only fix failures our changes cause.
+
+| Test | Upstream main | Our branch | Status |
+|---|---|---|---|
+| `ChangelogTest > a browser Back between two entries of the same page closes the modal too` | Fails 1 of last 6 runs | Failed every run | Race in the test (copied `history.state` before Inertia wrote it); fixed with one wait, see above. |
+| `CalendarDragAndDropTest > two drops in a row both land` | Not seen failing in the last 10 runs | Failed once (a0ec1ee); earlier runs passed | Two back-to-back synthetic drags; re-run pending. Recheck in the pre-deploy full run. |
+| `Feature/Admin/UserControllerTest > the search matches a user…` (backend) | Not part of our changes (admin user search) | Failed once on MySQL (earlier) and once on PostgreSQL (7695e832) | Order/match of random factory names; re-run once. |
