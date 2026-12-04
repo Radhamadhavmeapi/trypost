@@ -111,4 +111,4 @@ User decisions (2026-12-04): no disk upgrade; make room safely; **stop line is n
 - [x] Passport keys rotated (new 4096-bit pair in .env and secrets/oauth-*.key, never printed). The three "aiwazz-studio" API keys regenerated and stored only in `secrets/admin-and-keys.env` (600); old keys revoked (401).
 - [x] Checks: publish.aiwazz.in/login 200, legal pages 200 with publish.aiwazz.in and no localhost, `/` → login, Reverb 101, aiwazz.in 200, login.aiwazz.in 200, voice 127.0.0.1:8100/api/health 200. Disk free 3.8 GB, RAM available 1.2 GB, app 512 MB / 800 MB.
 - [x] `scripts/update-aiwazz-publish.sh` for future updates (backup, image swap, checks, automatic rollback, 2 GB stop line).
-- Note: the 2026-12-04 backup .env still holds the OLD (exposed) Passport key; a rollback to it would bring that key back. Rotate again after any rollback.
+- [x] Backup scrubbed: the exposed Passport pair in `/root/backups/2026-12-04-branding/` (.env and secrets/oauth-*.key) replaced with the current pair; no file on the server holds the old private key. ROLLBACK.txt updated (old API keys in the backup are revoked; regenerate after a rollback).
