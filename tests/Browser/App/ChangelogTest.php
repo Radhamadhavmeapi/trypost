@@ -390,6 +390,10 @@ test('a browser Back between two entries of the same page closes the modal too',
 
     $page = visit(route('app.calendar'))->navigate(route('app.calendar'))->resize(1280, 900);
     waitForState($page, '@sidebar-workspace-menu', 'true');
+    // AiWazz: Inertia writes its page into history asynchronously; copy the
+    // entry only once it is there, or Back lands on an empty state and Inertia
+    // (rightly) ignores it. Without this the test races the app's startup.
+    waitForCondition($page, 'window.history.state?.page !== undefined');
     $page->script('window.history.pushState(window.history.state, "", location.href)');
 
     openChangelogHelpMenu($page);
