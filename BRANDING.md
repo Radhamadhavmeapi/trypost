@@ -70,3 +70,10 @@ Checked against upstream `main` before treating as flaky. Re-run once; only fix 
 | `lang/*/aiwazz.php` (new, 17 locales) | Dashboard strings | New file so upstream lang files stay untouched; counts use "Label: n" to avoid plural rules. |
 | `AppSidebar.vue` (+7 lines), `AppTopBar.vue` | "Dashboard" first nav item; breadcrumb section for `/dashboard` | Reach the dashboard. |
 | `tests/Feature/App/AiwazzDashboardTest.php` (new) | Guest redirect, workspace-scoped counts and lists, outsider forbidden | Covers the new route. |
+| `routes/app.php` (1 line), `AuthenticatedSessionController.php` (1 line) | `/` and email/password login now land on `/dashboard` instead of the calendar. Google/GitHub sign-in, invites and billing returns still go to the calendar as upstream | User request: dashboard is home. |
+| Tests updated for the new home: `HomeRedirectTest`, `Auth/AuthenticationTest` (2 asserts), `Admin/BlockUserTest` (1 assert), `Browser/PublishViewMemoryTest` (navigates to the calendar directly) | Expect `aiwazz.dashboard` after login / on `/` | Follows the change above. |
+| `resources/views/aiwazz/legal/*.blade.php` | Site address, canonical and og:image built from `APP_URL` (`config('app.url')`), not the request host | Production must show publish.aiwazz.in; test added in `AiwazzLegalPagesTest`. |
+| `AiwazzFooter.vue`, `AppSidebar.vue` | Footer wraps inside the sidebar (no `nowrap` on the long line, `min-w-0`, `overflow-wrap:anywhere`); hidden when collapsed | Screenshot review: text overflowed into the content. |
+| `AuthSplitLayout.vue` | Consent line and legal/source links merged into one block under the form (was two stacked footers) | Screenshot review. |
+| `AiwazzAuthPanel.vue` | Illustration rows show Instagram, Facebook and YouTube | Our real channels. |
+| `AuthorizeLayout.vue`, `HeaderTitle.vue` | MCP authorise: Cloud background, smaller logo, gradient strip on the card, AiWazz footer. Page headers: tinted icon tile, semibold title | Phase 4 batch 3 pages. |

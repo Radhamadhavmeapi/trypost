@@ -291,10 +291,10 @@ const mainNavItems = computed<NavItem[]>(() => [
             <NavMain v-if="currentWorkspace" :items="mainNavItems" />
             <NavChannels v-if="currentWorkspace" />
         </SidebarContent>
-        <SidebarFooter class="gap-0 p-0">
+        <SidebarFooter class="min-w-0 gap-0 p-0">
             <ChangelogCard />
             <AiwazzFooter
-                class="px-6 pb-2 group-data-[collapsible=icon]:hidden"
+                class="w-full px-4 pb-2 group-data-[collapsible=icon]:hidden"
             />
             <SidebarUserMenu />
         </SidebarFooter>

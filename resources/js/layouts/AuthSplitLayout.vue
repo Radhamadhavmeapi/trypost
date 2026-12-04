@@ -62,7 +62,7 @@ const { locale, languages } = useGuestLocale();
 
             <div
                 :class="[
-                    'my-auto flex w-full flex-col gap-6',
+                    'my-auto flex w-full flex-col gap-6 pb-10',
                     widthClass[width],
                 ]"
                 data-testid="auth-content"
@@ -104,14 +104,15 @@ const { locale, languages } = useGuestLocale();
                 <slot />
             </div>
 
-            <AiwazzFooter class="mt-8 items-center text-center" />
-
+            <!-- AiWazz: consent line and legal/source links as one block -->
             <div
-                v-if="$slots.footer"
-                class="w-full max-w-sm pt-8 sm:absolute sm:inset-x-0 sm:bottom-6 sm:mx-auto sm:pt-0"
-                data-testid="auth-footer"
+                class="flex w-full max-w-sm flex-col items-center gap-3 border-t border-border pt-5 text-center [&_[data-testid=legal-links]]:text-xs"
+                data-testid="auth-footer-block"
             >
-                <slot name="footer" />
+                <div v-if="$slots.footer" data-testid="auth-footer">
+                    <slot name="footer" />
+                </div>
+                <AiwazzFooter class="items-center text-center" />
             </div>
         </div>
 

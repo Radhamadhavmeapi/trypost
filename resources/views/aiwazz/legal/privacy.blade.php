@@ -10,7 +10,7 @@
     <p class="legal-meta">Last updated: 4 December 2026</p>
 
     <p>
-        This Privacy Policy explains how <strong>AiWazz Publish</strong> (<a href="{{ url('/') }}">{{ preg_replace('#^https?://#', '', url('/')) }}</a>),
+        This Privacy Policy explains how <strong>AiWazz Publish</strong> (<a href="{{ rtrim(config('app.url'), '/') }}/">{{ preg_replace('#^https?://#', '', rtrim(config('app.url'), '/')) }}</a>),
         a social media scheduling service operated by <strong>RadhaMadhav WebStore LLP</strong> ("we", "us", "our"),
         collects, uses, shares, stores and deletes information when you use the service and when you connect
         social media accounts such as Facebook, Instagram and YouTube.

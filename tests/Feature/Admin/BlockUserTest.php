@@ -223,7 +223,7 @@ test('a signed-in user sees the suspension screen until unblocked', function (st
     $sessionCookie = config()->string('session.cookie');
 
     $login = $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
-        ->assertRedirect(route('app.calendar', absolute: false));
+        ->assertRedirect(route('aiwazz.dashboard', absolute: false));
     $this->assertAuthenticatedAs($user);
 
     app(BlockUser::class)->execute($this->admin, $user, 'Abuse');

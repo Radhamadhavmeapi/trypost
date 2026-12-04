@@ -51,7 +51,7 @@ class AuthenticatedSessionController extends Controller
             return redirect()->route('app.invites.show', $invite);
         }
 
-        return redirect()->intended(route('app.calendar'));
+        return redirect()->intended(route('aiwazz.dashboard')); // AiWazz: dashboard is home
     }
 
     /**

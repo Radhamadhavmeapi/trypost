@@ -7,13 +7,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ $title }} · {{ $appName }}</title>
         <meta name="description" content="{{ $description }}">
-        <link rel="canonical" href="{{ url()->current() }}">
+        <link rel="canonical" href="{{ rtrim(config('app.url'), '/').'/'.request()->path() }}">
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <meta name="theme-color" content="#2d36db">
         <meta property="og:title" content="{{ $title }} · {{ $appName }}">
-        <meta property="og:image" content="{{ asset('images/aiwazz/og-image.png') }}">
+        <meta property="og:image" content="{{ rtrim(config('app.url'), '/') }}/images/aiwazz/og-image.png">
         <script>
             if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
                 document.documentElement.classList.add('dark');
@@ -56,7 +56,7 @@
     <body class="font-sans antialiased">
         <div class="legal-shell">
             <header class="legal-header">
-                <a class="legal-brand" href="{{ url('/') }}" aria-label="{{ $appName }}">
+                <a class="legal-brand" href="{{ rtrim(config('app.url'), '/') }}/" aria-label="{{ $appName }}">
                     <img class="logo-light" src="/images/aiwazz/logo.webp" alt="AiWazz">
                     <img class="logo-dark" src="/images/aiwazz/logo-dark.webp" alt="AiWazz">
                     <span>Publish</span>

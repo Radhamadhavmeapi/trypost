@@ -5,11 +5,12 @@
 import AppLogo from '@/components/app/AppLogo.vue';
 
 const posts = [
-    { network: 'linkedin', day: 'Mon', time: '09:00', width: 'w-4/5' },
-    { network: 'instagram', day: 'Tue', time: '13:00', width: 'w-3/5' },
-    { network: 'x', day: 'Wed', time: '16:30', width: 'w-2/3' },
-    { network: 'facebook', day: 'Thu', time: '11:00', width: 'w-1/2' },
-    { network: 'threads', day: 'Fri', time: '19:00', width: 'w-3/4' },
+    // Our real channels: Instagram, Facebook and YouTube.
+    { network: 'instagram', day: 'Mon', time: '09:00', width: 'w-4/5' },
+    { network: 'facebook', day: 'Tue', time: '13:00', width: 'w-3/5' },
+    { network: 'youtube', day: 'Wed', time: '16:30', width: 'w-2/3' },
+    { network: 'instagram', day: 'Thu', time: '11:00', width: 'w-1/2' },
+    { network: 'facebook', day: 'Fri', time: '19:00', width: 'w-3/4' },
 ];
 </script>
 
@@ -32,7 +33,7 @@ const posts = [
         >
             <div
                 v-for="post in posts"
-                :key="post.network"
+                :key="post.day"
                 class="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-2.5"
             >
                 <img

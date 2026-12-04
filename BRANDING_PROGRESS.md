@@ -90,3 +90,11 @@ User decisions (2026-12-04): no disk upgrade; make room safely; **stop line is n
 | App settings | `config/trypost.php` (self-hosted, changelog, tours, legal URLs default to trypost.it) |
 | Image build | `.github/workflows/release-docker.yml` (tags only, multi-arch), `docker/Dockerfile` (`VITE_*` build args) |
 | CI checks | `.github/workflows/lint.yml` (pint, prettier, eslint), `tests.yml` (pest + browser tests) |
+
+### Phase 6 extra checks (added 4 Dec 2026)
+- [ ] Server env `APP_URL=https://publish.aiwazz.in` (check without printing other values), then `/legal/privacy`, `/legal/terms`, `/legal/data-deletion` show "publish.aiwazz.in" and no "localhost".
+- [ ] After login the app lands on `/dashboard`; `/` redirects there.
+
+### Phase 4 batch 3 (in progress)
+- [x] Screenshot review fixes: sidebar footer wrap, single auth footer block, IG/FB/YT panel rows, legal pages use APP_URL, dashboard is home
+- [x] MCP authorise screen, page header style

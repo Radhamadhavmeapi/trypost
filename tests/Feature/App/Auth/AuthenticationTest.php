@@ -55,7 +55,7 @@ test('users can authenticate using the login screen', function () {
     ]);
 
     $this->assertAuthenticated();
-    $response->assertRedirect(route('app.calendar', absolute: false));
+    $response->assertRedirect(route('aiwazz.dashboard', absolute: false));
 });
 
 test('login with a valid invite param redirects to the invite page instead of the calendar', function () {
@@ -96,7 +96,7 @@ test('login with an unknown invite param falls back to the calendar redirect', f
     ]);
 
     $this->assertAuthenticated();
-    $response->assertRedirect(route('app.calendar', absolute: false));
+    $response->assertRedirect(route('aiwazz.dashboard', absolute: false));
 });
 
 test('users can not authenticate with invalid password', function () {

@@ -30,7 +30,7 @@ const links = computed(() =>
     <footer
         :class="
             cn(
-                'flex flex-col gap-1 text-xs leading-5 text-subtle-foreground [&_a]:underline-offset-4 [&_a]:transition-control [&_a]:hover:text-foreground [&_a]:hover:underline',
+                'flex max-w-full min-w-0 flex-col gap-1 overflow-hidden text-xs leading-5 [overflow-wrap:anywhere] text-subtle-foreground [&_a]:underline-offset-4 [&_a]:transition-control [&_a]:hover:text-foreground [&_a]:hover:underline',
                 props.class,
             )
         "
@@ -48,9 +48,7 @@ const links = computed(() =>
             >
         </nav>
         <p class="m-0">
-            <span class="whitespace-nowrap"
-                >Powered by open-source TryPost</span
-            >
+            <span>Powered by open-source TryPost</span>
             <span class="whitespace-nowrap">
                 ·
                 <a

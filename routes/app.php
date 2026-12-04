@@ -89,7 +89,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth'])->group(function () {
 
     Route::get('/', function () {
-        return redirect()->route('app.calendar');
+        return redirect()->route('aiwazz.dashboard'); // AiWazz: dashboard is home
     })->name('app.home');
 
     Route::get('subscribe', [BillingController::class, 'subscribe'])->name('app.subscribe');

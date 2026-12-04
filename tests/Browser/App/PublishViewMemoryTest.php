@@ -86,7 +86,7 @@ test('landing on the calendar through a redirect keeps the view the user picked'
     waitFor($page, '@board-column-draft');
 
     $calendarPath = json_encode(route('app.calendar', absolute: false));
-    $page->navigate(route('app.home'));
+    $page->navigate(route('app.calendar')); // AiWazz: home is the dashboard now
     waitForCondition($page, "location.pathname.startsWith({$calendarPath})");
     waitForState($page, '@schedule-view-calendar', "element.getAttribute('aria-current') === 'page'");
 

@@ -9,7 +9,7 @@
 
     <p>
         These Terms of Service ("Terms") govern your use of <strong>AiWazz Publish</strong>
-        (<a href="{{ url('/') }}">{{ preg_replace('#^https?://#', '', url('/')) }}</a>), a service for planning, scheduling and publishing
+        (<a href="{{ rtrim(config('app.url'), '/') }}/">{{ preg_replace('#^https?://#', '', rtrim(config('app.url'), '/')) }}</a>), a service for planning, scheduling and publishing
         social media posts, operated by <strong>RadhaMadhav WebStore LLP</strong> ("we", "us", "our"). By creating an account or using the
         service you agree to these Terms and to our <a href="{{ route('aiwazz.legal.privacy') }}">Privacy Policy</a>.
         If you don't agree, please don't use the service.

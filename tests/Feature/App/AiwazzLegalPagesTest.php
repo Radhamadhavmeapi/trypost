@@ -57,3 +57,13 @@ test('the shared legal links point at the pages this app serves', function () {
         ->and(config('trypost.legal.data_deletion_url'))->toEndWith('/legal/data-deletion')
         ->and(config('trypost.legal.privacy_url'))->not->toContain('login.aiwazz.in');
 });
+
+test('the legal pages show the site address from APP_URL, not the request host', function (string $path) {
+    config(['app.url' => 'https://publish.aiwazz.in']);
+
+    $this->get($path)
+        ->assertOk()
+        ->assertSee('https://publish.aiwazz.in/', false)
+        ->assertSee('publish.aiwazz.in')
+        ->assertDontSeeText('localhost');
+})->with(['/legal/privacy', '/legal/terms', '/legal/data-deletion']);

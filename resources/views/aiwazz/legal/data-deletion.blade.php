@@ -15,7 +15,7 @@
     <h2>Option 1: Disconnect a channel</h2>
     <p>Removes one connected Facebook Page, Instagram account, YouTube channel or other network: its access tokens, profile information and all of its posts in AiWazz Publish. We stop collecting any data from it. Analytics collected before you disconnect stay in the workspace's history until you delete the workspace (Option 2) or ask us (Option 4).</p>
     <ol>
-        <li>Sign in at <a href="{{ url('/login') }}">{{ preg_replace('#^https?://#', '', url('/login')) }}</a>.</li>
+        <li>Sign in at <a href="{{ rtrim(config('app.url'), '/') }}/login">{{ preg_replace('#^https?://#', '', rtrim(config('app.url'), '/').'/login') }}</a>.</li>
         <li>Open <strong>Settings → Channels</strong>.</li>
         <li>Find the channel, open its menu and click <strong>Disconnect</strong>.</li>
         <li>Type <em>disconnect</em> to confirm.</li>
