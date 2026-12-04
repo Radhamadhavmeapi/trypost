@@ -77,11 +77,11 @@ function chatGptSignInAssertChatGptChallenge(TestResponse $response): void
 
     expect($response->json('id'))->toBe(7)
         ->and($response->json('result.isError'))->toBeTrue()
-        ->and($response->json('result.content.0.text'))->toBe('Sign in to TryPost to continue.')
+        ->and($response->json('result.content.0.text'))->toBe('Sign in to AiWazz Publish to continue.')
         ->and($challenge)->toStartWith('Bearer ')
         ->toContain('resource_metadata="'.route('mcp.oauth.protected-resource.nested', ['path' => 'mcp/trypost']).'"')
         ->toContain('error="insufficient_scope"')
-        ->toContain('error_description="Sign in to TryPost to continue."');
+        ->toContain('error_description="Sign in to AiWazz Publish to continue."');
 }
 
 function chatGptSignInRangeReads(): int

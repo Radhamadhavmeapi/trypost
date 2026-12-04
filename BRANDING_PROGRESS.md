@@ -21,16 +21,18 @@ Branch `aiwazz`; upstream = https://github.com/trypostit/trypost. Every changed 
 ## Phase 2: Design direction ⏳
 - [x] AiWazz tokens (light + dark) in `app.css`, self-hosted fonts (contrast-checked)
 - [x] Preview screenshots with the new tokens (491d751): lint, backend tests, browser shards 1+3 and screenshots green
-- [ ] **Waiting for the user's OK on the direction**
-- [ ] **Wait for OK on direction**
+- [x] Direction approved by the user, with 4 adjustments (solid indigo dark CTA, gradient only as signature, Cloud canvas, hide the AI prompt)
 
-## Phase 3: Branding
-- [ ] APP_NAME / VITE_APP_NAME, `<title>`, meta tags, PWA manifest
-- [ ] `lang/*`: brand word only (TryPost → AiWazz Publish), ~63 strings × 17 locales
-- [ ] Logos: sidebar (full + icon), auth, loading, emails (maizzle rebuild), favicon set, OG image
-- [ ] Hide changelog/What's New, TryPost tours, Cloud upsells, Discord/community links, Affonso pixel, GTM
-- [ ] Support links → WhatsApp (number needed) + email
-- [ ] Footer: /legal/privacy, /legal/terms, /legal/data-deletion + AGPL source link
+## Phase 3: Branding ⏳ (pushed, preview running)
+- [x] The 4 adjustments: dark CTA solid indigo #3b45e3 + white text; gradient on New button, active-nav bar, logo (greeting word comes with the Phase 4 dashboard); Cloud canvas + white panel; "connect an AI" card hidden (`MCP_PROMPT_ENABLED`, default off)
+- [x] APP_NAME / VITE_APP_NAME, `<title>`, meta tags, OG image, PWA manifest
+- [x] `lang/*`: brand word only (TryPost → AiWazz Publish), 17 locales
+- [x] Logos: sidebar (full + icon), auth, MCP authorise, emails (maizzle rebuilt), favicon set, share images
+- [x] Changelog/What's New off by default; Discord/community/docs links replaced; GTM/Affonso render nothing without ids (none set)
+- [x] Support links → WhatsApp https://wa.me/919167696213 + radhamadhavwebstore@gmail.com
+- [x] Footer: privacy, terms, data deletion (login.aiwazz.in/legal/*) + "Powered by open-source TryPost · Source code"
+- [x] Login: TryPost testimonials + G2 badge replaced by an AiWazz brand panel
+- [ ] Screenshots checked
 
 ## Phase 4: UI restyle
 - [ ] Tokens (light + dark), self-hosted fonts

@@ -89,8 +89,8 @@ return [
             'edit_in_canva' => 'تعديل :name في Canva',
             'errors' => [
                 'import_failed' => 'تعذّر استيراد الملف. حاول مرة أخرى.',
-                'popup_blocked' => 'حظر متصفحك النافذة. اسمح بالنوافذ المنبثقة لـ TryPost وحاول مرة أخرى.',
-                'scope_not_granted' => 'يحتاج TryPost إلى الوصول إلى الملف الذي تختاره. حاول مرة أخرى واسمح بذلك.',
+                'popup_blocked' => 'حظر متصفحك النافذة. اسمح بالنوافذ المنبثقة لـ AiWazz Publish وحاول مرة أخرى.',
+                'scope_not_granted' => 'يحتاج AiWazz Publish إلى الوصول إلى الملف الذي تختاره. حاول مرة أخرى واسمح بذلك.',
                 'session_expired' => 'انتهت جلستك. افتح المصدر مرة أخرى.',
                 'video_not_ready' => 'لا يزال Google Photos يعالج هذا الفيديو. حاول مرة أخرى بعد بضع دقائق.',
                 'google_connect_failed' => 'تعذر الاتصال بـ Google. حاول مرة أخرى.',
@@ -401,7 +401,7 @@ return [
                 'play' => 'تشغيل المعاينة',
                 'pause' => 'إيقاف المعاينة',
                 'remove' => 'إزالة الموسيقى',
-                'part_hint' => 'لا يسمح Instagram لـ TryPost باختيار الجزء الذي يتم تشغيله من المقطع.',
+                'part_hint' => 'لا يسمح Instagram لـ AiWazz Publish باختيار الجزء الذي يتم تشغيله من المقطع.',
                 'volume' => 'مستوى الصوت',
                 'video_volume' => 'الفيديو',
                 'audio_volume' => 'الموسيقى',
@@ -1077,7 +1077,7 @@ return [
         'instagram_comment_warning' => [
             'badge' => 'تنبيه',
             'title' => 'لم تتم إضافة التعليق الأول',
-            'description' => 'لم يُرجع Instagram معرّف هذا المنشور، لذلك لم يتمكن TryPost من إضافة تعليقك الأول. أضفه على Instagram.',
+            'description' => 'لم يُرجع Instagram معرّف هذا المنشور، لذلك لم يتمكن AiWazz Publish من إضافة تعليقك الأول. أضفه على Instagram.',
         ],
         'facebook_cover_warning' => [
             'badge' => 'تنبيه',
@@ -1159,7 +1159,7 @@ return [
         ],
         'created_by' => 'أنشأه :name :when',
         'welcome' => [
-            'title' => 'مرحبًا بك في TryPost 👋',
+            'title' => 'مرحبًا بك في AiWazz Publish 👋',
             'description' => 'اربط قناة لتبدأ في تخطيط منشوراتك ونشرها.',
             'invite' => 'ادعُ فريقك',
             'connect_more' => 'ربط المزيد من القنوات',

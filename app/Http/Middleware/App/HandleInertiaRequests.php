@@ -115,6 +115,7 @@ class HandleInertiaRequests extends Middleware
             'legal' => fn (): array => [
                 'terms' => config('trypost.legal.terms_url'),
                 'privacy' => config('trypost.legal.privacy_url'),
+                'dataDeletion' => config('trypost.legal.data_deletion_url'), // AiWazz
             ],
             'languages' => fn (): array => Locale::options(),
             'aiEnabled' => fn (): bool => filled(config('ai.providers.'.config('ai.default').'.key')),

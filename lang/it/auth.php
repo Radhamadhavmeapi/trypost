@@ -24,8 +24,8 @@ return [
     'blocked_contact' => 'Contatta il supporto',
 
     'flash' => [
-        'welcome' => 'Benvenuto su TryPost!',
-        'welcome_trial' => 'Benvenuto su TryPost! La tua prova è iniziata.',
+        'welcome' => 'Benvenuto su AiWazz Publish!',
+        'welcome_trial' => 'Benvenuto su AiWazz Publish! La tua prova è iniziata.',
     ],
 
     'legal' => 'Continuando, accetti i nostri <a href=":terms_url" target="_blank">Termini di servizio</a> e la nostra <a href=":privacy_url" target="_blank">Informativa sulla privacy</a>.',
@@ -39,7 +39,7 @@ return [
         ],
         'diego' => [
             'role' => 'CEO, Globalfy.com',
-            'quote' => 'Mi piace quanto sia facile usare TryPost. Posso creare un post direttamente in Claude e poi usare l\'MCP per pubblicarlo e programmarlo. L\'ho configurato in cinque minuti.',
+            'quote' => 'Mi piace quanto sia facile usare AiWazz Publish. Posso creare un post direttamente in Claude e poi usare l\'MCP per pubblicarlo e programmarlo. L\'ho configurato in cinque minuti.',
         ],
         'luiz' => [
             'role' => 'Content creator',
@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'Impossibile recuperare la tua email da GitHub. Rendi pubblica la tua email GitHub o concedi l\'ambito email, poi riprova.',
 
     'login' => [
-        'title' => 'Accedi a TryPost',
+        'title' => 'Accedi a AiWazz Publish',
         'page_title' => 'Accedi',
         'email' => 'Indirizzo email',
         'password' => 'Password',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'Crea un account TryPost',
+        'title' => 'Crea un account AiWazz Publish',
         'page_title' => 'Registrati',
         'name' => 'Nome',
         'name_placeholder' => 'Nome completo',

@@ -24,8 +24,8 @@ return [
     'blocked_contact' => '联系支持团队',
 
     'flash' => [
-        'welcome' => '欢迎使用 TryPost！',
-        'welcome_trial' => '欢迎使用 TryPost！你的试用已开始。',
+        'welcome' => '欢迎使用 AiWazz Publish！',
+        'welcome_trial' => '欢迎使用 AiWazz Publish！你的试用已开始。',
     ],
 
     'legal' => '继续即表示你同意我们的<a href=":terms_url" target="_blank">服务条款</a>和<a href=":privacy_url" target="_blank">隐私政策</a>。',
@@ -39,7 +39,7 @@ return [
         ],
         'diego' => [
             'role' => 'CEO，Globalfy.com',
-            'quote' => '我喜欢 TryPost 的简单。我可以直接在 Claude 里写好帖子，再用 MCP 发布或安排到以后发送。五分钟就配置好了。',
+            'quote' => '我喜欢 AiWazz Publish 的简单。我可以直接在 Claude 里写好帖子，再用 MCP 发布或安排到以后发送。五分钟就配置好了。',
         ],
         'luiz' => [
             'role' => '内容创作者',
@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => '无法从 GitHub 获取你的邮箱。请将你的 GitHub 邮箱设为公开，或授予邮箱权限后重试。',
 
     'login' => [
-        'title' => '登录 TryPost',
+        'title' => '登录 AiWazz Publish',
         'page_title' => '登录',
         'email' => '邮箱地址',
         'password' => '密码',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => '创建 TryPost 账户',
+        'title' => '创建 AiWazz Publish 账户',
         'page_title' => '注册',
         'name' => '姓名',
         'name_placeholder' => '全名',

@@ -89,8 +89,8 @@ return [
             'edit_in_canva' => '在 Canva 中编辑 :name',
             'errors' => [
                 'import_failed' => '无法导入文件。请重试。',
-                'popup_blocked' => '浏览器拦截了窗口。请允许 TryPost 的弹出窗口后重试。',
-                'scope_not_granted' => 'TryPost 需要访问你选择的文件。请重试并允许访问。',
+                'popup_blocked' => '浏览器拦截了窗口。请允许 AiWazz Publish 的弹出窗口后重试。',
+                'scope_not_granted' => 'AiWazz Publish 需要访问你选择的文件。请重试并允许访问。',
                 'session_expired' => '会话已过期。请重新打开来源。',
                 'video_not_ready' => 'Google Photos 仍在处理此视频。请几分钟后再试。',
                 'google_connect_failed' => '无法连接到 Google，请重试。',
@@ -401,7 +401,7 @@ return [
                 'play' => '试听',
                 'pause' => '暂停',
                 'remove' => '移除音乐',
-                'part_hint' => 'Instagram 不允许 TryPost 选择播放曲目的哪一段。',
+                'part_hint' => 'Instagram 不允许 AiWazz Publish 选择播放曲目的哪一段。',
                 'volume' => '音量',
                 'video_volume' => '视频',
                 'audio_volume' => '音乐',
@@ -1077,7 +1077,7 @@ return [
         'instagram_comment_warning' => [
             'badge' => '注意',
             'title' => '未添加首条评论',
-            'description' => 'Instagram 未返回此帖子的 ID，因此 TryPost 无法添加你的首条评论。请在 Instagram 上添加。',
+            'description' => 'Instagram 未返回此帖子的 ID，因此 AiWazz Publish 无法添加你的首条评论。请在 Instagram 上添加。',
         ],
         'facebook_cover_warning' => [
             'badge' => '注意',
@@ -1159,7 +1159,7 @@ return [
         ],
         'created_by' => '创建者：:name :when',
         'welcome' => [
-            'title' => '欢迎使用 TryPost 👋',
+            'title' => '欢迎使用 AiWazz Publish 👋',
             'description' => '连接一个频道，开始规划和发布你的帖子。',
             'invite' => '邀请你的团队',
             'connect_more' => '连接更多频道',

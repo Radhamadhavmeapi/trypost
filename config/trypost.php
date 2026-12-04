@@ -79,8 +79,10 @@ return [
     */
 
     'legal' => [
-        'terms_url' => ConfigEnvironment::baseUrl('LEGAL_TERMS_URL', 'https://trypost.it/terms'),
-        'privacy_url' => ConfigEnvironment::baseUrl('LEGAL_PRIVACY_URL', 'https://trypost.it/privacy'),
+        // AiWazz: the legal pages live on login.aiwazz.in.
+        'terms_url' => ConfigEnvironment::baseUrl('LEGAL_TERMS_URL', 'https://login.aiwazz.in/legal/terms'),
+        'privacy_url' => ConfigEnvironment::baseUrl('LEGAL_PRIVACY_URL', 'https://login.aiwazz.in/legal/privacy'),
+        'data_deletion_url' => ConfigEnvironment::baseUrl('LEGAL_DATA_DELETION_URL', 'https://login.aiwazz.in/legal/data-deletion'),
     ],
 
     /*

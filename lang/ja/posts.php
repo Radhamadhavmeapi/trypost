@@ -89,8 +89,8 @@ return [
             'edit_in_canva' => ':name をCanvaで編集',
             'errors' => [
                 'import_failed' => 'ファイルをインポートできませんでした。もう一度お試しください。',
-                'popup_blocked' => 'ブラウザーがウィンドウをブロックしました。TryPost のポップアップを許可して、もう一度お試しください。',
-                'scope_not_granted' => 'TryPost には選択したファイルへのアクセスが必要です。もう一度お試しのうえ、アクセスを許可してください。',
+                'popup_blocked' => 'ブラウザーがウィンドウをブロックしました。AiWazz Publish のポップアップを許可して、もう一度お試しください。',
+                'scope_not_granted' => 'AiWazz Publish には選択したファイルへのアクセスが必要です。もう一度お試しのうえ、アクセスを許可してください。',
                 'session_expired' => 'セッションの有効期限が切れました。ソースをもう一度開いてください。',
                 'video_not_ready' => 'Google Photos はこの動画をまだ処理中です。数分後にもう一度お試しください。',
                 'google_connect_failed' => 'Google に接続できませんでした。もう一度お試しください。',
@@ -401,7 +401,7 @@ return [
                 'play' => '試聴',
                 'pause' => '一時停止',
                 'remove' => '音楽を削除',
-                'part_hint' => 'Instagramでは、曲のどの部分を再生するかをTryPostで選べません。',
+                'part_hint' => 'Instagramでは、曲のどの部分を再生するかをAiWazz Publishで選べません。',
                 'volume' => '音量',
                 'video_volume' => '動画',
                 'audio_volume' => '音楽',
@@ -1077,7 +1077,7 @@ return [
         'instagram_comment_warning' => [
             'badge' => '注意',
             'title' => '最初のコメントは追加されませんでした',
-            'description' => 'Instagram がこの投稿の ID を返さなかったため、TryPost は最初のコメントを追加できませんでした。Instagram で追加してください。',
+            'description' => 'Instagram がこの投稿の ID を返さなかったため、AiWazz Publish は最初のコメントを追加できませんでした。Instagram で追加してください。',
         ],
         'facebook_cover_warning' => [
             'badge' => '注意',
@@ -1159,7 +1159,7 @@ return [
         ],
         'created_by' => '作成者: :name :when',
         'welcome' => [
-            'title' => 'TryPostへようこそ 👋',
+            'title' => 'AiWazz Publishへようこそ 👋',
             'description' => 'チャンネルを接続して、投稿の計画と公開を始めましょう。',
             'invite' => 'チームを招待',
             'connect_more' => 'チャンネルを追加接続',

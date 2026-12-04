@@ -24,8 +24,8 @@ return [
     'blocked_contact' => 'Hubungi dukungan',
 
     'flash' => [
-        'welcome' => 'Selamat datang di TryPost!',
-        'welcome_trial' => 'Selamat datang di TryPost! Masa uji cobamu sudah dimulai.',
+        'welcome' => 'Selamat datang di AiWazz Publish!',
+        'welcome_trial' => 'Selamat datang di AiWazz Publish! Masa uji cobamu sudah dimulai.',
     ],
 
     'legal' => 'Dengan melanjutkan, kamu menyetujui <a href=":terms_url" target="_blank">Ketentuan Layanan</a> dan <a href=":privacy_url" target="_blank">Kebijakan Privasi</a> kami.',
@@ -39,7 +39,7 @@ return [
         ],
         'diego' => [
             'role' => 'CEO, Globalfy.com',
-            'quote' => 'Saya suka karena TryPost gampang dipakai. Saya bisa membuat postingan langsung di Claude, lalu memakai MCP untuk menerbitkan dan menjadwalkannya untuk nanti. Saya menyiapkannya cuma dalam lima menit.',
+            'quote' => 'Saya suka karena AiWazz Publish gampang dipakai. Saya bisa membuat postingan langsung di Claude, lalu memakai MCP untuk menerbitkan dan menjadwalkannya untuk nanti. Saya menyiapkannya cuma dalam lima menit.',
         ],
         'luiz' => [
             'role' => 'Content Creator',
@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'Kami tidak bisa mengambil emailmu dari GitHub. Jadikan email GitHub-mu publik atau berikan izin akses email, lalu coba lagi.',
 
     'login' => [
-        'title' => 'Masuk ke TryPost',
+        'title' => 'Masuk ke AiWazz Publish',
         'page_title' => 'Masuk',
         'email' => 'Alamat email',
         'password' => 'Kata sandi',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'Buat akun TryPost',
+        'title' => 'Buat akun AiWazz Publish',
         'page_title' => 'Daftar',
         'name' => 'Nama',
         'name_placeholder' => 'Nama lengkap',

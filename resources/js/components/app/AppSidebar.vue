@@ -14,6 +14,7 @@ import { trans } from 'laravel-vue-i18n';
 import { computed, ref } from 'vue';
 
 import { index as postsIndex } from '@/actions/App/Http/Controllers/App/PostController';
+import AiwazzFooter from '@/components/app/AiwazzFooter.vue';
 import AppLogo from '@/components/app/AppLogo.vue';
 import ChangelogCard from '@/components/app/changelog/ChangelogCard.vue';
 import InviteMemberDialog from '@/components/app/members/InviteMemberDialog.vue';
@@ -282,6 +283,9 @@ const mainNavItems = computed<NavItem[]>(() => [
         </SidebarContent>
         <SidebarFooter class="gap-0 p-0">
             <ChangelogCard />
+            <AiwazzFooter
+                class="px-6 pb-2 group-data-[collapsible=icon]:hidden"
+            />
             <SidebarUserMenu />
         </SidebarFooter>
 

@@ -24,8 +24,8 @@ return [
     'blocked_contact' => 'サポートに問い合わせる',
 
     'flash' => [
-        'welcome' => 'TryPost へようこそ！',
-        'welcome_trial' => 'TryPost へようこそ！トライアルが開始されました。',
+        'welcome' => 'AiWazz Publish へようこそ！',
+        'welcome_trial' => 'AiWazz Publish へようこそ！トライアルが開始されました。',
     ],
 
     'legal' => '続行すると、<a href=":terms_url" target="_blank">利用規約</a>および<a href=":privacy_url" target="_blank">プライバシーポリシー</a>に同意したものとみなされます。',
@@ -39,7 +39,7 @@ return [
         ],
         'diego' => [
             'role' => 'CEO, Globalfy.com',
-            'quote' => 'TryPostは本当に使いやすいです。Claudeで直接投稿を作り、MCPで公開したり予約したりできます。設定は5分で終わりました。',
+            'quote' => 'AiWazz Publishは本当に使いやすいです。Claudeで直接投稿を作り、MCPで公開したり予約したりできます。設定は5分で終わりました。',
         ],
         'luiz' => [
             'role' => 'コンテンツクリエイター',
@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'GitHub からメールアドレスを取得できませんでした。GitHub のメールアドレスを公開するか、email スコープを許可してから、もう一度お試しください。',
 
     'login' => [
-        'title' => 'TryPost にログイン',
+        'title' => 'AiWazz Publish にログイン',
         'page_title' => 'ログイン',
         'email' => 'メールアドレス',
         'password' => 'パスワード',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'TryPost アカウントを作成',
+        'title' => 'AiWazz Publish アカウントを作成',
         'page_title' => '登録',
         'name' => '名前',
         'name_placeholder' => '氏名',

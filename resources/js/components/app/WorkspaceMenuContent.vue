@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import { Link, router, usePage } from '@inertiajs/vue3';
 import {
-    IconBrandDiscord,
     IconBrandGithub,
-    IconBulb,
+    IconBrandWhatsapp,
     IconCheck,
     IconCoin,
     IconHelpCircle,
     IconLayoutGrid,
-    IconLifebuoy,
     IconLockSquareRounded,
+    IconMail,
     IconMessageChatbot,
     IconDeviceDesktop,
     IconLanguage,
@@ -180,29 +179,33 @@ const statusTheme = computed((): 'light' | 'dark' => {
     return 'light';
 });
 
-const supportLinks = [
+// AiWazz: support is a WhatsApp chat and email; the community link is the
+// fork's source code (AGPL). The first entry goes under Help, the rest under
+// Community. `text` is shown as is, `label` is translated.
+const supportLinks: {
+    key: string;
+    label: string;
+    text?: string;
+    href: string;
+    icon: typeof IconMail;
+}[] = [
     {
-        key: 'help-center',
+        key: 'whatsapp',
+        label: 'sidebar.support.chat',
+        href: 'https://wa.me/919167696213',
+        icon: IconBrandWhatsapp,
+    },
+    {
+        key: 'email',
         label: 'sidebar.support.help_center',
-        href: 'https://docs.trypost.it',
-        icon: IconLifebuoy,
-    },
-    {
-        key: 'discord',
-        label: 'sidebar.support.discord',
-        href: 'https://trypost.it/discord',
-        icon: IconBrandDiscord,
-    },
-    {
-        key: 'feature-requests',
-        label: 'sidebar.support.feature_requests',
-        href: 'https://github.com/orgs/trypostit/discussions/categories/feature-requests',
-        icon: IconBulb,
+        text: 'radhamadhavwebstore@gmail.com',
+        href: 'mailto:radhamadhavwebstore@gmail.com',
+        icon: IconMail,
     },
     {
         key: 'github',
         label: 'sidebar.support.github',
-        href: 'https://github.com/trypostit',
+        href: 'https://github.com/Radhamadhavmeapi/trypost',
         icon: IconBrandGithub,
     },
 ];
@@ -446,7 +449,7 @@ const supportLinks = [
                         {{ $t('sidebar.help') }}
                     </DropdownMenuLabel>
                     <DropdownMenuItem
-                        v-for="link in supportLinks.slice(0, 1)"
+                        v-for="link in supportLinks.slice(0, 2)"
                         :key="link.key"
                         as-child
                     >
@@ -457,7 +460,7 @@ const supportLinks = [
                             :data-testid="`sidebar-support-${link.key}`"
                         >
                             <component :is="link.icon" />
-                            {{ $t(link.label) }}
+                            {{ link.text ?? $t(link.label) }}
                         </a>
                     </DropdownMenuItem>
                     <DropdownMenuItem
@@ -484,7 +487,7 @@ const supportLinks = [
                         {{ $t('sidebar.support.community') }}
                     </DropdownMenuLabel>
                     <DropdownMenuItem
-                        v-for="link in supportLinks.slice(1)"
+                        v-for="link in supportLinks.slice(2)"
                         :key="link.key"
                         as-child
                     >
@@ -495,7 +498,7 @@ const supportLinks = [
                             :data-testid="`sidebar-support-${link.key}`"
                         >
                             <component :is="link.icon" />
-                            {{ $t(link.label) }}
+                            {{ link.text ?? $t(link.label) }}
                         </a>
                     </DropdownMenuItem>
                     <template v-if="showChatSupport">

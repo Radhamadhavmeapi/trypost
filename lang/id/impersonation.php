@@ -3,6 +3,6 @@
 declare(strict_types=1);
 
 return [
-    'banner' => 'Kamu melihat TryPost sebagai :name (:email).',
+    'banner' => 'Kamu melihat AiWazz Publish sebagai :name (:email).',
     'stop' => 'Berhenti',
 ];

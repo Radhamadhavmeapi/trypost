@@ -4,7 +4,7 @@ import { filled } from '@/lib/helpers';
 
 type Translate = (key: string, replacements: Record<string, string>) => string;
 
-const REPOSITORY_URL = 'https://github.com/trypostit/trypost';
+const REPOSITORY_URL = 'https://github.com/Radhamadhavmeapi/trypost'; // AiWazz: this fork (AGPL source)
 
 const hasCommit = filled(__BUILD_COMMIT__);
 const commitUrl = `${REPOSITORY_URL}/commit/${__BUILD_COMMIT__}`;

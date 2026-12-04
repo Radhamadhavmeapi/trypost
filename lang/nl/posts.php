@@ -89,8 +89,8 @@ return [
             'edit_in_canva' => ':name bewerken in Canva',
             'errors' => [
                 'import_failed' => 'Het bestand kon niet worden geïmporteerd. Probeer het opnieuw.',
-                'popup_blocked' => 'Je browser heeft het venster geblokkeerd. Sta pop-ups toe voor TryPost en probeer het opnieuw.',
-                'scope_not_granted' => 'TryPost heeft toegang nodig tot het bestand dat je kiest. Probeer het opnieuw en sta het toe.',
+                'popup_blocked' => 'Je browser heeft het venster geblokkeerd. Sta pop-ups toe voor AiWazz Publish en probeer het opnieuw.',
+                'scope_not_granted' => 'AiWazz Publish heeft toegang nodig tot het bestand dat je kiest. Probeer het opnieuw en sta het toe.',
                 'session_expired' => 'Je sessie is verlopen. Open de bron opnieuw.',
                 'video_not_ready' => 'Google Photos verwerkt deze video nog. Probeer het over een paar minuten opnieuw.',
                 'google_connect_failed' => 'Kan geen verbinding maken met Google. Probeer het opnieuw.',
@@ -401,7 +401,7 @@ return [
                 'play' => 'Voorbeeld afspelen',
                 'pause' => 'Voorbeeld pauzeren',
                 'remove' => 'Muziek verwijderen',
-                'part_hint' => 'Instagram laat TryPost niet kiezen welk deel van het nummer speelt.',
+                'part_hint' => 'Instagram laat AiWazz Publish niet kiezen welk deel van het nummer speelt.',
                 'volume' => 'Volume',
                 'video_volume' => 'Video',
                 'audio_volume' => 'Muziek',
@@ -1077,7 +1077,7 @@ return [
         'instagram_comment_warning' => [
             'badge' => 'Let op',
             'title' => 'Eerste reactie niet toegevoegd',
-            'description' => 'Instagram gaf de ID van dit bericht niet terug, dus TryPost kon je eerste reactie niet toevoegen. Voeg die toe op Instagram.',
+            'description' => 'Instagram gaf de ID van dit bericht niet terug, dus AiWazz Publish kon je eerste reactie niet toevoegen. Voeg die toe op Instagram.',
         ],
         'facebook_cover_warning' => [
             'badge' => 'Let op',
@@ -1159,7 +1159,7 @@ return [
         ],
         'created_by' => 'Gemaakt door :name :when',
         'welcome' => [
-            'title' => 'Welkom bij TryPost 👋',
+            'title' => 'Welkom bij AiWazz Publish 👋',
             'description' => 'Koppel een kanaal om je posts te plannen en te publiceren.',
             'invite' => 'Nodig je team uit',
             'connect_more' => 'Meer kanalen koppelen',

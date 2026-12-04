@@ -12,8 +12,8 @@ return [
     'blocked_contact' => 'Contactar con soporte',
 
     'flash' => [
-        'welcome' => '¡Bienvenido a TryPost!',
-        'welcome_trial' => '¡Bienvenido a TryPost! Tu prueba ha comenzado.',
+        'welcome' => '¡Bienvenido a AiWazz Publish!',
+        'welcome_trial' => '¡Bienvenido a AiWazz Publish! Tu prueba ha comenzado.',
     ],
 
     'legal' => 'Al continuar, aceptas nuestros <a href=":terms_url" target="_blank">Términos de Servicio</a> y <a href=":privacy_url" target="_blank">Política de Privacidad</a>.',
@@ -27,7 +27,7 @@ return [
         ],
         'diego' => [
             'role' => 'CEO, Globalfy.com',
-            'quote' => 'Me gusta lo fácil que es usar TryPost. Puedo crear una publicación directamente en Claude y luego usar el MCP para publicarla y programarla. Lo configuré en cinco minutos.',
+            'quote' => 'Me gusta lo fácil que es usar AiWazz Publish. Puedo crear una publicación directamente en Claude y luego usar el MCP para publicarla y programarla. Lo configuré en cinco minutos.',
         ],
         'luiz' => [
             'role' => 'Creador de contenido',
@@ -52,7 +52,7 @@ return [
     'github_email_unavailable' => 'No fue posible obtener tu correo de GitHub. Haz tu correo público en GitHub o concede el permiso de correo y vuelve a intentar.',
 
     'login' => [
-        'title' => 'Inicia sesión en TryPost',
+        'title' => 'Inicia sesión en AiWazz Publish',
         'page_title' => 'Iniciar sesión',
         'email' => 'Correo electrónico',
         'password' => 'Contraseña',
@@ -66,7 +66,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'Crea una cuenta de TryPost',
+        'title' => 'Crea una cuenta de AiWazz Publish',
         'page_title' => 'Registro',
         'name' => 'Nombre',
         'name_placeholder' => 'Nombre completo',

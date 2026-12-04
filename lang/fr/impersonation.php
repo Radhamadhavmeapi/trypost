@@ -3,6 +3,6 @@
 declare(strict_types=1);
 
 return [
-    'banner' => 'Vous voyez TryPost en tant que :name (:email).',
+    'banner' => 'Vous voyez AiWazz Publish en tant que :name (:email).',
     'stop' => 'Quitter la vue',
 ];

@@ -205,14 +205,14 @@ const paintSignature = (context: CanvasRenderingContext2D): void => {
 
     context.font = font;
 
-    const width = logo + 16 + context.measureText('TryPost').width;
+    const width = logo + 16 + context.measureText('AiWazz Publish').width;
     const left = (SIZE.width - width) / 2;
     const centre = SIZE.height - 150;
 
     paintLogo(context, { x: left, y: centre - logo / 2 }, logo);
     writeText(
         context,
-        'TryPost',
+        'AiWazz Publish',
         { x: left + logo + 16, y: centre + 2 },
         {
             font,

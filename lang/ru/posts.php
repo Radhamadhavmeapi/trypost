@@ -89,8 +89,8 @@ return [
             'edit_in_canva' => 'Редактировать :name в Canva',
             'errors' => [
                 'import_failed' => 'Не удалось импортировать файл. Попробуйте ещё раз.',
-                'popup_blocked' => 'Браузер заблокировал окно. Разрешите всплывающие окна для TryPost и попробуйте снова.',
-                'scope_not_granted' => 'TryPost нужен доступ к выбранному файлу. Попробуйте снова и разрешите доступ.',
+                'popup_blocked' => 'Браузер заблокировал окно. Разрешите всплывающие окна для AiWazz Publish и попробуйте снова.',
+                'scope_not_granted' => 'AiWazz Publish нужен доступ к выбранному файлу. Попробуйте снова и разрешите доступ.',
                 'session_expired' => 'Сеанс истёк. Откройте источник снова.',
                 'video_not_ready' => 'Google Photos ещё обрабатывает это видео. Повторите попытку через несколько минут.',
                 'google_connect_failed' => 'Не удалось подключиться к Google. Попробуйте ещё раз.',
@@ -401,7 +401,7 @@ return [
                 'play' => 'Слушать',
                 'pause' => 'Пауза',
                 'remove' => 'Убрать музыку',
-                'part_hint' => 'Instagram не позволяет TryPost выбрать, какой фрагмент трека звучит.',
+                'part_hint' => 'Instagram не позволяет AiWazz Publish выбрать, какой фрагмент трека звучит.',
                 'volume' => 'Громкость',
                 'video_volume' => 'Видео',
                 'audio_volume' => 'Музыка',
@@ -1077,7 +1077,7 @@ return [
         'instagram_comment_warning' => [
             'badge' => 'Внимание',
             'title' => 'Первый комментарий не добавлен',
-            'description' => 'Instagram не вернул ID этой публикации, поэтому TryPost не смог добавить первый комментарий. Добавьте его в Instagram.',
+            'description' => 'Instagram не вернул ID этой публикации, поэтому AiWazz Publish не смог добавить первый комментарий. Добавьте его в Instagram.',
         ],
         'facebook_cover_warning' => [
             'badge' => 'Внимание',
@@ -1159,7 +1159,7 @@ return [
         ],
         'created_by' => 'Создано: :name :when',
         'welcome' => [
-            'title' => 'Добро пожаловать в TryPost 👋',
+            'title' => 'Добро пожаловать в AiWazz Publish 👋',
             'description' => 'Подключите канал, чтобы начать планировать и публиковать посты.',
             'invite' => 'Пригласить команду',
             'connect_more' => 'Подключить ещё каналы',

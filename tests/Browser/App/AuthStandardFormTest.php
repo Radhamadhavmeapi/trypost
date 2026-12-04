@@ -64,7 +64,7 @@ test('the blocked login opens a suspension screen with a support link', function
 
     $page->assertPathIs(route('login.blocked', absolute: false))
         ->assertSee('Your account is suspended')
-        ->assertAttribute('@blocked-contact-support', 'href', 'mailto:support@trypost.it')
+        ->assertAttribute('@blocked-contact-support', 'href', 'mailto:radhamadhavwebstore@gmail.com')
         ->assertNoJavaScriptErrors();
 
     $page->assertMissing('@blocked-back-to-login');

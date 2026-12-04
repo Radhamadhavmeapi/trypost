@@ -80,6 +80,8 @@ export interface NavItem {
 export interface LegalLinks {
     terms: string;
     privacy: string;
+    /** AiWazz: data deletion page. */
+    dataDeletion?: string;
 }
 
 export interface CanvaPresetOption {

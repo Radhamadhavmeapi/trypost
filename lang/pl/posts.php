@@ -89,8 +89,8 @@ return [
             'edit_in_canva' => 'Edytuj :name w Canva',
             'errors' => [
                 'import_failed' => 'Nie udało się zaimportować pliku. Spróbuj ponownie.',
-                'popup_blocked' => 'Przeglądarka zablokowała okno. Zezwól na wyskakujące okienka dla TryPost i spróbuj ponownie.',
-                'scope_not_granted' => 'TryPost potrzebuje dostępu do wybranego pliku. Spróbuj ponownie i zezwól na dostęp.',
+                'popup_blocked' => 'Przeglądarka zablokowała okno. Zezwól na wyskakujące okienka dla AiWazz Publish i spróbuj ponownie.',
+                'scope_not_granted' => 'AiWazz Publish potrzebuje dostępu do wybranego pliku. Spróbuj ponownie i zezwól na dostęp.',
                 'session_expired' => 'Sesja wygasła. Otwórz źródło ponownie.',
                 'video_not_ready' => 'Google Photos nadal przetwarza ten film. Spróbuj ponownie za kilka minut.',
                 'google_connect_failed' => 'Nie udało się połączyć z Google. Spróbuj ponownie.',
@@ -401,7 +401,7 @@ return [
                 'play' => 'Odtwórz',
                 'pause' => 'Wstrzymaj',
                 'remove' => 'Usuń muzykę',
-                'part_hint' => 'Instagram nie pozwala TryPost wybrać, który fragment utworu jest odtwarzany.',
+                'part_hint' => 'Instagram nie pozwala AiWazz Publish wybrać, który fragment utworu jest odtwarzany.',
                 'volume' => 'Głośność',
                 'video_volume' => 'Wideo',
                 'audio_volume' => 'Muzyka',
@@ -1077,7 +1077,7 @@ return [
         'instagram_comment_warning' => [
             'badge' => 'Uwaga',
             'title' => 'Nie dodano pierwszego komentarza',
-            'description' => 'Instagram nie zwrócił identyfikatora tego posta, więc TryPost nie mógł dodać pierwszego komentarza. Dodaj go na Instagramie.',
+            'description' => 'Instagram nie zwrócił identyfikatora tego posta, więc AiWazz Publish nie mógł dodać pierwszego komentarza. Dodaj go na Instagramie.',
         ],
         'facebook_cover_warning' => [
             'badge' => 'Uwaga',
@@ -1159,7 +1159,7 @@ return [
         ],
         'created_by' => 'Utworzone przez :name :when',
         'welcome' => [
-            'title' => 'Witaj w TryPost 👋',
+            'title' => 'Witaj w AiWazz Publish 👋',
             'description' => 'Połącz kanał, aby zacząć planować i publikować posty.',
             'invite' => 'Zaproś zespół',
             'connect_more' => 'Połącz więcej kanałów',
