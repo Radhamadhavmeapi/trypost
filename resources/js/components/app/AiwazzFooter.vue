@@ -48,13 +48,18 @@ const links = computed(() =>
             >
         </nav>
         <p class="m-0">
-            Powered by open-source TryPost ·
-            <a
-                :href="SOURCE_URL"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="aiwazz-footer-source"
-                >Source code</a
+            <span class="whitespace-nowrap"
+                >Powered by open-source TryPost</span
+            >
+            <span class="whitespace-nowrap">
+                ·
+                <a
+                    :href="SOURCE_URL"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="aiwazz-footer-source"
+                    >Source code</a
+                ></span
             >
         </p>
     </footer>
