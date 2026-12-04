@@ -128,13 +128,13 @@
 
 .dark {
     --background: #0a0a0b;
-    --raised: #15161c;
+    --raised: #1c1e23;
     --foreground: #f4f6fb;
-    --card: #121318;
+    --card: #17191e;
     --card-foreground: #f4f6fb;
-    --popover: #17181f;
+    --popover: #212328;
     --popover-foreground: #f4f6fb;
-    --tooltip: #2a2d38;
+    --tooltip: #383a3f;
     --tooltip-foreground: #ffffff;
     --primary: #8b93f5;
     --primary-foreground: #0a0a0b;
@@ -143,12 +143,12 @@
     --primary-strong-foreground: #0a0a0b;
     --primary-subtle: #161a45;
     --primary-selected: #8b93f533;
-    --secondary: #1d1f27;
+    --secondary: #2c2e33;
     --secondary-foreground: #f4f6fb;
-    --muted: #16171d;
+    --muted: #1e2025;
     --muted-foreground: #a3acbd;
     --subtle-foreground: #7c8598;
-    --accent: #1b1d25;
+    --accent: #282a2f;
     --accent-foreground: #f4f6fb;
     --destructive: #ef4444;
     --destructive-foreground: #ffffff;
@@ -157,15 +157,15 @@
     --critical-hover: #991b1b;
     --critical-subtle: #2a1212;
     --success: #4ade80;
-    --success-subtle: #12301f;
+    --success-subtle: #1d4a33;
     --success-text: #86efac;
     --error: #ef4444;
     --warning: #fbbf24;
     --info: #8b93f5;
-    --info-subtle: #161a45;
+    --info-subtle: #1b2366;
     --info-text: #c7cbfb;
-    --border: #24262f;
-    --border-strong: #30333e;
+    --border: #2c2e33;
+    --border-strong: #383a3f;
     --input: #6b7489;
     --ring: #8b93f5;
     --primary-text: #a5acf8;
@@ -190,10 +190,10 @@
     --sidebar-foreground: #f4f6fb;
     --sidebar-primary: #1a1f55;
     --sidebar-primary-foreground: #c7cbfb;
-    --sidebar-accent: #1b1d25;
+    --sidebar-accent: #282a2f;
     --sidebar-accent-foreground: #f4f6fb;
     --sidebar-action-hover: rgb(255 255 255 / 0.06);
-    --sidebar-border: #1d1f27;
+    --sidebar-border: #2c2e33;
     --sidebar-ring: #8b93f5;
     --brand-gradient: linear-gradient(
         135deg,
@@ -239,7 +239,7 @@
         [data-slot='drawer-content']
     ) {
     --background: var(--raised);
-    --muted: #101116;
+    --muted: #0d0f14;
 }
 
 @theme inline {

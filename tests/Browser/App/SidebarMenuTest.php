@@ -177,7 +177,7 @@ test('the sidebar new button and its menu use the brand colors', function () {
         })()
     JS);
 
-    expect($colors)->toBe(['rgb(109, 40, 217)', 'rgb(255, 255, 255)', '8px', 'none']);
+    expect($colors)->toBe(['rgb(45, 54, 219)', 'rgb(255, 255, 255)', '10px', 'none']);
 
     $page->click('@sidebar-new');
     waitForSidebarTestId($page, 'sidebar-new-idea');
@@ -196,7 +196,7 @@ test('the sidebar new button and its menu use the brand colors', function () {
         })()
     JS);
 
-    expect($menuColors)->toBe(['rgb(221, 214, 254)', 'rgb(237, 233, 254)']);
+    expect($menuColors)->toBe(['rgb(224, 227, 252)', 'rgb(238, 240, 253)']);
 
     $page->assertNoJavaScriptErrors();
 });
@@ -239,7 +239,7 @@ test('workspaces without a logo use the brand colors in the workspace menu', fun
         })()
     JS);
 
-    expect($colors)->toBe(['rgb(237, 233, 254)', 'rgb(109, 40, 217)']);
+    expect($colors)->toBe(['rgb(238, 240, 253)', 'rgb(45, 54, 219)']);
 
     $page->assertNoJavaScriptErrors();
 });

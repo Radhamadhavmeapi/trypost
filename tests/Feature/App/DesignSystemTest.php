@@ -2,46 +2,49 @@
 
 declare(strict_types=1);
 
+// AiWazz: the expected values are the AiWazz Publish tokens, not TryPost's.
 test('the shared tokens match the design system', function () {
     $styles = file_get_contents(resource_path('css/app.css'));
     $buttons = file_get_contents(resource_path('js/components/ui/button/index.ts'));
 
     expect($styles)
-        ->toContain('--primary: #ddd6fe;')
-        ->toContain('--primary-foreground: #292928;')
-        ->toContain('--primary-hover: #c4b5fd;')
-        ->toContain('--primary-strong: #6d28d9;')
-        ->toContain('--primary-subtle: #ede9fe;')
-        ->toContain('--primary-text: #6d28d9;')
-        ->toContain('--ring: #7c3aed;')
-        ->toContain('--sidebar-primary: #ddd6fe;')
-        ->toContain('--success-subtle: #d9f1d1;')
-        ->toContain('--success-text: #337046;')
+        ->toContain('--primary: #e0e3fc;')
+        ->toContain('--primary-foreground: #0b1250;')
+        ->toContain('--primary-hover: #cbd0fa;')
+        ->toContain('--primary-strong: #2d36db;')
+        ->toContain('--primary-subtle: #eef0fd;')
+        ->toContain('--primary-text: #2d36db;')
+        ->toContain('--ring: #2d36db;')
+        ->toContain('--sidebar-primary: #e8eafc;')
+        ->toContain('--success-subtle: #dcfce7;')
+        ->toContain('--success-text: #166534;')
         ->toContain('--color-primary-strong: var(--primary-strong);')
-        ->toContain('--foreground: #292928;')
-        ->toContain('--border: #eae8e5;')
-        ->toContain('--border-strong: #dedcd9;')
-        ->toContain('--sidebar: #f7f6f3;')
-        ->toContain('--success: #4e975b;')
+        ->toContain('--foreground: #111729;')
+        ->toContain('--border: #e3e7ef;')
+        ->toContain('--border-strong: #cdd4e0;')
+        ->toContain('--sidebar: #ffffff;')
+        ->toContain('--success: #15803d;')
         ->toContain('--color-success: var(--success);')
-        ->toContain('--destructive-text: #7f0f00;')
+        ->toContain('--destructive-text: #991b1b;')
         ->toContain('--color-destructive-text: var(--destructive-text);')
-        ->toContain('--critical: #ffb2a8;')
-        ->toContain('--critical-hover: #ff8575;')
+        ->toContain('--critical: #fecaca;')
+        ->toContain('--critical-hover: #fca5a5;')
         ->toContain('--color-critical: var(--critical);')
         ->toContain("'Inter', ui-sans-serif")
-        ->toContain("'Outfit', ui-sans-serif")
+        ->toContain("'Poppins', ui-sans-serif")
         ->toContain('--font-heading: var(--font-heading);')
-        ->toContain('--radius: 0.5rem;')
+        ->toContain('--radius: 0.625rem;')
         ->toContain('--text-sm: 14px;')
         ->toContain('--rating: #b45309;')
-        ->toContain('--rating: #facc15;')
+        ->toContain('--rating: #fbbf24;')
         ->toContain('--color-rating: var(--rating);');
 
     expect($styles)->not->toContain('#fa5d19');
 
+    // AiWazz: fonts are self-hosted (resources/css/fonts.css), not Google Fonts.
     expect(file_get_contents(resource_path('views/app.blade.php')))
-        ->toContain('family=Inter:wght@400..700&family=Outfit:wght@400;500;600;700');
+        ->not->toContain('fonts.googleapis.com');
+    expect($styles)->toContain("@import './fonts.css';");
 
     expect(file_get_contents(resource_path('js/components/ui/badge/index.ts')))
         ->toContain('bg-success-subtle text-success-text');
