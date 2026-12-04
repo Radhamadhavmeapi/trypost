@@ -146,7 +146,7 @@ jobs:
             echo "$path OK ($# headings found)"
           }
           check /legal/privacy '<h1>Privacy Policy</h1>' 'When you connect Facebook or Instagram' 'When you connect YouTube' 'YouTube API Services' 'https://www.youtube.com/t/terms' 'https://policies.google.com/privacy' 'Disconnecting accounts and revoking access'
-          check /legal/terms '<h1>Terms of Service</h1>' 'https://www.youtube.com/t/terms' 'Acceptable use' 'Limitation of liability' 'governed by the laws of India'
+          check /legal/terms '<h1>Terms of Service</h1>' 'https://www.youtube.com/t/terms' 'Acceptable use' 'Limitation of liability' 'governed by the laws of India' 'courts in Thane, Maharashtra, India' 'at least 18 years old'
           check /legal/data-deletion '<h1>Data Deletion Instructions</h1>' 'Data deletion request' 'within 30 days' 'What gets deleted'
 
       - uses: actions/setup-node@v5

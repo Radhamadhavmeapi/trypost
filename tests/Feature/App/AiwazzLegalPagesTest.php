@@ -27,7 +27,7 @@ test('each legal page is public and renders its policy text', function (string $
         'https://www.youtube.com/t/terms',
         'https://policies.google.com/privacy',
         'Cookies',
-        'not intended for children under 13',
+        'only for people aged 18 or over',
         'Last updated',
     ]],
     'terms' => ['/legal/terms', [
@@ -37,6 +37,8 @@ test('each legal page is public and renders its policy text', function (string $
         'No warranty',
         'Limitation of liability',
         'governed by the laws of India',
+        'courts in Thane, Maharashtra, India',
+        'at least 18 years old',
     ]],
     'data deletion' => ['/legal/data-deletion', [
         '<h1>Data Deletion Instructions</h1>',

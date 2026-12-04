@@ -127,7 +127,7 @@
     </p>
 
     <h2>10. Children</h2>
-    <p>AiWazz Publish is not intended for children under 13, and we do not knowingly collect data from them. If you believe a child has given us data, contact us and we will delete it.</p>
+    <p>AiWazz Publish is only for people aged 18 or over. It is not intended for children (anyone under 18), and we do not knowingly collect their data. If you believe a child has given us data, contact us and we will delete it.</p>
 
     <h2>11. Changes to this policy</h2>
     <p>We may update this policy. We will change the "Last updated" date above and, for important changes, tell you by email or in the app before they take effect.</p>

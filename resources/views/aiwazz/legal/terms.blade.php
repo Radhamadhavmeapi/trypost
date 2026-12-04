@@ -38,7 +38,7 @@
     <ul>
         <li>You must give accurate information and keep your password and sign-in methods secure.</li>
         <li>You are responsible for everything that happens under your account and in your workspaces, including actions by members you invite.</li>
-        <li>You must be at least 13 years old, and old enough to enter a binding agreement where you live. If you use the service for an organisation, you confirm you are authorised to accept these Terms for it.</li>
+        <li>You must be at least 18 years old. If you use the service for an organisation, you confirm you are authorised to accept these Terms for it.</li>
         <li>Tell us right away at <a href="mailto:radhamadhavwebstore@gmail.com">radhamadhavwebstore@gmail.com</a> if you think your account has been misused.</li>
     </ul>
 
@@ -92,7 +92,7 @@
     <p>We may update these Terms. We will change the "Last updated" date and, for important changes, tell you by email or in the app. Using the service after a change means you accept the new Terms.</p>
 
     <h2>11. Governing law</h2>
-    <p>These Terms are governed by the laws of India. Any dispute will be subject to the exclusive jurisdiction of the courts in India.</p>
+    <p>These Terms are governed by the laws of India. Any dispute will be subject to the exclusive jurisdiction of the courts in Thane, Maharashtra, India.</p>
 
     <h2>12. Contact</h2>
     <p>
