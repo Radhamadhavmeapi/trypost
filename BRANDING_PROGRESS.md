@@ -1,0 +1,64 @@
+# AiWazz Publish: branding progress
+
+Fork of TryPost (AGPL-3.0) rebranded as **AiWazz Publish** for https://publish.aiwazz.in.
+Branch `aiwazz`; upstream = https://github.com/trypostit/trypost. Every changed file and the reason is listed in [BRANDING.md](BRANDING.md).
+
+## Phase 1: Setup and reading ✅
+- [x] Clone fork (over HTTPS via `gh`: the local SSH key is not registered on GitHub), branch `aiwazz` from `main` (`71af9ad7`)
+- [x] Remote `upstream` added; fork was level with upstream/main at start (0 behind / 0 ahead)
+- [x] Brand kit unzipped to `../brand/kit/`; README + guidelines PDF read
+- [x] `../brand/brand.json` written (colours, neutral scale, states, fonts, radius, logo paths, usage rules)
+- [x] UI architecture read and summarised (see "File map" below)
+
+## Phase 2: Design direction ⏳
+- [ ] Apply new tokens to one screen (calendar) and screenshot
+- [ ] **Wait for OK on direction**
+
+## Phase 3: Branding
+- [ ] APP_NAME / VITE_APP_NAME, `<title>`, meta tags, PWA manifest
+- [ ] `lang/*`: brand word only (TryPost → AiWazz Publish), ~63 strings × 17 locales
+- [ ] Logos: sidebar (full + icon), auth, loading, emails (maizzle rebuild), favicon set, OG image
+- [ ] Hide changelog/What's New, TryPost tours, Cloud upsells, Discord/community links, Affonso pixel, GTM
+- [ ] Support links → WhatsApp (number needed) + email
+- [ ] Footer: /legal/privacy, /legal/terms, /legal/data-deletion + AGPL source link
+
+## Phase 4: UI restyle
+- [ ] Tokens (light + dark), self-hosted fonts
+- [ ] Sidebar + top bar to MsgCrm/MeAPI reference; ⌘K palette (already exists upstream, restyle)
+- [ ] Dashboard/home
+- [ ] Shared components, auth split layout, MCP authorise screen
+- [ ] Key pages, responsive, dark mode
+- [ ] Local Docker run, seeded data, Playwright screenshots → `screenshots/`
+- [ ] Tests + linters pass
+
+## Phase 5: Build pipeline
+- [ ] GH Actions: build `production` linux/amd64 on push to `aiwazz` → `ghcr.io/radhamadhavmeapi/trypost:aiwazz` + `:<short-sha>`
+- [ ] `VITE_REVERB_APP_KEY` as Actions secret
+- [ ] First green build
+
+## Phase 6: Deploy
+- [ ] Before snapshot, backup, disk check, pull, switch tag, migrate, health checks, rollback plan
+- [ ] `scripts/update-aiwazz-publish.sh`
+
+## Open items / blockers
+- Docker Desktop or OrbStack is **not installed** on this Mac (needed for Phase 2 screenshot and Phase 4 testing).
+- WhatsApp support number needed (Phase 3).
+- No dashboard page exists upstream: `/` redirects to the calendar. A home dashboard means one new page + route (see Phase 4 note in BRANDING.md once decided).
+
+## File map (what controls what)
+| Area | Files |
+|---|---|
+| Colours, radius, fonts, shadows (light + dark) | `resources/css/app.css` (`:root` / `.dark` variables + `@theme inline`) |
+| shadcn-vue primitives | `resources/js/components/ui/*` (style `new-york-v4`, `components.json`) |
+| App shell | `resources/js/layouts/AppSidebarLayout.vue`, `components/app/AppSidebar.vue`, `NavMain.vue`, `NavChannels.vue`, `AppHeader.vue`, `AppHeaderActions.vue`, `WorkspaceMenuContent.vue` (help/Discord/GitHub/status links) |
+| Logo | `resources/js/components/app/AppLogo.vue` (inline SVG + "trypost.it" text, used everywhere) |
+| Auth / OAuth | `layouts/AuthSplitLayout.vue`, `AuthLayout.vue`, `AuthorizeLayout.vue`, `pages/app/auth/*`, `pages/app/mcp/Authorize.vue` |
+| Command palette | `components/app/command-palette/*` (already exists) |
+| Changelog / tours | `components/app/changelog/*`, `components/app/tours/*`; config `trypost.changelog.enabled`, `trypost.tours.enabled` |
+| HTML shell, `<title>`, favicons, fonts, GTM, Affonso | `resources/views/app.blade.php`, `resources/views/partials/{gtm,affonso}.blade.php` |
+| Emails | Source `maizzle/` (layouts, components, templates) → compiled into `resources/views/mail/*.blade.php` |
+| Static assets | `public/favicon.*`, `public/apple-touch-icon.png`, `public/images/trypost/` |
+| Copy (17 locales) | `lang/<locale>/*.php` (~63 "TryPost" strings per locale) |
+| App settings | `config/trypost.php` (self-hosted, changelog, tours, legal URLs default to trypost.it) |
+| Image build | `.github/workflows/release-docker.yml` (tags only, multi-arch), `docker/Dockerfile` (`VITE_*` build args) |
+| CI checks | `.github/workflows/lint.yml` (pint, prettier, eslint), `tests.yml` (pest + browser tests) |
