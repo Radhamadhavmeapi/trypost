@@ -2,216 +2,233 @@
 @import 'tw-animate-css';
 @import 'vue-sonner/style.css';
 @import './json-viewer.css';
+@import './fonts.css';
 @plugin '@tailwindcss/typography';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @custom-variant dark (&:is(.dark *));
 
+/* AiWazz Publish design tokens (light + dark).
+ * Source: brand/brand.json, from the AiWazz Brand Kit v1.0. Variable NAMES are
+ * upstream's; only values changed, so components keep working and upstream
+ * merges stay small. Roles kept from upstream:
+ *   --primary         soft brand tint (highlights, active rows; dark: button)
+ *   --primary-strong  solid brand colour (light-mode primary button)
+ * Royal Indigo #2D36DB = primary-strong / text / ring. Neutrals: cool slate
+ * anchored on Cloud #F4F6FB, Slate #64748B, Midnight Navy #070D25; dark mode
+ * on Ink #0A0A0B. All text pairs checked to WCAG AA. */
 :root,
 [data-light-theme] {
     --background: #ffffff;
-    --foreground: #292928;
+    --foreground: #111729;
     --card: #ffffff;
-    --card-foreground: #292928;
+    --card-foreground: #111729;
     --popover: #ffffff;
-    --popover-foreground: #292928;
-    --tooltip: #292928;
+    --popover-foreground: #111729;
+    --tooltip: #111729;
     --tooltip-foreground: #ffffff;
-    --primary: #ddd6fe;
-    --primary-foreground: #292928;
-    --primary-hover: #c4b5fd;
-    --primary-strong: #6d28d9;
+    --primary: #e0e3fc;
+    --primary-foreground: #0b1250;
+    --primary-hover: #cbd0fa;
+    --primary-strong: #2d36db;
     --primary-strong-foreground: #ffffff;
-    --primary-subtle: #ede9fe;
-    --primary-selected: #8b5cf633;
-    --secondary: #eae8e5;
-    --secondary-foreground: #292928;
-    --muted: #f7f6f3;
-    --muted-foreground: #5a5a59;
-    --subtle-foreground: #6f6e6c;
-    --accent: #f3f2f0;
-    --accent-foreground: #292928;
-    --destructive: #c02e1c;
+    --primary-subtle: #eef0fd;
+    --primary-selected: #2d36db1f;
+    --secondary: #eef1f7;
+    --secondary-foreground: #111729;
+    --muted: #f4f6fb;
+    --muted-foreground: #475569;
+    --subtle-foreground: #64748b;
+    --accent: #f1f3f9;
+    --accent-foreground: #111729;
+    --destructive: #dc2626;
     --destructive-foreground: #ffffff;
-    --destructive-text: #7f0f00;
-    --critical: #ffb2a8;
-    --critical-hover: #ff8575;
-    --critical-subtle: #ffdbd6;
-    --success: #4e975b;
-    --success-subtle: #d9f1d1;
-    --success-text: #337046;
-    --error: #c02e1c;
-    --warning: #d97706;
-    --info: #2563eb;
-    --info-subtle: #def0ff;
-    --info-text: #004781;
-    --border: #eae8e5;
-    --border-strong: #dedcd9;
-    --input: #8c8b88;
-    --ring: #7c3aed;
-    --primary-text: #6d28d9;
-    --primary-text-hover: #5b21b6;
+    --destructive-text: #991b1b;
+    --critical: #fecaca;
+    --critical-hover: #fca5a5;
+    --critical-subtle: #fee2e2;
+    --success: #15803d;
+    --success-subtle: #dcfce7;
+    --success-text: #166534;
+    --error: #dc2626;
+    --warning: #b45309;
+    --info: #2d36db;
+    --info-subtle: #e8eafc;
+    --info-text: #1e26b0;
+    --border: #e3e7ef;
+    --border-strong: #cdd4e0;
+    --input: #8390a5;
+    --ring: #2d36db;
+    --primary-text: #2d36db;
+    --primary-text-hover: #232bb5;
     --rating: #b45309;
-    --chart-1: #4c1d95;
-    --chart-2: #6d28d9;
-    --chart-3: #7c3aed;
-    --chart-4: #a78bfa;
-    --chart-5: #ddd6fe;
-    --series-1: #7c3aed;
-    --series-2: #eb6834;
-    --series-3: #1baf7a;
-    --series-4: #eda100;
-    --series-5: #e87ba4;
-    --series-6: #008300;
-    --series-7: #2a78d6;
+    --chart-1: #1e26b0;
+    --chart-2: #2d36db;
+    --chart-3: #5a63e6;
+    --chart-4: #8b93f5;
+    --chart-5: #c7cbfb;
+    --series-1: #2d36db;
+    --series-2: #e8833a;
+    --series-3: #0e9f8e;
+    --series-4: #d99a00;
+    --series-5: #d6409f;
+    --series-6: #15803d;
+    --series-7: #51b2f6;
     --series-8: #e34948;
-    --series-9: #0891b2;
+    --series-9: #7420dd;
     --series-10: #a16207;
-    --sidebar: #f7f6f3;
-    --sidebar-foreground: #292928;
-    --sidebar-primary: #ddd6fe;
-    --sidebar-primary-foreground: #292928;
-    --sidebar-accent: #eae8e5;
-    --sidebar-accent-foreground: #292928;
-    --sidebar-action-hover: rgb(51 34 0 / 0.06);
-    --sidebar-border: #eae8e5;
-    --sidebar-ring: #7c3aed;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #111729;
+    --sidebar-primary: #e8eafc;
+    --sidebar-primary-foreground: #1e26b0;
+    --sidebar-accent: #eef0fd;
+    --sidebar-accent-foreground: #1e26b0;
+    --sidebar-action-hover: rgb(15 23 42 / 0.05);
+    --sidebar-border: #e3e7ef;
+    --sidebar-ring: #2d36db;
+    --brand-gradient: linear-gradient(
+        135deg,
+        #51b2f6 0%,
+        #2d36db 50%,
+        #7420dd 100%
+    );
     --font-sans:
-        'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-        'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+        'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+        'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
     --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
     --font-mono:
-        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-        'Liberation Mono', 'Courier New', monospace;
+        'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace,
+        SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+        'Courier New', monospace;
     --font-heading:
-        'Outfit', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        'Poppins', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
         'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-display: var(--font-heading);
-    --font-logo: 'Roboto Slab', ui-serif, Georgia, serif;
-    --radius: 0.5rem;
-    --shadow-2xs: 0 1px 2px #0000000a;
-    --shadow-xs: 0 1px 2px #0000000f;
-    --shadow-sm: 0 1px 2px #0000000f, 0 1px 3px #0000001a;
-    --shadow: 0 1px 2px #0000000f, 0 1px 3px #0000001a;
+    --font-logo: var(--font-heading);
+    --radius: 0.625rem;
+    --shadow-2xs: 0 1px 2px rgb(15 23 42 / 0.03);
+    --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.04);
+    --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.05);
+    --shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.05);
     --shadow-md:
-        0 0 1px 1px #331f0017, 0 4px 8px -4px #2e1c001f,
-        0 16px 24px -8px #2e1c001f;
+        0 0 0 1px rgb(15 23 42 / 0.05), 0 4px 8px -4px rgb(15 23 42 / 0.08),
+        0 16px 24px -8px rgb(15 23 42 / 0.1);
     --shadow-lg:
-        0 0 0 1px #00000014, 0 1px 1px #00000005, 0 4px 8px -4px #0000000a,
-        0 16px 24px -8px #0000000f;
-    --shadow-xl:
-        0 0 0 1px #00000014, 0 1px 1px #00000005, 0 4px 8px -4px #0000000a,
-        0 16px 24px -8px #0000000f;
-    --shadow-2xl:
-        0 0 0 1px #00000014, 0 1px 1px #00000005, 0 4px 8px -4px #0000000a,
-        0 16px 24px -8px #0000000f;
+        0 0 0 1px rgb(15 23 42 / 0.06), 0 1px 1px rgb(15 23 42 / 0.02),
+        0 4px 8px -4px rgb(15 23 42 / 0.05),
+        0 16px 24px -8px rgb(15 23 42 / 0.08);
+    --shadow-xl: var(--shadow-lg);
+    --shadow-2xl: var(--shadow-lg);
     --tracking-normal: 0em;
     --spacing: 0.25rem;
 }
 
 .dark {
-    --background: #111111;
-    --raised: #1e1e1e;
-    --foreground: #f7f6f3;
-    --card: #191919;
-    --card-foreground: #f7f6f3;
-    --popover: #232323;
-    --popover-foreground: #f7f6f3;
-    --tooltip: #3a3a39;
+    --background: #0a0a0b;
+    --raised: #15161c;
+    --foreground: #f4f6fb;
+    --card: #121318;
+    --card-foreground: #f4f6fb;
+    --popover: #17181f;
+    --popover-foreground: #f4f6fb;
+    --tooltip: #2a2d38;
     --tooltip-foreground: #ffffff;
-    --primary: #c4b5fd;
-    --primary-foreground: #292928;
-    --primary-hover: #ddd6fe;
-    --primary-strong: #a78bfa;
-    --primary-strong-foreground: #1e1530;
-    --primary-subtle: #2e1065;
-    --primary-selected: #8b5cf633;
-    --secondary: #2e2e2e;
-    --secondary-foreground: #f7f6f3;
-    --muted: #202020;
-    --muted-foreground: #bcbab6;
-    --subtle-foreground: #8c8b88;
-    --accent: #2a2a2a;
-    --accent-foreground: #f7f6f3;
+    --primary: #8b93f5;
+    --primary-foreground: #0a0a0b;
+    --primary-hover: #a5acf8;
+    --primary-strong: #8b93f5;
+    --primary-strong-foreground: #0a0a0b;
+    --primary-subtle: #161a45;
+    --primary-selected: #8b93f533;
+    --secondary: #1d1f27;
+    --secondary-foreground: #f4f6fb;
+    --muted: #16171d;
+    --muted-foreground: #a3acbd;
+    --subtle-foreground: #7c8598;
+    --accent: #1b1d25;
+    --accent-foreground: #f4f6fb;
     --destructive: #ef4444;
     --destructive-foreground: #ffffff;
     --destructive-text: #f87171;
     --critical: #7f1d1d;
     --critical-hover: #991b1b;
-    --critical-subtle: #2a1210;
-    --success: #74c079;
-    --success-subtle: #29493c;
-    --success-text: #b0ec9c;
+    --critical-subtle: #2a1212;
+    --success: #4ade80;
+    --success-subtle: #12301f;
+    --success-text: #86efac;
     --error: #ef4444;
-    --warning: #d97706;
-    --info: #2563eb;
-    --info-subtle: #0c2a4a;
-    --info-text: #9fd0ff;
-    --border: #2e2e2e;
-    --border-strong: #3a3a3a;
-    --input: #6b6a68;
-    --ring: #a78bfa;
-    --primary-text: #c4b5fd;
-    --primary-text-hover: #ddd6fe;
-    --rating: #facc15;
-    --chart-1: #ddd6fe;
-    --chart-2: #c4b5fd;
-    --chart-3: #a78bfa;
-    --chart-4: #7c3aed;
-    --chart-5: #5b21b6;
-    --series-1: #9d7af5;
-    --series-2: #d95926;
-    --series-3: #199e70;
-    --series-4: #c98500;
-    --series-5: #d55181;
-    --series-6: #008300;
-    --series-7: #3987e5;
-    --series-8: #e66767;
-    --series-9: #1f9bb8;
-    --series-10: #b07a1a;
-    --sidebar: #111111;
-    --sidebar-foreground: #f7f6f3;
-    --sidebar-primary: #c4b5fd;
-    --sidebar-primary-foreground: #292928;
-    --sidebar-accent: #2a2a2a;
-    --sidebar-accent-foreground: #f7f6f3;
-    --sidebar-action-hover: rgb(255 255 255 / 0.08);
-    --sidebar-border: #2e2e2e;
-    --sidebar-ring: #a78bfa;
+    --warning: #fbbf24;
+    --info: #8b93f5;
+    --info-subtle: #161a45;
+    --info-text: #c7cbfb;
+    --border: #24262f;
+    --border-strong: #30333e;
+    --input: #6b7489;
+    --ring: #8b93f5;
+    --primary-text: #a5acf8;
+    --primary-text-hover: #c7cbfb;
+    --rating: #fbbf24;
+    --chart-1: #c7cbfb;
+    --chart-2: #a5acf8;
+    --chart-3: #8b93f5;
+    --chart-4: #5a63e6;
+    --chart-5: #2d36db;
+    --series-1: #8b93f5;
+    --series-2: #f0a060;
+    --series-3: #2dd4bf;
+    --series-4: #f5b82e;
+    --series-5: #f472b6;
+    --series-6: #4ade80;
+    --series-7: #51b2f6;
+    --series-8: #f87171;
+    --series-9: #b07af0;
+    --series-10: #d4a24a;
+    --sidebar: #0a0a0b;
+    --sidebar-foreground: #f4f6fb;
+    --sidebar-primary: #1a1f55;
+    --sidebar-primary-foreground: #c7cbfb;
+    --sidebar-accent: #1b1d25;
+    --sidebar-accent-foreground: #f4f6fb;
+    --sidebar-action-hover: rgb(255 255 255 / 0.06);
+    --sidebar-border: #1d1f27;
+    --sidebar-ring: #8b93f5;
+    --brand-gradient: linear-gradient(
+        135deg,
+        #51b2f6 0%,
+        #2d36db 50%,
+        #7420dd 100%
+    );
     --font-sans:
-        'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-        'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+        'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+        'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
     --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
     --font-mono:
-        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-        'Liberation Mono', 'Courier New', monospace;
+        'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace,
+        SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+        'Courier New', monospace;
     --font-heading:
-        'Outfit', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        'Poppins', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
         'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-display: var(--font-heading);
-    --font-logo: 'Roboto Slab', ui-serif, Georgia, serif;
-    --radius: 0.5rem;
-    --shadow-2xs: 0 1px 2px #0000000a;
-    --shadow-xs: 0 1px 2px #0000000f;
-    --shadow-sm: 0 1px 2px #0000000f, 0 1px 3px #0000001a;
-    --shadow: 0 1px 2px #0000000f, 0 1px 3px #0000001a;
+    --font-logo: var(--font-heading);
+    --radius: 0.625rem;
+    --shadow-2xs: 0 1px 2px rgb(0 0 0 / 0.2);
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.25);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.25), 0 1px 3px rgb(0 0 0 / 0.3);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 1px 3px rgb(0 0 0 / 0.3);
     --shadow-md:
-        0 0 1px 1px #331f0017, 0 4px 8px -4px #2e1c001f,
-        0 16px 24px -8px #2e1c001f;
+        0 0 0 1px rgb(255 255 255 / 0.05), 0 4px 8px -4px rgb(0 0 0 / 0.4),
+        0 16px 24px -8px rgb(0 0 0 / 0.45);
     --shadow-lg:
-        0 0 0 1px #00000014, 0 1px 1px #00000005, 0 4px 8px -4px #0000000a,
-        0 16px 24px -8px #0000000f;
-    --shadow-xl:
-        0 0 0 1px #00000014, 0 1px 1px #00000005, 0 4px 8px -4px #0000000a,
-        0 16px 24px -8px #0000000f;
-    --shadow-2xl:
-        0 0 0 1px #00000014, 0 1px 1px #00000005, 0 4px 8px -4px #0000000a,
-        0 16px 24px -8px #0000000f;
+        0 0 0 1px rgb(255 255 255 / 0.06), 0 4px 8px -4px rgb(0 0 0 / 0.4),
+        0 16px 24px -8px rgb(0 0 0 / 0.5);
+    --shadow-xl: var(--shadow-lg);
+    --shadow-2xl: var(--shadow-lg);
 }
 
 .dark
@@ -222,7 +239,7 @@
         [data-slot='drawer-content']
     ) {
     --background: var(--raised);
-    --muted: #0f0f0f;
+    --muted: #101116;
 }
 
 @theme inline {
@@ -323,24 +340,24 @@
     }
 
     :where(
-            button:not(:disabled),
-            [role='button']:not([aria-disabled='true']),
-            [role='menuitem']:not([data-disabled]),
-            [role='menuitemcheckbox']:not([data-disabled]),
-            [role='menuitemradio']:not([data-disabled]),
-            [role='option']:not([data-disabled]),
-            [role='tab']:not([data-disabled]),
-            [role='switch']:not(:disabled),
-            [role='checkbox']:not(:disabled),
-            [role='radio']:not(:disabled),
-            [role='combobox']:not(:disabled),
-            summary,
-            label[for],
-            select:not(:disabled),
-            input[type='checkbox']:not(:disabled),
-            input[type='radio']:not(:disabled),
-            input[type='file']:not(:disabled)
-        ) {
+        button:not(:disabled),
+        [role='button']:not([aria-disabled='true']),
+        [role='menuitem']:not([data-disabled]),
+        [role='menuitemcheckbox']:not([data-disabled]),
+        [role='menuitemradio']:not([data-disabled]),
+        [role='option']:not([data-disabled]),
+        [role='tab']:not([data-disabled]),
+        [role='switch']:not(:disabled),
+        [role='checkbox']:not(:disabled),
+        [role='radio']:not(:disabled),
+        [role='combobox']:not(:disabled),
+        summary,
+        label[for],
+        select:not(:disabled),
+        input[type='checkbox']:not(:disabled),
+        input[type='radio']:not(:disabled),
+        input[type='file']:not(:disabled)
+    ) {
         cursor: pointer;
     }
 }
@@ -374,7 +391,9 @@
    actions), shared by its header and its rows so they line up. The actions column has a
    fixed width: a row that offers Reconnect must not shift the columns of the others. */
 @utility channel-list-columns {
-    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr) 13rem;
+    grid-template-columns:
+        minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr)
+        minmax(0, 1.6fr) 13rem;
 }
 
 /* A row of a filter or group menu: tall enough to tap in a bottom sheet, menu sized from sm up. */
@@ -509,19 +528,31 @@
         animation-fill-mode: forwards;
     }
 
-    .motion-overlay:is([data-state='open'], [data-state='delayed-open'])[data-side='top'] {
+    .motion-overlay:is(
+            [data-state='open'],
+            [data-state='delayed-open']
+        )[data-side='top'] {
         animation-name: motion-slide-from-top, motion-fade-in;
     }
 
-    .motion-overlay:is([data-state='open'], [data-state='delayed-open'])[data-side='bottom'] {
+    .motion-overlay:is(
+            [data-state='open'],
+            [data-state='delayed-open']
+        )[data-side='bottom'] {
         animation-name: motion-slide-from-bottom, motion-fade-in;
     }
 
-    .motion-overlay:is([data-state='open'], [data-state='delayed-open'])[data-side='left'] {
+    .motion-overlay:is(
+            [data-state='open'],
+            [data-state='delayed-open']
+        )[data-side='left'] {
         animation-name: motion-slide-from-left, motion-fade-in;
     }
 
-    .motion-overlay:is([data-state='open'], [data-state='delayed-open'])[data-side='right'] {
+    .motion-overlay:is(
+            [data-state='open'],
+            [data-state='delayed-open']
+        )[data-side='right'] {
         animation-name: motion-slide-from-right, motion-fade-in;
     }
 

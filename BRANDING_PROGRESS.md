@@ -14,10 +14,13 @@ Branch `aiwazz`; upstream = https://github.com/trypostit/trypost. Every changed 
 - [x] `aiwazz-preview.yml`: lint + upstream tests + compose preview + seeded demo data + screenshots
 - [x] Screenshots → artifact and `aiwazz-screenshots` branch (baseline = first run, latest = each run)
 - [x] `aiwazz-image.yml`: GHCR build gated on a green preview
-- [ ] First green preview run
+- [x] Run 1 (20137c1): all upstream tests green; seed bug + strict-lint failures fixed in db2ca27
+- [ ] First green preview run (baseline = db2ca27, TryPost look)
+- Lint gate = files changed vs upstream only: upstream main itself fails Prettier (428 files) and ESLint import/order (415) in check mode.
 
 ## Phase 2: Design direction ⏳
-- [ ] Apply new tokens to one screen (calendar) and screenshot
+- [x] AiWazz tokens (light + dark) in `app.css`, self-hosted fonts (contrast-checked)
+- [ ] Preview screenshots of calendar/dashboard with the new tokens
 - [ ] **Wait for OK on direction**
 
 ## Phase 3: Branding
