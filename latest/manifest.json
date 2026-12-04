@@ -1,0 +1,397 @@
+{
+  "shots": [
+    {
+      "page": "01-login",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "01-login-light-desktop.png",
+      "url": "/login"
+    },
+    {
+      "page": "01a-legal-privacy",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "01a-legal-privacy-light-desktop.png",
+      "url": "/legal/privacy"
+    },
+    {
+      "page": "01b-legal-terms",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "01b-legal-terms-light-desktop.png",
+      "url": "/legal/terms"
+    },
+    {
+      "page": "01c-legal-data-deletion",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "01c-legal-data-deletion-light-desktop.png",
+      "url": "/legal/data-deletion"
+    },
+    {
+      "page": "02-dashboard",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "02-dashboard-light-desktop.png",
+      "url": "/dashboard"
+    },
+    {
+      "page": "03-calendar-week",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "03-calendar-week-light-desktop.png",
+      "url": "/schedule/calendar/week"
+    },
+    {
+      "page": "04-calendar-month",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "04-calendar-month-light-desktop.png",
+      "url": "/schedule/calendar/month"
+    },
+    {
+      "page": "05-queue",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "05-queue-light-desktop.png",
+      "url": "/schedule"
+    },
+    {
+      "page": "06-composer",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "06-composer-light-desktop.png",
+      "url": "/schedule"
+    },
+    {
+      "page": "07-channels",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "07-channels-light-desktop.png",
+      "url": "/settings/workspace/channels"
+    },
+    {
+      "page": "08-analytics",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "08-analytics-light-desktop.png",
+      "url": "/insights"
+    },
+    {
+      "page": "09-settings-workspace",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "09-settings-workspace-light-desktop.png",
+      "url": "/settings/workspace"
+    },
+    {
+      "page": "10-api-keys",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "10-api-keys-light-desktop.png",
+      "url": "/settings/workspace/api-keys"
+    },
+    {
+      "page": "11-mcp-authorize",
+      "theme": "light",
+      "viewport": "desktop",
+      "file": "11-mcp-authorize-light-desktop.png",
+      "url": "/oauth/authorize?client_id=c9668f91-384b-40ac-9d0f-2f653b9740ae&code_challenge=2yirStAqyvdB_VDYYfZr5QdguSAOSqZXXyUMJAkrr9A&code_challenge_method=S256&prompt=consent&redirect_uri=http%3A%2F%2Flocalhost%3A9999%2Fcallback&response_type=code&scope=mcp%3Ause&state=preview"
+    },
+    {
+      "page": "01-login",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "01-login-dark-desktop.png",
+      "url": "/login"
+    },
+    {
+      "page": "01a-legal-privacy",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "01a-legal-privacy-dark-desktop.png",
+      "url": "/legal/privacy"
+    },
+    {
+      "page": "01b-legal-terms",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "01b-legal-terms-dark-desktop.png",
+      "url": "/legal/terms"
+    },
+    {
+      "page": "01c-legal-data-deletion",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "01c-legal-data-deletion-dark-desktop.png",
+      "url": "/legal/data-deletion"
+    },
+    {
+      "page": "02-dashboard",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "02-dashboard-dark-desktop.png",
+      "url": "/dashboard"
+    },
+    {
+      "page": "03-calendar-week",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "03-calendar-week-dark-desktop.png",
+      "url": "/schedule/calendar/week"
+    },
+    {
+      "page": "04-calendar-month",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "04-calendar-month-dark-desktop.png",
+      "url": "/schedule/calendar/month"
+    },
+    {
+      "page": "05-queue",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "05-queue-dark-desktop.png",
+      "url": "/schedule"
+    },
+    {
+      "page": "06-composer",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "06-composer-dark-desktop.png",
+      "url": "/schedule"
+    },
+    {
+      "page": "07-channels",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "07-channels-dark-desktop.png",
+      "url": "/settings/workspace/channels"
+    },
+    {
+      "page": "08-analytics",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "08-analytics-dark-desktop.png",
+      "url": "/insights"
+    },
+    {
+      "page": "09-settings-workspace",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "09-settings-workspace-dark-desktop.png",
+      "url": "/settings/workspace"
+    },
+    {
+      "page": "10-api-keys",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "10-api-keys-dark-desktop.png",
+      "url": "/settings/workspace/api-keys"
+    },
+    {
+      "page": "11-mcp-authorize",
+      "theme": "dark",
+      "viewport": "desktop",
+      "file": "11-mcp-authorize-dark-desktop.png",
+      "url": "/oauth/authorize?client_id=c9668f91-384b-40ac-9d0f-2f653b9740ae&code_challenge=2yirStAqyvdB_VDYYfZr5QdguSAOSqZXXyUMJAkrr9A&code_challenge_method=S256&prompt=consent&redirect_uri=http%3A%2F%2Flocalhost%3A9999%2Fcallback&response_type=code&scope=mcp%3Ause&state=preview"
+    },
+    {
+      "page": "01-login",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "01-login-light-mobile.png",
+      "url": "/login"
+    },
+    {
+      "page": "01a-legal-privacy",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "01a-legal-privacy-light-mobile.png",
+      "url": "/legal/privacy"
+    },
+    {
+      "page": "01b-legal-terms",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "01b-legal-terms-light-mobile.png",
+      "url": "/legal/terms"
+    },
+    {
+      "page": "01c-legal-data-deletion",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "01c-legal-data-deletion-light-mobile.png",
+      "url": "/legal/data-deletion"
+    },
+    {
+      "page": "02-dashboard",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "02-dashboard-light-mobile.png",
+      "url": "/dashboard"
+    },
+    {
+      "page": "03-calendar-week",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "03-calendar-week-light-mobile.png",
+      "url": "/schedule/calendar/week"
+    },
+    {
+      "page": "04-calendar-month",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "04-calendar-month-light-mobile.png",
+      "url": "/schedule/calendar/month"
+    },
+    {
+      "page": "05-queue",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "05-queue-light-mobile.png",
+      "url": "/schedule"
+    },
+    {
+      "page": "06-composer",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "06-composer-light-mobile.png",
+      "url": "/schedule"
+    },
+    {
+      "page": "07-channels",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "07-channels-light-mobile.png",
+      "url": "/settings/workspace/channels"
+    },
+    {
+      "page": "08-analytics",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "08-analytics-light-mobile.png",
+      "url": "/insights"
+    },
+    {
+      "page": "09-settings-workspace",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "09-settings-workspace-light-mobile.png",
+      "url": "/settings/workspace"
+    },
+    {
+      "page": "10-api-keys",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "10-api-keys-light-mobile.png",
+      "url": "/settings/workspace/api-keys"
+    },
+    {
+      "page": "11-mcp-authorize",
+      "theme": "light",
+      "viewport": "mobile",
+      "file": "11-mcp-authorize-light-mobile.png",
+      "url": "/oauth/authorize?client_id=c9668f91-384b-40ac-9d0f-2f653b9740ae&code_challenge=2yirStAqyvdB_VDYYfZr5QdguSAOSqZXXyUMJAkrr9A&code_challenge_method=S256&prompt=consent&redirect_uri=http%3A%2F%2Flocalhost%3A9999%2Fcallback&response_type=code&scope=mcp%3Ause&state=preview"
+    },
+    {
+      "page": "01-login",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "01-login-dark-mobile.png",
+      "url": "/login"
+    },
+    {
+      "page": "01a-legal-privacy",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "01a-legal-privacy-dark-mobile.png",
+      "url": "/legal/privacy"
+    },
+    {
+      "page": "01b-legal-terms",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "01b-legal-terms-dark-mobile.png",
+      "url": "/legal/terms"
+    },
+    {
+      "page": "01c-legal-data-deletion",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "01c-legal-data-deletion-dark-mobile.png",
+      "url": "/legal/data-deletion"
+    },
+    {
+      "page": "02-dashboard",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "02-dashboard-dark-mobile.png",
+      "url": "/dashboard"
+    },
+    {
+      "page": "03-calendar-week",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "03-calendar-week-dark-mobile.png",
+      "url": "/schedule/calendar/week"
+    },
+    {
+      "page": "04-calendar-month",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "04-calendar-month-dark-mobile.png",
+      "url": "/schedule/calendar/month"
+    },
+    {
+      "page": "05-queue",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "05-queue-dark-mobile.png",
+      "url": "/schedule"
+    },
+    {
+      "page": "06-composer",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "06-composer-dark-mobile.png",
+      "url": "/schedule"
+    },
+    {
+      "page": "07-channels",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "07-channels-dark-mobile.png",
+      "url": "/settings/workspace/channels"
+    },
+    {
+      "page": "08-analytics",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "08-analytics-dark-mobile.png",
+      "url": "/insights"
+    },
+    {
+      "page": "09-settings-workspace",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "09-settings-workspace-dark-mobile.png",
+      "url": "/settings/workspace"
+    },
+    {
+      "page": "10-api-keys",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "10-api-keys-dark-mobile.png",
+      "url": "/settings/workspace/api-keys"
+    },
+    {
+      "page": "11-mcp-authorize",
+      "theme": "dark",
+      "viewport": "mobile",
+      "file": "11-mcp-authorize-dark-mobile.png",
+      "url": "/oauth/authorize?client_id=c9668f91-384b-40ac-9d0f-2f653b9740ae&code_challenge=2yirStAqyvdB_VDYYfZr5QdguSAOSqZXXyUMJAkrr9A&code_challenge_method=S256&prompt=consent&redirect_uri=http%3A%2F%2Flocalhost%3A9999%2Fcallback&response_type=code&scope=mcp%3Ause&state=preview"
+    }
+  ],
+  "failures": []
+}
