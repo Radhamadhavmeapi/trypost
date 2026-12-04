@@ -134,7 +134,9 @@ $result = DB::transaction(function () use ($password, $tz): array {
                 if (($offset + $k) % 3 !== 0) {
                     continue;
                 }
-                $at = now($tz)->startOfDay()->addDays($offset)->setTime([9, 11, 13, 16, 19][($offset + $k + 10) % 5], [0, 15, 30, 45][$k % 4]);
+                // $offset is negative for past days; keep the index positive.
+                $hour = [9, 11, 13, 16, 19][($offset + $k + 100) % 5];
+                $at = now($tz)->startOfDay()->addDays($offset)->setTime($hour, [0, 15, 30, 45][$k % 4]);
                 $caption = $captions[$i++ % count($captions)];
 
                 $status = match (true) {

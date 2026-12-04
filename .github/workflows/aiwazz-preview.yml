@@ -18,6 +18,11 @@ concurrency:
 permissions:
   contents: read
 
+defaults:
+  run:
+    # Explicit bash adds -o pipefail, so a failing command before a pipe fails the step.
+    shell: bash
+
 jobs:
   # Upstream's own lint.yml runs the linters in fix mode and never fails, and
   # upstream main does not pass them in check mode (hundreds of files). So we
@@ -106,19 +111,19 @@ jobs:
           cache-from: type=gha,scope=aiwazz-amd64
           cache-to: type=gha,mode=max,scope=aiwazz-amd64
 
-      - name: Generate throwaway keys
-        run: |
-          openssl genrsa -out "$RUNNER_TEMP/oauth-private.key" 4096 2>/dev/null
-          openssl rsa -in "$RUNNER_TEMP/oauth-private.key" -pubout -out "$RUNNER_TEMP/oauth-public.key" 2>/dev/null
-          {
-            echo "APP_KEY=base64:$(openssl rand -base64 32)"
-            echo "PASSPORT_PRIVATE_KEY<<EOF"; cat "$RUNNER_TEMP/oauth-private.key"; echo "EOF"
-            echo "PASSPORT_PUBLIC_KEY<<EOF"; cat "$RUNNER_TEMP/oauth-public.key"; echo "EOF"
-          } >> "$GITHUB_ENV"
-
       - name: Start app + Postgres + Redis
         working-directory: .github/aiwazz/preview
         run: |
+          # Throwaway keys for this run only. Kept out of $GITHUB_ENV so the
+          # log never shows them; later compose commands don't need them.
+          KEYS="$(mktemp -d)"
+          openssl genrsa -out "$KEYS/private.key" 4096 2>/dev/null
+          openssl rsa -in "$KEYS/private.key" -pubout -out "$KEYS/public.key" 2>/dev/null
+          APP_KEY="base64:$(openssl rand -base64 32)"
+          PASSPORT_PRIVATE_KEY="$(cat "$KEYS/private.key")"
+          PASSPORT_PUBLIC_KEY="$(cat "$KEYS/public.key")"
+          export APP_KEY PASSPORT_PRIVATE_KEY PASSPORT_PUBLIC_KEY
+          rm -rf "$KEYS"
           docker compose up -d
           for i in $(seq 1 90); do
             if curl -fsS http://localhost:8000/up >/dev/null 2>&1; then echo "App is up after ${i}x2s"; exit 0; fi
@@ -131,6 +136,7 @@ jobs:
         run: |
           docker compose exec -T -e DEMO_PASSWORD app php aiwazz-seed-demo.php | tee "$RUNNER_TEMP/seed.log"
           grep '^AIWAZZ_SEED=' "$RUNNER_TEMP/seed.log" | sed 's/^AIWAZZ_SEED=//' > "$RUNNER_TEMP/seed.json"
+          test -s "$RUNNER_TEMP/seed.json" || { echo "::error::Seeding printed no result"; exit 1; }
 
       - uses: actions/setup-node@v5
         with:
