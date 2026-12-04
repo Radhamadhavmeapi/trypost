@@ -146,7 +146,10 @@ $result = DB::transaction(function () use ($password, $tz): array {
                     default => PostStatus::Scheduled,
                 };
 
-                Post::create([
+                // forceCreate like upstream's CreateChannelPost: social_account_id is
+                // deliberately not fillable, so create() would drop it silently.
+                Post::forceCreate([
+                    'post_group_id' => (string) Str::uuid7(),
                     'workspace_id' => $workspace->id,
                     'user_id' => $user->id,
                     'social_account_id' => $social->id,
@@ -163,6 +166,10 @@ $result = DB::transaction(function () use ($password, $tz): array {
                 ]);
             }
         }
+    }
+
+    if (Post::query()->whereNull('social_account_id')->exists()) {
+        throw new RuntimeException('Demo posts must belong to a channel (per-channel counts would read 0).');
     }
 
     $user->update(['current_workspace_id' => $workspaces['MeAPI']->id]);

@@ -68,6 +68,7 @@ Design tokens source: `brand/brand.json` in the AiWazz project folder (outside t
 | `AuthSplitLayout.vue` | Consent line and legal/source links merged into one block under the form (was two stacked footers) | Screenshot review. |
 | `AiwazzAuthPanel.vue` | Illustration rows show Instagram, Facebook and YouTube | Our real channels. |
 | `AuthorizeLayout.vue`, `HeaderTitle.vue` | MCP authorise: Cloud background, smaller logo, gradient strip on the card, AiWazz footer. Page headers: tinted icon tile, semibold title | Phase 4 batch 3 pages. |
+| `.github/aiwazz/preview/seed-demo.php` | Demo posts created with `forceCreate` (as upstream's `CreateChannelPost`), plus a guard that every post has a channel | Fix: `social_account_id` is not mass-assignable, so `create()` dropped it and per-channel counts read 0 in the preview. The app itself was correct. |
 
 ## Known-flaky upstream tests
 
