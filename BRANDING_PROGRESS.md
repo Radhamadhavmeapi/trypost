@@ -120,4 +120,5 @@ User decisions (2026-12-04): no disk upgrade; make room safely; **stop line is n
 
 ## Media retention stop-gap (24 Dec 2026)
 - [x] `POST_MEDIA_RETENTION_DAYS` + hourly `posts:prune-media` with tests; privacy policy states it
-- [ ] Set to 2 on publish.aiwazz.in and deployed; review once the disk is bigger
+- [x] Set to 2 on publish.aiwazz.in and deployed (24 Dec 2026, image 9ed5306, first run freed 1.7 GB)
+- [ ] Review the 2 days once the server disk is bigger
