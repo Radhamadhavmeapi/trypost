@@ -116,4 +116,8 @@ User decisions (2026-12-04): no disk upgrade; make room safely; **stop line is n
 ## YouTube API audit (24 Dec 2026)
 - [x] Legal pages, auth footer line, support email → accounts@radhamadhavwebstore.com
 - [x] Daily `youtube:prune-data` (04:00 UTC) with tests
-- [ ] Deployed and checked on publish.aiwazz.in
+- [x] Deployed and checked on publish.aiwazz.in (24 Dec 2026, image 51495bd)
+
+## Media retention stop-gap (24 Dec 2026)
+- [x] `POST_MEDIA_RETENTION_DAYS` + hourly `posts:prune-media` with tests; privacy policy states it
+- [ ] Set to 2 on publish.aiwazz.in and deployed; review once the disk is bigger

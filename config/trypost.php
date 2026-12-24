@@ -281,10 +281,14 @@ return [
     | Published posts older than this many days are
     | deleted with their media by posts:prune-history. Must be 1 or more.
     |
+    | media_retention_days deletes only the media files of published posts
+    | earlier (posts:prune-media) and keeps the posts. Empty turns it off.
+    |
     */
 
     'posts' => [
         'history_retention_days' => env('POST_HISTORY_RETENTION_DAYS', 730),
+        'media_retention_days' => env('POST_MEDIA_RETENTION_DAYS'),
     ],
 
     /*

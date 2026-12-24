@@ -4,6 +4,7 @@
 ])
 
 @php($retentionDays = (int) config('trypost.posts.history_retention_days'))
+@php($mediaRetentionDays = (int) config('trypost.posts.media_retention_days'))
 
 @section('content')
     <h1>Privacy Policy</h1>
@@ -88,7 +89,7 @@
     <ul>
         <li>Data is stored on servers we control. Connections use HTTPS, passwords are hashed, and access to production systems is limited to authorised staff.</li>
         <li><strong>Access tokens</strong> are kept until you disconnect the account (or delete your workspace or account). Disconnecting deletes them.</li>
-        <li><strong>Published posts and their media</strong> are kept for a limited time: they are deleted automatically {{ $retentionDays }} days after publication. Temporary uploads that are never attached to a post are deleted within 24 hours; files you keep in your workspace's media library stay until you delete them.</li>
+        <li><strong>Published posts and their media</strong> are kept for a limited time: @if ($mediaRetentionDays > 0 && $mediaRetentionDays < $retentionDays)the media files are deleted automatically {{ $mediaRetentionDays }} {{ Str::plural('day', $mediaRetentionDays) }} after publication and the posts {{ $retentionDays }} days after publication.@else they are deleted automatically {{ $retentionDays }} days after publication.@endif Temporary uploads that are never attached to a post are deleted within 24 hours; files you keep in your workspace's media library stay until you delete them.</li>
         <li><strong>Analytics</strong> already collected stay in your workspace's history after you disconnect a channel (no longer linked to it, and no new data is collected). They are deleted when you delete the workspace or your account, or when you ask us to delete them. YouTube data is the exception: it is deleted within 30 days (see section 7).</li>
         <li><strong>Your account data</strong> is kept until you delete your account.</li>
         <li>Server logs and backups are kept for a short period and then overwritten.</li>
