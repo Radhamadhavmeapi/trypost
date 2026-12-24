@@ -2428,7 +2428,9 @@ test('the grid auto-scrolls near its top edge', function () {
 
 test('the month grid auto-scrolls near its bottom edge', function () {
     [$user, $channel] = calendarDragSetup();
-    $day = calendarDragDay();
+    // AiWazz: always an upper row. Near a month's end calendarDragDay() falls in the last row, which our
+    // top bar pushes below the fold once the grid is scrolled to its top, so the grab missed the post.
+    $day = now('UTC')->startOfMonth()->addMonth()->addDays(9);
     $post = calendarDragPost($channel, $day->setTime(10, 30));
     $this->actingAs($user);
 
@@ -2443,6 +2445,9 @@ test('the month grid auto-scrolls near its bottom edge', function () {
         await frame();
         const box = grid.getBoundingClientRect();
         const start = center('@calendar-post-{$post->id}');
+        if (start.y >= box.bottom) {
+            throw new Error('The post is not visible, so it cannot be grabbed.');
+        }
         await down(start);
         await move({ x: start.x, y: box.bottom - 10 });
 
