@@ -29,7 +29,7 @@ Branch `aiwazz`; upstream = https://github.com/trypostit/trypost. Every changed 
 - [x] `lang/*`: brand word only (TryPost → AiWazz Publish), 17 locales
 - [x] Logos: sidebar (full + icon), auth, MCP authorise, emails (maizzle rebuilt), favicon set, share images
 - [x] Changelog/What's New off by default; Discord/community/docs links replaced; GTM/Affonso render nothing without ids (none set)
-- [x] Support links → WhatsApp https://wa.me/919167696213 + radhamadhavwebstore@gmail.com
+- [x] Support links → WhatsApp https://wa.me/919167696213 + accounts@radhamadhavwebstore.com (changed 24 Dec 2026)
 - [x] Footer: privacy, terms, data deletion + "Powered by open-source TryPost · Source code"
 - [x] Real legal pages served by the app: /legal/privacy, /legal/terms, /legal/data-deletion (login.aiwazz.in/legal/* is only the voice app's empty shell, so not used). Data-deletion URL is the one to give Meta.
 - [x] Login: TryPost testimonials + G2 badge replaced by an AiWazz brand panel
@@ -112,3 +112,8 @@ User decisions (2026-12-04): no disk upgrade; make room safely; **stop line is n
 - [x] Checks: publish.aiwazz.in/login 200, legal pages 200 with publish.aiwazz.in and no localhost, `/` → login, Reverb 101, aiwazz.in 200, login.aiwazz.in 200, voice 127.0.0.1:8100/api/health 200. Disk free 3.8 GB, RAM available 1.2 GB, app 512 MB / 800 MB.
 - [x] `scripts/update-aiwazz-publish.sh` for future updates (backup, image swap, checks, automatic rollback, 2 GB stop line).
 - [x] Backup scrubbed: the exposed Passport pair in `/root/backups/2026-12-04-branding/` (.env and secrets/oauth-*.key) replaced with the current pair; no file on the server holds the old private key. ROLLBACK.txt updated (old API keys in the backup are revoked; regenerate after a rollback).
+
+## YouTube API audit (24 Dec 2026)
+- [x] Legal pages, auth footer line, support email → accounts@radhamadhavwebstore.com
+- [x] Daily `youtube:prune-data` (04:00 UTC) with tests
+- [ ] Deployed and checked on publish.aiwazz.in
