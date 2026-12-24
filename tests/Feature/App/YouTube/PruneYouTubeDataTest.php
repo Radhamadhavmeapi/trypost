@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use App\Actions\YouTube\PruneYouTubeData;
 use App\Enums\SocialAccount\Status;
+use App\Jobs\Analytics\BootstrapAccountAnalytics;
+use App\Jobs\Analytics\CollectAccountDailySnapshot;
 use App\Models\AnalyticsAccountDailySnapshot;
 use App\Models\AnalyticsPublication;
 use App\Models\AnalyticsPublicationDailySnapshot;
@@ -21,7 +23,8 @@ use Illuminate\Support\Str;
 
 beforeEach(function () {
     Storage::fake();
-    Queue::fake();
+    // Only the calls to Google: the job that deletes media files must run.
+    Queue::fake([BootstrapAccountAnalytics::class, CollectAccountDailySnapshot::class]);
 });
 
 function pruneYouTubeChannel(array $attributes = []): SocialAccount
