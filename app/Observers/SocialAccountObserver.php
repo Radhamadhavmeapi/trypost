@@ -7,6 +7,7 @@ namespace App\Observers;
 use App\Actions\Analytics\AdvanceAnalyticsSyncState;
 use App\Actions\Analytics\DispatchAccountAnalytics;
 use App\Actions\SocialAccount\ListPinterestBoards;
+use App\Actions\YouTube\DeleteChannelThumbnail;
 use App\Enums\SocialAccount\Platform;
 use App\Enums\SocialAccount\Status;
 use App\Jobs\PostHog\IdentifyConnectedPlatforms;
@@ -42,6 +43,11 @@ class SocialAccountObserver
     {
         $this->syncUsageAndIdentify($socialAccount);
         $this->forgetPinterestBoards($socialAccount);
+
+        // AiWazz: the privacy policy promises stored YouTube data goes with the channel.
+        if ($socialAccount->platform === Platform::YouTube) {
+            DeleteChannelThumbnail::afterCommit([$socialAccount->getRawOriginal('avatar_url')]);
+        }
     }
 
     public function deleting(SocialAccount $socialAccount): void

@@ -8,7 +8,7 @@ import { computed } from 'vue';
 import { cn } from '@/lib/utils';
 import type { SharedData } from '@/types';
 
-const props = defineProps<{ class?: string }>();
+const props = defineProps<{ class?: string; showNetworks?: boolean }>();
 
 const SOURCE_URL = 'https://github.com/Radhamadhavmeapi/trypost';
 
@@ -47,6 +47,13 @@ const links = computed(() =>
                 >{{ link.label }}</a
             >
         </nav>
+        <p
+            v-if="showNetworks"
+            class="m-0"
+            data-testid="aiwazz-footer-networks"
+        >
+            Publishes to Facebook, Instagram and YouTube
+        </p>
         <p class="m-0">
             <span>Powered by open-source TryPost</span>
             <span class="whitespace-nowrap">

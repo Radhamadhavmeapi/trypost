@@ -200,7 +200,7 @@ test('the user menu has a help and support submenu with the support links', func
         // AiWazz: support is WhatsApp + email; community is the fork's source code.
         ->and($links['links'])->toBe([
             'https://wa.me/919167696213',
-            'mailto:radhamadhavwebstore@gmail.com',
+            'mailto:accounts@radhamadhavwebstore.com',
             'https://github.com/Radhamadhavmeapi/trypost',
         ]);
 

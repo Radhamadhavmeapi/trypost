@@ -99,7 +99,7 @@ $direction = Locale::tryFrom(app()->getLocale())?->direction() ?? 'ltr';
                 <p style="margin: 12px 0 0">
                   <a href="https://wa.me/919167696213" target="_blank" style="color: #5a5a59; text-decoration: underline">WhatsApp</a>
                   &nbsp;&middot;&nbsp;
-                  <a href="mailto:radhamadhavwebstore@gmail.com" style="color: #5a5a59; text-decoration: underline">radhamadhavwebstore@gmail.com</a>
+                  <a href="mailto:accounts@radhamadhavwebstore.com" style="color: #5a5a59; text-decoration: underline">accounts@radhamadhavwebstore.com</a>
                 </p>
                 <p style="margin: 12px 0 0">
                   <a href="{{ config('trypost.legal.privacy_url') }}" target="_blank" style="color: #5a5a59; text-decoration: underline">Privacy</a>

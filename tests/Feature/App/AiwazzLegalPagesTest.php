@@ -10,7 +10,7 @@ test('each legal page is public and renders its policy text', function (string $
     $response->assertOk()
         ->assertHeader('Content-Type', 'text/html; charset=utf-8')
         ->assertSee('RadhaMadhav WebStore LLP')
-        ->assertSee('radhamadhavwebstore@gmail.com');
+        ->assertSee('accounts@radhamadhavwebstore.com');
 
     foreach ($headings as $heading) {
         $response->assertSee($heading, false);
@@ -28,11 +28,14 @@ test('each legal page is public and renders its policy text', function (string $
         'https://policies.google.com/privacy',
         'Cookies',
         'only for people aged 18 or over',
-        'Last updated',
+        'Effective date and last updated: 24 December 2026',
+        'https://developers.google.com/terms/api-services-user-data-policy',
+        'YouTube data we access',
     ]],
     'terms' => ['/legal/terms', [
         '<h1>Terms of Service</h1>',
         'https://www.youtube.com/t/terms',
+        'By connecting a YouTube channel you agree to the YouTube Terms of Service',
         'Acceptable use',
         'No warranty',
         'Limitation of liability',
@@ -46,7 +49,7 @@ test('each legal page is public and renders its policy text', function (string $
         'Delete a workspace',
         'Delete your account',
         'Data deletion request',
-        'within 30 days',
+        'YouTube data is deleted within 30 days',
         'What gets deleted',
     ]],
 ]);

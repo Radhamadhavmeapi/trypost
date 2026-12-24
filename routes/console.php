@@ -13,6 +13,7 @@ use App\Console\Commands\ProcessScheduledPosts;
 use App\Console\Commands\PruneExpiredPostHistoryCommand;
 use App\Console\Commands\PruneTemporaryUploadsCommand;
 use App\Console\Commands\PruneWebhookLogs;
+use App\Console\Commands\PruneYouTubeDataCommand;
 use App\Console\Commands\ReconcileGoogleBusinessPosts;
 use App\Console\Commands\RecoverStuckPosts;
 use App\Console\Commands\RefreshExpiringTokens;
@@ -39,6 +40,7 @@ Schedule::command(CleanActivitylogCommand::class, ['--force' => true])->daily()-
 Schedule::command(SyncPlatformQuotas::class)->everySixHours()->withoutOverlapping()->onOneServer();
 Schedule::command(RankPostingStreaks::class)->daily()->withoutOverlapping()->onOneServer();
 Schedule::command(PruneExpiredPostHistoryCommand::class)->daily()->withoutOverlapping()->onOneServer();
+Schedule::command(PruneYouTubeDataCommand::class)->dailyAt('04:00')->timezone('UTC')->withoutOverlapping()->onOneServer();
 Schedule::command(PruneTemporaryUploadsCommand::class)->hourly()->withoutOverlapping()->onOneServer();
 Schedule::command(PollRepurposes::class)->everyFiveMinutes()->withoutOverlapping()->onOneServer();
 Schedule::command(PollRssFeeds::class)->everyFiveMinutes()->withoutOverlapping()->onOneServer();

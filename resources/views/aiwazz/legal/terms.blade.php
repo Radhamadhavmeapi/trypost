@@ -5,7 +5,7 @@
 
 @section('content')
     <h1>Terms of Service</h1>
-    <p class="legal-meta">Last updated: 4 December 2026</p>
+    <p class="legal-meta">Last updated: 24 December 2026</p>
 
     <p>
         These Terms of Service ("Terms") govern your use of <strong>AiWazz Publish</strong>
@@ -24,8 +24,8 @@
     <h2>2. YouTube and other platforms</h2>
     <div class="legal-note">
         <p>
-            AiWazz Publish uses YouTube API Services. If you connect a YouTube channel, you also agree to be bound by the
-            <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, and Google's use of data is governed by the
+            AiWazz Publish uses YouTube API Services. By connecting a YouTube channel you agree to the YouTube Terms of Service
+            (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>). Google's use of data is governed by the
             <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
         </p>
     </div>
@@ -39,7 +39,7 @@
         <li>You must give accurate information and keep your password and sign-in methods secure.</li>
         <li>You are responsible for everything that happens under your account and in your workspaces, including actions by members you invite.</li>
         <li>You must be at least 18 years old. If you use the service for an organisation, you confirm you are authorised to accept these Terms for it.</li>
-        <li>Tell us right away at <a href="mailto:radhamadhavwebstore@gmail.com">radhamadhavwebstore@gmail.com</a> if you think your account has been misused.</li>
+        <li>Tell us right away at <a href="mailto:accounts@radhamadhavwebstore.com">accounts@radhamadhavwebstore.com</a> if you think your account has been misused.</li>
     </ul>
 
     <h2>4. Your content</h2>
@@ -97,7 +97,7 @@
     <h2>12. Contact</h2>
     <p>
         RadhaMadhav WebStore LLP<br>
-        Email: <a href="mailto:radhamadhavwebstore@gmail.com">radhamadhavwebstore@gmail.com</a><br>
+        Email: <a href="mailto:accounts@radhamadhavwebstore.com">accounts@radhamadhavwebstore.com</a><br>
         WhatsApp: <a href="https://wa.me/919167696213">wa.me/919167696213</a>
     </p>
 @endsection

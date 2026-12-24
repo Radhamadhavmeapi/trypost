@@ -75,7 +75,7 @@
             <footer class="legal-footer">
                 <span>&copy; {{ date('Y') }} RadhaMadhav WebStore LLP · {{ $appName }}</span>
                 <span>
-                    <a href="mailto:radhamadhavwebstore@gmail.com">radhamadhavwebstore@gmail.com</a> ·
+                    <a href="mailto:accounts@radhamadhavwebstore.com">accounts@radhamadhavwebstore.com</a> ·
                     <a href="https://wa.me/919167696213">WhatsApp</a> ·
                     Powered by open-source TryPost · <a href="https://github.com/Radhamadhavmeapi/trypost">Source code</a>
                 </span>

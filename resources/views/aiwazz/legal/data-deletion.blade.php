@@ -5,7 +5,7 @@
 
 @section('content')
     <h1>Data Deletion Instructions</h1>
-    <p class="legal-meta">Last updated: 4 December 2026</p>
+    <p class="legal-meta">Last updated: 24 December 2026</p>
 
     <p>
         You can delete the data that <strong>AiWazz Publish</strong> (operated by RadhaMadhav WebStore LLP) holds about you at any time,
@@ -13,7 +13,7 @@
     </p>
 
     <h2>Option 1: Disconnect a channel</h2>
-    <p>Removes one connected Facebook Page, Instagram account, YouTube channel or other network: its access tokens, profile information and all of its posts in AiWazz Publish. We stop collecting any data from it. Analytics collected before you disconnect stay in the workspace's history until you delete the workspace (Option 2) or ask us (Option 4).</p>
+    <p>Removes one connected Facebook Page, Instagram account, YouTube channel or other network: its access tokens, profile information and all of its posts in AiWazz Publish. We stop collecting any data from it. Analytics collected before you disconnect stay in the workspace's history until you delete the workspace (Option 2) or ask us (Option 4), except YouTube data, which is deleted within 30 days.</p>
     <ol>
         <li>Sign in at <a href="{{ rtrim(config('app.url'), '/') }}/login">{{ preg_replace('#^https?://#', '', rtrim(config('app.url'), '/').'/login') }}</a>.</li>
         <li>Open <strong>Settings → Channels</strong>.</li>
@@ -44,14 +44,14 @@
     <h2>Option 4: Email us</h2>
     <p>If you can't sign in, or you want us to do it for you:</p>
     <ol>
-        <li>Email <a href="mailto:radhamadhavwebstore@gmail.com?subject=Data%20deletion%20request">radhamadhavwebstore@gmail.com</a> with the subject <strong>"Data deletion request"</strong>.</li>
+        <li>Email <a href="mailto:accounts@radhamadhavwebstore.com?subject=Data%20deletion%20request">accounts@radhamadhavwebstore.com</a> with the subject <strong>"Data deletion request"</strong>.</li>
         <li>Send it from the email address of your AiWazz Publish account, and tell us which channels or data you want deleted (or "everything").</li>
         <li>We confirm the request and <strong>complete the deletion within 30 days</strong>, then email you when it's done.</li>
     </ol>
     <p>You can also reach us on <a href="https://wa.me/919167696213">WhatsApp</a> for help with your request.</p>
 
     <h2>What gets deleted</h2>
-    <p>Deleting a workspace or your account, or an emailed request for "everything", deletes all of the following. Disconnecting a channel deletes all of it except past analytics (see Option 1).</p>
+    <p>Deleting a workspace or your account, or an emailed request for "everything", deletes all of the following. Disconnecting a channel deletes all of it except past analytics (see Option 1); for YouTube, the analytics are deleted too.</p>
     <ul>
         <li><strong>Access tokens</strong> for the disconnected Facebook, Instagram, YouTube or other accounts, so we can no longer act on them.</li>
         <li><strong>Profile and Page/channel information</strong> we stored (IDs, names, usernames, profile pictures).</li>
@@ -59,6 +59,10 @@
         <li><strong>Insights and analytics</strong> we collected for those accounts.</li>
         <li>When you delete your account: your profile, settings, workspaces you own and their members' access.</li>
     </ul>
+    <p>
+        <strong>YouTube data is deleted within 30 days</strong> of you disconnecting the channel, revoking our access at
+        <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>, or sending us a deletion request.
+    </p>
     <div class="legal-note">
         <p>
             Posts that were already published on Facebook, Instagram, YouTube or another network <strong>stay on that network</strong>.
@@ -69,6 +73,6 @@
     <h2>Questions</h2>
     <p>
         Read our <a href="{{ route('aiwazz.legal.privacy') }}">Privacy Policy</a> or contact RadhaMadhav WebStore LLP at
-        <a href="mailto:radhamadhavwebstore@gmail.com">radhamadhavwebstore@gmail.com</a>.
+        <a href="mailto:accounts@radhamadhavwebstore.com">accounts@radhamadhavwebstore.com</a>.
     </p>
 @endsection

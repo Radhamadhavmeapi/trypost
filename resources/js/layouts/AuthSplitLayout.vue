@@ -112,7 +112,7 @@ const { locale, languages } = useGuestLocale();
                 <div v-if="$slots.footer" data-testid="auth-footer">
                     <slot name="footer" />
                 </div>
-                <AiwazzFooter class="items-center text-center" />
+                <AiwazzFooter class="items-center text-center" show-networks />
             </div>
         </div>
 

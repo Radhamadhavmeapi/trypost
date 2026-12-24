@@ -7,7 +7,7 @@
 
 @section('content')
     <h1>Privacy Policy</h1>
-    <p class="legal-meta">Last updated: 4 December 2026</p>
+    <p class="legal-meta">Effective date and last updated: 24 December 2026</p>
 
     <p>
         This Privacy Policy explains how <strong>AiWazz Publish</strong> (<a href="{{ rtrim(config('app.url'), '/') }}/">{{ preg_replace('#^https?://#', '', rtrim(config('app.url'), '/')) }}</a>),
@@ -16,7 +16,7 @@
         social media accounts such as Facebook, Instagram and YouTube.
     </p>
     <p>
-        Questions? Email <a href="mailto:radhamadhavwebstore@gmail.com">radhamadhavwebstore@gmail.com</a>
+        Questions? Email <a href="mailto:accounts@radhamadhavwebstore.com">accounts@radhamadhavwebstore.com</a>
         or message us on <a href="https://wa.me/919167696213">WhatsApp</a>.
     </p>
 
@@ -89,7 +89,7 @@
         <li>Data is stored on servers we control. Connections use HTTPS, passwords are hashed, and access to production systems is limited to authorised staff.</li>
         <li><strong>Access tokens</strong> are kept until you disconnect the account (or delete your workspace or account). Disconnecting deletes them.</li>
         <li><strong>Published posts and their media</strong> are kept for a limited time: they are deleted automatically {{ $retentionDays }} days after publication. Temporary uploads that are never attached to a post are deleted within 24 hours; files you keep in your workspace's media library stay until you delete them.</li>
-        <li><strong>Analytics</strong> already collected stay in your workspace's history after you disconnect a channel (no longer linked to it, and no new data is collected). They are deleted when you delete the workspace or your account, or when you ask us to delete them.</li>
+        <li><strong>Analytics</strong> already collected stay in your workspace's history after you disconnect a channel (no longer linked to it, and no new data is collected). They are deleted when you delete the workspace or your account, or when you ask us to delete them. YouTube data is the exception: it is deleted within 30 days (see section 7).</li>
         <li><strong>Your account data</strong> is kept until you delete your account.</li>
         <li>Server logs and backups are kept for a short period and then overwritten.</li>
     </ul>
@@ -110,7 +110,27 @@
             <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of your data is described in the
             <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
         </p>
+        <p>
+            AiWazz Publish's use of information received from Google APIs adheres to the
+            <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+            including the Limited Use requirements.
+        </p>
     </div>
+    <p><strong>YouTube data we access:</strong></p>
+    <ul>
+        <li><strong>Your channel:</strong> its ID, name and thumbnail.</li>
+        <li><strong>Your videos:</strong> the videos we upload for you and their status (for example processing or published), and basic details of the other videos on your channel (ID, title or description, thumbnail, length and publish date) so we can show their analytics.</li>
+        <li><strong>Basic analytics for your own channel and videos:</strong> such as views, watch time, likes, comments, shares and subscribers.</li>
+    </ul>
+    <p>
+        We <strong>never sell</strong> YouTube data and <strong>never share it</strong> with anyone, apart from the limited access
+        described in section 4 that is needed to run the service for you.
+    </p>
+    <p>
+        <strong>Deletion:</strong> stored YouTube data, including analytics, is deleted within <strong>30 days</strong> of you disconnecting the channel,
+        revoking our access at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>,
+        or sending us a deletion request.
+    </p>
 
     <h2>8. Cookies</h2>
     <p>
@@ -123,19 +143,19 @@
     <p>
         You can access and update your information in the app, delete your content, disconnect accounts at any time, and delete your
         account. You can also ask us for a copy of your data, a correction or deletion by emailing
-        <a href="mailto:radhamadhavwebstore@gmail.com">radhamadhavwebstore@gmail.com</a>. We reply within 30 days.
+        <a href="mailto:accounts@radhamadhavwebstore.com">accounts@radhamadhavwebstore.com</a>. We reply within 30 days.
     </p>
 
     <h2>10. Children</h2>
     <p>AiWazz Publish is only for people aged 18 or over. It is not intended for children (anyone under 18), and we do not knowingly collect their data. If you believe a child has given us data, contact us and we will delete it.</p>
 
     <h2>11. Changes to this policy</h2>
-    <p>We may update this policy. We will change the "Last updated" date above and, for important changes, tell you by email or in the app before they take effect.</p>
+    <p>We may update this policy. We will change the "Effective date and last updated" date above and, for important changes, tell you by email or in the app before they take effect.</p>
 
     <h2>12. Contact</h2>
     <p>
         RadhaMadhav WebStore LLP<br>
-        Email: <a href="mailto:radhamadhavwebstore@gmail.com">radhamadhavwebstore@gmail.com</a><br>
+        Email: <a href="mailto:accounts@radhamadhavwebstore.com">accounts@radhamadhavwebstore.com</a><br>
         WhatsApp: <a href="https://wa.me/919167696213">wa.me/919167696213</a>
     </p>
 @endsection

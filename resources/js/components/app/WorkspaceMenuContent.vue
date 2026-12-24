@@ -198,8 +198,8 @@ const supportLinks: {
     {
         key: 'email',
         label: 'sidebar.support.help_center',
-        text: 'radhamadhavwebstore@gmail.com',
-        href: 'mailto:radhamadhavwebstore@gmail.com',
+        text: 'accounts@radhamadhavwebstore.com',
+        href: 'mailto:accounts@radhamadhavwebstore.com',
         icon: IconMail,
     },
     {

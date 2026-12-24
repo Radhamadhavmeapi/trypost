@@ -14,7 +14,7 @@ import AuthLayout from '@/layouts/AuthLayout.vue';
 
         <Button as-child class="w-full">
             <a
-                href="mailto:radhamadhavwebstore@gmail.com"
+                href="mailto:accounts@radhamadhavwebstore.com"
                 data-testid="blocked-contact-support"
             >
                 {{ $t('auth.blocked_contact') }}
