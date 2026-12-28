@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => 'Powiadom subskrybentów',
             'embeddable' => 'Zezwól na osadzanie',
             'made_for_kids' => 'Dla dzieci',
+            'playlist' => 'Playlista',
+            'playlist_none' => 'Brak',
+            'playlist_empty' => 'Ten kanał nie ma jeszcze playlist.',
             'categories' => [
                 'autos_and_vehicles' => 'Motoryzacja',
                 'comedy' => 'Komedia',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => 'Kanał osiągnął dzienny limit własnych okładek w YouTube. Od jutra posty znów będą publikowane z okładką, a okładkę tego posta możesz ustawić w YouTube Studio.',
             'invalid_image' => 'YouTube nie mógł odczytać obrazu okładki. Inny można ustawić w YouTube Studio.',
             'failed' => 'YouTube nie zastosował okładki. Możesz ją ustawić w YouTube Studio.',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => 'Uwaga',
+            'title' => 'Nie dodano do playlisty',
+            'not_found' => 'YouTube nie znalazł playlisty. Film jest opublikowany; dodaj go do playlisty w YouTube Studio.',
+            'forbidden' => 'YouTube nie pozwolił dodać filmu do tej playlisty. Film jest opublikowany; dodaj go w YouTube Studio.',
+            'daily_limit' => 'Twój kanał osiągnął dzienny limit API YouTube. Film jest opublikowany; dodaj go do playlisty w YouTube Studio.',
+            'failed' => 'YouTube nie dodał filmu do playlisty. Film jest opublikowany; dodaj go w YouTube Studio.',
         ],
         'failure' => [
             'title' => 'Dlaczego się nie udało',

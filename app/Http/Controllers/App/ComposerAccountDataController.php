@@ -6,6 +6,7 @@ namespace App\Http\Controllers\App;
 
 use App\Actions\Post\Queue\ListTakenSlots;
 use App\Actions\SocialAccount\ListPinterestBoards;
+use App\Actions\SocialAccount\ListYouTubePlaylists;
 use App\Enums\SocialAccount\Platform;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\App\Post\ListComposerTakenSlotsRequest;
@@ -14,6 +15,7 @@ use App\Http\Resources\App\ComposerAccountDataResource;
 use App\Http\Resources\App\ComposerTakenSlotsResource;
 use App\Models\SocialAccount;
 use App\Services\Social\TikTokCreatorInfo;
+use App\Support\Social\YouTubePlaylist;
 use Symfony\Component\HttpFoundation\Response;
 
 class ComposerAccountDataController extends Controller
@@ -26,6 +28,12 @@ class ComposerAccountDataController extends Controller
             ],
             Platform::TikTok => [
                 'tiktokCreatorInfo' => rescue(fn (): array => $tikTokCreatorInfo->interactive()->fetch($account), null, report: false),
+            ],
+            Platform::YouTube => [
+                'youtubePlaylists' => [
+                    ...rescue(fn (): array => ListYouTubePlaylists::cached($account), ['playlists' => [], 'truncated' => false], report: false),
+                    'default_playlist_id' => YouTubePlaylist::defaultFor($account),
+                ],
             ],
             default => abort(Response::HTTP_NOT_FOUND),
         });

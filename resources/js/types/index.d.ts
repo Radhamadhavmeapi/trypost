@@ -11,11 +11,14 @@ import type {
 import type { CropPresetValue } from '@/types/app/crop-preset';
 import type { AuthPlan, Features, PlanOption } from '@/types/app/plan';
 import type { PostingStreak } from '@/types/app/posting-streak';
-import type { ScrollChangelogEntries, SharedChangelog } from '@/types/changelog';
+import type {
+    ScrollChangelogEntries,
+    SharedChangelog,
+} from '@/types/changelog';
 
 export type { AuthPlan, Features, PlanOption } from '@/types/app/plan';
-export type { BillingInterval } from '@/types/billing';
 export type { WelcomeStep } from '@/types/app/welcome';
+export type { BillingInterval } from '@/types/billing';
 
 export interface Workspace {
     id: string;
@@ -173,6 +176,18 @@ export interface PinterestBoard {
 export interface PinterestBoardsPayload {
     boards: PinterestBoard[];
     truncated: boolean;
+}
+
+export interface YouTubePlaylist {
+    id: string;
+    title: string;
+}
+
+/** Per-account payload from ListYouTubePlaylists, with the channel's default playlist. */
+export interface YouTubePlaylistsPayload {
+    playlists: YouTubePlaylist[];
+    truncated: boolean;
+    default_playlist_id: string | null;
 }
 
 export interface Language {

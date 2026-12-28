@@ -671,6 +671,7 @@ const {
     platformConfigs: composerPlatformConfigs,
     pinterestBoards: composerPinterestBoards,
     tiktokCreatorInfos: composerTiktokCreatorInfos,
+    youtubePlaylists: composerYoutubePlaylists,
     load: loadComposerData,
     reset: resetComposerData,
 } = useComposerData();
@@ -1162,6 +1163,7 @@ const submitComposition = (
         :platform-configs="composerPlatformConfigs"
         :pinterest-boards="composerPinterestBoards"
         :tiktok-creator-infos="composerTiktokCreatorInfos"
+        :youtube-playlists="composerYoutubePlaylists"
         @update:open="onComposerOpenChange"
         @submit="submitComposition"
     />

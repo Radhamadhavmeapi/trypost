@@ -80,6 +80,7 @@ use App\Mcp\Tools\SocialAccount\ListDiscordChannelsTool;
 use App\Mcp\Tools\SocialAccount\ListFreeSlotsTool;
 use App\Mcp\Tools\SocialAccount\ListPinterestBoardsTool;
 use App\Mcp\Tools\SocialAccount\ListSocialAccountsTool;
+use App\Mcp\Tools\SocialAccount\ListYouTubePlaylistsTool;
 use App\Mcp\Tools\SocialAccount\MovePostToSlotTool;
 use App\Mcp\Tools\SocialAccount\ReorderQueueTool;
 use App\Mcp\Tools\SocialAccount\SearchInstagramAudioTool;
@@ -113,6 +114,7 @@ use App\Services\WebhookService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
@@ -210,6 +212,7 @@ function mcpAuthParityFixture(Workspace $workspace, User $owner, ?User $actor = 
         'signature' => WorkspaceSignature::factory()->create(['workspace_id' => $workspace->id]),
         'discord' => SocialAccount::factory()->discord()->create(['workspace_id' => $workspace->id, 'platform_user_id' => (string) Str::uuid()]),
         'pinterest' => SocialAccount::factory()->pinterest()->create(['workspace_id' => $workspace->id, 'platform_user_id' => (string) Str::uuid()]),
+        'youtube' => tap(SocialAccount::factory()->youtube()->create(['workspace_id' => $workspace->id, 'platform_user_id' => (string) Str::uuid()]), fn (SocialAccount $account) => Cache::put("youtube:playlists:{$account->id}", ['playlists' => [['id' => 'PL1', 'title' => 'Tutorials']], 'truncated' => false], now()->addMinutes(5))),
         'instagramFacebook' => SocialAccount::factory()->instagram()->create(['workspace_id' => $workspace->id, 'platform' => Platform::InstagramFacebook, 'platform_user_id' => (string) Str::uuid()]),
         'uploadToken' => $uploadToken,
         'publicationId' => (string) Str::uuid(),
@@ -304,6 +307,7 @@ function mcpAuthParityTools(): array
         'create-pinterest-board-tool' => [CreatePinterestBoardTool::class, $everyMember, fn (TestCase $t, array $f) => $t->postJson(route('app.pinterest.boards.store', $f['pinterest']), ['name' => 'Ideas']), fn (array $f) => ['account_id' => $f['pinterest']->id, 'name' => 'Ideas']],
         'search-instagram-audio-tool' => [SearchInstagramAudioTool::class, $everyMember, fn (TestCase $t, array $f) => $t->getJson(route('app.instagram.audio.index', $f['instagramFacebook'])), fn (array $f) => ['account_id' => $f['instagramFacebook']->id]],
         'get-instagram-audio-tool' => [GetInstagramAudioTool::class, $everyMember, fn (TestCase $t, array $f) => $t->getJson(route('app.instagram.audio.show', [$f['instagramFacebook'], '846373660299207'])), fn (array $f) => ['account_id' => $f['instagramFacebook']->id, 'audio_id' => '846373660299207']],
+        'list-youtube-playlists-tool' => [ListYouTubePlaylistsTool::class, $everyMember, fn (TestCase $t, array $f) => $t->getJson(route('app.youtube.playlists.index', $f['youtube'])), fn (array $f) => ['account_id' => $f['youtube']->id]],
         'list-pinterest-boards-tool' => [ListPinterestBoardsTool::class, $everyMember, fn (TestCase $t, array $f) => $t->getJson(route('app.pinterest.boards.index', $f['pinterest'])), fn (array $f) => ['account_id' => $f['pinterest']->id]],
         'get-posting-schedule-tool' => [GetPostingScheduleTool::class, $everyMember, fn (TestCase $t, array $f) => $t->getJson(route('app.posts.composer.live')), fn (array $f) => ['account_id' => $f['linkedin']->id]],
         'update-posting-schedule-tool' => [UpdatePostingScheduleTool::class, $admins, fn (TestCase $t, array $f) => $t->putJson(route('app.channels.posting-schedule.update', $f['linkedin']), ['timezone' => 'UTC', 'posting_goal' => 2, 'posting_schedule' => null]), fn (array $f) => ['account_id' => $f['linkedin']->id, 'timezone' => 'UTC', 'posting_goal' => 2, 'posting_schedule' => null]],

@@ -12,6 +12,7 @@ use App\Models\Workspace;
 use App\Models\WorkspaceLabel;
 use App\Services\Social\InstagramPublisher;
 use App\Support\Social\FacebookCover;
+use App\Support\Social\YouTubePlaylist;
 
 beforeEach(function () {
     $this->user = User::factory()->create();
@@ -33,6 +34,7 @@ function postCardAsBefore(Post $post): array
             'failed_at' => data_get($post->error_context, 'failed_at'),
         ],
         'youtube_thumbnail_warning' => null,
+        'youtube_playlist_warning' => null,
         'instagram_comment_skipped' => false,
         'facebook_cover_warning' => false,
     ];
@@ -78,7 +80,7 @@ test('a card without its relations loaded leaves them out', function () {
     $card = PostCardResource::make($post->fresh())->resolve();
 
     expect($card)->not->toHaveKeys(['social_account', 'user', 'labels'])
-        ->and($card)->toEqual([...$post->fresh()->toArray(), 'failure' => null, 'youtube_thumbnail_warning' => null, 'instagram_comment_skipped' => false, 'facebook_cover_warning' => false]);
+        ->and($card)->toEqual([...$post->fresh()->toArray(), 'failure' => null, 'youtube_thumbnail_warning' => null, 'youtube_playlist_warning' => null, 'instagram_comment_skipped' => false, 'facebook_cover_warning' => false]);
 });
 
 test('a rejected post keeps its failure when its context has no category', function () {
@@ -91,6 +93,16 @@ test('a rejected post keeps its failure when its context has no category', funct
 
     expect($card['failure'])->toBe(['category' => null, 'failed_at' => null])
         ->and($card['youtube_thumbnail_warning'])->toBe('forbidden');
+});
+
+test('a youtube post not added to its playlist shows the warning, not a failure', function () {
+    $post = Post::factory()->forAccount($this->channel)->published()->create(['user_id' => $this->user->id]);
+    $post->writePublication(['error_context' => [YouTubePlaylist::WARNING => 'not_found']]);
+
+    $card = PostCardResource::make($post->fresh())->resolve();
+
+    expect($card['youtube_playlist_warning'])->toBe('not_found')
+        ->and($card['failure'])->toBeNull();
 });
 
 test('an instagram post published without its first comment shows the warning, not a failure', function () {

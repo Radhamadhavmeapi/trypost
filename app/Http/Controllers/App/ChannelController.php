@@ -21,6 +21,7 @@ use App\Actions\SocialAccount\ListWorkspaceChannels;
 use App\Actions\SocialAccount\ReorderSocialAccounts;
 use App\Enums\Analytics\ExportFormat;
 use App\Enums\PostPlatform\ContentType;
+use App\Enums\SocialAccount\Platform;
 use App\Http\Controllers\App\Concerns\EnsuresChannelInCurrentWorkspace;
 use App\Http\Controllers\App\Concerns\RendersPublishPage;
 use App\Http\Controllers\Concerns\FlashesToast;
@@ -36,6 +37,7 @@ use App\Models\SocialAccount;
 use App\Support\Analytics\ChannelMetrics;
 use App\Support\Analytics\InsightsExportWriter;
 use App\Support\Analytics\SyncCadence;
+use App\Support\Social\YouTubePlaylist;
 use App\Support\Timezone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -290,6 +292,7 @@ class ChannelController extends Controller
             'channel' => SocialAccountResource::make($account)->resolve(),
             'schedule' => ChannelPostingScheduleResource::make($account)->resolve(),
             'timezones' => Timezone::options(),
+            'youtubeDefaultPlaylistId' => $account->platform === Platform::YouTube ? YouTubePlaylist::defaultFor($account) : null,
             'otherChannels' => $workspace->socialAccounts()
                 ->whereKeyNot($account->id)
                 ->whereNotNull('posting_schedule')

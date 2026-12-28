@@ -24,6 +24,9 @@ use App\Support\YouTubeMetadata;
 use Google\Client as GoogleClient;
 use Google\Service\Exception;
 use Google\Service\YouTube;
+use Google\Service\YouTube\PlaylistItem;
+use Google\Service\YouTube\PlaylistItemSnippet;
+use Google\Service\YouTube\ResourceId;
 use Google\Service\YouTube\Video;
 use Google\Service\YouTube\VideoSnippet;
 use Google\Service\YouTube\VideoStatus;
@@ -43,6 +46,9 @@ class YouTubePublisher
 
     /** thumbnails.set takes an image of up to 50 MB. */
     private const int COVER_MAX_BYTES = 50 * 1024 * 1024;
+
+    /** playlists.list returns at most 50 playlists a page; four pages list 200. */
+    private const int PLAYLIST_PAGES = 4;
 
     public function publish(Post $post): array
     {
@@ -135,6 +141,74 @@ class YouTubePublisher
             'mimeType' => $mimeType,
             'uploadType' => 'media',
         ]);
+    }
+
+    /**
+     * The channel's own playlists (`playlists.list`, mine=true), at most
+     * 200 of them, as the composer and the channel settings list them.
+     *
+     * @see https://developers.google.com/youtube/v3/docs/playlists/list
+     *
+     * @return array{playlists: list<array{id: string, title: string}>, truncated: bool}
+     *
+     * @throws Exception
+     */
+    public function playlists(SocialAccount $account): array
+    {
+        if ($account->needsProactiveTokenRefresh()) {
+            app(ConnectionVerifier::class)->refreshToken($account);
+        }
+
+        $youtube = new YouTube($this->createGoogleClient($account));
+        $playlists = [];
+        $pageToken = null;
+        $pages = 0;
+
+        do {
+            $response = $youtube->playlists->listPlaylists('snippet', array_filter([
+                'mine' => true,
+                'maxResults' => 50,
+                'pageToken' => $pageToken,
+            ], fn (mixed $value): bool => $value !== null));
+
+            foreach ($response->getItems() as $playlist) {
+                $playlists[] = [
+                    'id' => (string) $playlist->getId(),
+                    'title' => (string) $playlist->getSnippet()?->getTitle(),
+                ];
+            }
+
+            $pageToken = $response->getNextPageToken() ?: null;
+            $pages++;
+        } while ($pageToken !== null && $pages < self::PLAYLIST_PAGES);
+
+        return ['playlists' => $playlists, 'truncated' => $pageToken !== null];
+    }
+
+    /**
+     * Adds the post's uploaded video to a playlist of its channel
+     * (`playlistItems.insert`). The video is already live: the caller keeps
+     * the post published whatever YouTube answers.
+     *
+     * @see https://developers.google.com/youtube/v3/docs/playlistItems/insert
+     *
+     * @throws Exception
+     */
+    public function addToPlaylist(Post $post, string $playlistId): void
+    {
+        $resource = new ResourceId;
+        $resource->setKind('youtube#video');
+        $resource->setVideoId((string) $post->platform_post_id);
+
+        $snippet = new PlaylistItemSnippet;
+        $snippet->setPlaylistId($playlistId);
+        $snippet->setResourceId($resource);
+
+        $item = new PlaylistItem;
+        $item->setSnippet($snippet);
+
+        $youtube = new YouTube($this->createGoogleClient($post->socialAccount));
+        $youtube->playlistItems->insert('snippet', $item);
     }
 
     /**

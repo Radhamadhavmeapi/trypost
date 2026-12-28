@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => 'Abonelere bildir',
             'embeddable' => 'Yerleştirmeye izin ver',
             'made_for_kids' => 'Çocuklara özel',
+            'playlist' => 'Oynatma listesi',
+            'playlist_none' => 'Yok',
+            'playlist_empty' => 'Bu kanalın henüz oynatma listesi yok.',
             'categories' => [
                 'autos_and_vehicles' => 'Otomobiller ve Araçlar',
                 'comedy' => 'Komedi',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => 'Kanalınız YouTube\'un günlük özel kapak sınırına ulaştı. Yarın gönderileriniz yeniden kapaklarıyla yayınlanır; bu gönderinin kapağını YouTube Studio\'da ayarlayabilirsiniz.',
             'invalid_image' => 'YouTube kapak görselinizi okuyamadı. YouTube Studio\'da başka bir görsel ayarlayabilirsiniz.',
             'failed' => 'YouTube kapağınızı uygulamadı. Kapağı YouTube Studio\'da ayarlayabilirsiniz.',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => 'Uyarı',
+            'title' => 'Oynatma listesine eklenmedi',
+            'not_found' => 'YouTube oynatma listesini bulamadı. Video yayında; YouTube Studio\'da bir oynatma listesine ekleyin.',
+            'forbidden' => 'YouTube videonun bu oynatma listesine eklenmesine izin vermedi. Video yayında; YouTube Studio\'da ekleyin.',
+            'daily_limit' => 'Kanalınız YouTube\'un günlük API sınırına ulaştı. Video yayında; YouTube Studio\'da oynatma listesine ekleyin.',
+            'failed' => 'YouTube videoyu oynatma listesine eklemedi. Video yayında; YouTube Studio\'da ekleyin.',
         ],
         'failure' => [
             'title' => 'Neden başarısız oldu',

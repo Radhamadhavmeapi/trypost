@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => 'Сповістити підписників',
             'embeddable' => 'Дозволити вбудовування',
             'made_for_kids' => 'Для дітей',
+            'playlist' => 'Плейлист',
+            'playlist_none' => 'Немає',
+            'playlist_empty' => 'На цьому каналі ще немає плейлистів.',
             'categories' => [
                 'autos_and_vehicles' => 'Транспорт',
                 'comedy' => 'Гумор',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => 'Канал вичерпав денний ліміт власних обкладинок на YouTube. Завтра дописи знову виходитимуть з обкладинкою, а обкладинку цього можна задати в YouTube Studio.',
             'invalid_image' => 'YouTube не зміг прочитати зображення обкладинки. Інше можна задати в YouTube Studio.',
             'failed' => 'YouTube не застосував обкладинку. Її можна задати в YouTube Studio.',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => 'Увага',
+            'title' => 'Не додано до плейлиста',
+            'not_found' => 'YouTube не знайшов плейлист. Відео опубліковано; додайте його до плейлиста в YouTube Studio.',
+            'forbidden' => 'YouTube не дозволив додати відео до цього плейлиста. Відео опубліковано; додайте його в YouTube Studio.',
+            'daily_limit' => 'Ваш канал досяг денного ліміту API YouTube. Відео опубліковано; додайте його до плейлиста в YouTube Studio.',
+            'failed' => 'YouTube не додав відео до плейлиста. Відео опубліковано; додайте його в YouTube Studio.',
         ],
         'failure' => [
             'title' => 'Чому не вдалося',

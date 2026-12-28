@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => 'Notificar a suscriptores',
             'embeddable' => 'Permitir insertar',
             'made_for_kids' => 'Para niños',
+            'playlist' => 'Lista de reproducción',
+            'playlist_none' => 'Ninguna',
+            'playlist_empty' => 'Este canal aún no tiene listas de reproducción.',
             'categories' => [
                 'autos_and_vehicles' => 'Motor',
                 'comedy' => 'Humor',
@@ -1092,6 +1095,14 @@ return [
             'daily_limit' => 'Tu canal alcanzó el límite diario de portadas personalizadas de YouTube. Mañana tus publicaciones vuelven a salir con su portada, y la de esta puedes ponerla en YouTube Studio.',
             'invalid_image' => 'YouTube no pudo leer tu imagen de portada. Puedes poner otra en YouTube Studio.',
             'failed' => 'YouTube no aplicó tu portada. Puedes ponerla en YouTube Studio.',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => 'Aviso',
+            'title' => 'No se añadió a la lista',
+            'not_found' => 'YouTube no encontró la lista de reproducción. El video está publicado; añádelo a una lista en YouTube Studio.',
+            'forbidden' => 'YouTube no permitió añadir el video a esta lista. El video está publicado; añádelo en YouTube Studio.',
+            'daily_limit' => 'Tu canal alcanzó el límite diario de la API de YouTube. El video está publicado; añádelo a la lista en YouTube Studio.',
+            'failed' => 'YouTube no añadió el video a la lista. El video está publicado; añádelo en YouTube Studio.',
         ],
         'failure' => [
             'title' => 'Por qué falló',

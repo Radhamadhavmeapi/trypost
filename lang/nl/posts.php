@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => 'Abonnees melden',
             'embeddable' => 'Insluiten toestaan',
             'made_for_kids' => 'Voor kinderen',
+            'playlist' => 'Afspeellijst',
+            'playlist_none' => 'Geen',
+            'playlist_empty' => 'Dit kanaal heeft nog geen afspeellijsten.',
             'categories' => [
                 'autos_and_vehicles' => 'Auto\'s en voertuigen',
                 'comedy' => 'Comedy',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => 'Je kanaal heeft de daglimiet voor eigen omslagen op YouTube bereikt. Morgen krijgen je posts weer hun omslag, en die van deze kun je instellen in YouTube Studio.',
             'invalid_image' => 'YouTube kon je omslagafbeelding niet lezen. Je kunt een andere instellen in YouTube Studio.',
             'failed' => 'YouTube heeft je omslag niet toegepast. Je kunt hem instellen in YouTube Studio.',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => 'Let op',
+            'title' => 'Niet aan afspeellijst toegevoegd',
+            'not_found' => 'YouTube heeft de afspeellijst niet gevonden. De video staat online; voeg hem toe aan een afspeellijst in YouTube Studio.',
+            'forbidden' => 'YouTube stond niet toe dat de video aan deze afspeellijst werd toegevoegd. De video staat online; voeg hem toe in YouTube Studio.',
+            'daily_limit' => 'Je kanaal heeft de dagelijkse API-limiet van YouTube bereikt. De video staat online; voeg hem toe aan de afspeellijst in YouTube Studio.',
+            'failed' => 'YouTube heeft de video niet aan de afspeellijst toegevoegd. De video staat online; voeg hem toe in YouTube Studio.',
         ],
         'failure' => [
             'title' => 'Waarom het mislukte',

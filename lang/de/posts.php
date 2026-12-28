@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => 'Abonnenten benachrichtigen',
             'embeddable' => 'Einbetten erlauben',
             'made_for_kids' => 'Für Kinder',
+            'playlist' => 'Playlist',
+            'playlist_none' => 'Keine',
+            'playlist_empty' => 'Dieser Kanal hat noch keine Playlists.',
             'categories' => [
                 'autos_and_vehicles' => 'Autos & Fahrzeuge',
                 'comedy' => 'Comedy',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => 'Dein Kanal hat das Tageslimit für eigene Vorschaubilder auf YouTube erreicht. Ab morgen bekommen deine Beiträge wieder ihr Vorschaubild, und dieses kannst du in YouTube Studio festlegen.',
             'invalid_image' => 'YouTube konnte dein Vorschaubild nicht lesen. Du kannst in YouTube Studio ein anderes festlegen.',
             'failed' => 'YouTube hat dein Vorschaubild nicht übernommen. Du kannst es in YouTube Studio festlegen.',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => 'Hinweis',
+            'title' => 'Nicht zur Playlist hinzugefügt',
+            'not_found' => 'YouTube hat die Playlist nicht gefunden. Das Video ist online; füge es in YouTube Studio einer Playlist hinzu.',
+            'forbidden' => 'YouTube hat das Hinzufügen zu dieser Playlist nicht erlaubt. Das Video ist online; füge es in YouTube Studio hinzu.',
+            'daily_limit' => 'Dein Kanal hat das tägliche API-Limit von YouTube erreicht. Das Video ist online; füge es in YouTube Studio zur Playlist hinzu.',
+            'failed' => 'YouTube hat das Video nicht zur Playlist hinzugefügt. Das Video ist online; füge es in YouTube Studio hinzu.',
         ],
         'failure' => [
             'title' => 'Warum es fehlschlug',

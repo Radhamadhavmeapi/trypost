@@ -24,6 +24,7 @@ const {
     labels,
     pinterestBoards,
     tiktokCreatorInfos,
+    youtubePlaylists,
 } = composerData;
 const submitting = ref(false);
 
@@ -117,6 +118,7 @@ const submitComposition = (
         :platform-configs="platformConfigs"
         :pinterest-boards="pinterestBoards"
         :tiktok-creator-infos="tiktokCreatorInfos"
+        :youtube-playlists="youtubePlaylists"
         @update:open="onOpenChange"
         @submit="submitComposition"
     />

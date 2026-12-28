@@ -22,6 +22,7 @@ import {
     youtubeDescriptionBytes,
 } from '@/lib/app/youtubeDescription';
 import { htmlToPlainText, toNullableText } from '@/lib/utils';
+import type { YouTubePlaylistsPayload } from '@/types';
 import {
     YOUTUBE_TITLE_MAX,
     YouTubeLicense,
@@ -41,11 +42,13 @@ interface Props {
     } | null;
     content?: string;
     meta: Record<string, unknown>;
+    playlists?: YouTubePlaylistsPayload | null;
     disabled?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
     content: '',
+    playlists: null,
     disabled: false,
 });
 const emit = defineEmits<{
@@ -149,6 +152,27 @@ const madeForKids = computed({
     get: () => (props.meta.made_for_kids as boolean | undefined) ?? false,
     set: (value: boolean) => update({ made_for_kids: value }),
 });
+/** `meta.playlist_id` of a post that joins no playlist, as the server reads it (a post's meta keeps no null). */
+const NO_PLAYLIST = 'none';
+const playlistOptions = computed(() => props.playlists?.playlists ?? []);
+/** A post that never picked a playlist takes its channel's default one, as the server does when it publishes. */
+const playlistId = computed({
+    get: () => {
+        const chosen = Object.hasOwn(props.meta, 'playlist_id')
+            ? toNullableText(props.meta.playlist_id)
+            : (props.playlists?.default_playlist_id ?? null);
+
+        return chosen ?? NO_PLAYLIST;
+    },
+    set: (value: string) => update({ playlist_id: value }),
+});
+const playlistTitle = computed(
+    () =>
+        playlistOptions.value.find(
+            (playlist) => playlist.id === playlistId.value,
+        )?.title ?? playlistId.value,
+);
+const playlistError = metaError('playlist_id');
 const labelFor = (
     options: readonly { value: string; labelKey: string }[],
     value: string,
@@ -268,6 +292,49 @@ const hasDescriptionError = computed(
                     >
                 </SelectContent>
             </Select>
+        </SettingsRow>
+        <SettingsRow
+            :label="$t('posts.form.youtube.playlist')"
+            :label-for="`youtube-playlist-${platformIndex}`"
+        >
+            <Select v-model="playlistId" :disabled="disabled">
+                <SelectTrigger
+                    :id="`youtube-playlist-${platformIndex}`"
+                    class="w-full"
+                    data-testid="youtube-playlist"
+                    :aria-invalid="playlistError ? true : undefined"
+                >
+                    <SelectValue>{{
+                        playlistId === NO_PLAYLIST
+                            ? $t('posts.form.youtube.playlist_none')
+                            : playlistTitle
+                    }}</SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem
+                        :value="NO_PLAYLIST"
+                        data-testid="youtube-playlist-none"
+                        >{{
+                            $t('posts.form.youtube.playlist_none')
+                        }}</SelectItem
+                    >
+                    <SelectItem
+                        v-for="playlist in playlistOptions"
+                        :key="playlist.id"
+                        :value="playlist.id"
+                        :data-testid="`youtube-playlist-${playlist.id}`"
+                        >{{ playlist.title }}</SelectItem
+                    >
+                </SelectContent>
+            </Select>
+            <p
+                v-if="playlists && playlistOptions.length === 0"
+                class="text-xs text-muted-foreground"
+                data-testid="youtube-playlist-empty"
+            >
+                {{ $t('posts.form.youtube.playlist_empty') }}
+            </p>
+            <InputError :message="playlistError" />
         </SettingsRow>
         <SettingsRow>
             <div

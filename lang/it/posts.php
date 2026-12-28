@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => 'Notifica iscritti',
             'embeddable' => 'Consenti incorporamento',
             'made_for_kids' => 'Per bambini',
+            'playlist' => 'Playlist',
+            'playlist_none' => 'Nessuna',
+            'playlist_empty' => 'Questo canale non ha ancora playlist.',
             'categories' => [
                 'autos_and_vehicles' => 'Auto e motori',
                 'comedy' => 'Comedy',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => 'Il tuo canale ha raggiunto il limite giornaliero di copertine personalizzate di YouTube. Da domani i tuoi post tornano ad avere la copertina, e quella di questo puoi impostarla in YouTube Studio.',
             'invalid_image' => 'YouTube non è riuscito a leggere l\'immagine di copertina. Puoi impostarne un\'altra in YouTube Studio.',
             'failed' => 'YouTube non ha applicato la copertina. Puoi impostarla in YouTube Studio.',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => 'Avviso',
+            'title' => 'Non aggiunto alla playlist',
+            'not_found' => 'YouTube non ha trovato la playlist. Il video è online; aggiungilo a una playlist in YouTube Studio.',
+            'forbidden' => 'YouTube non ha consentito di aggiungere il video a questa playlist. Il video è online; aggiungilo in YouTube Studio.',
+            'daily_limit' => 'Il tuo canale ha raggiunto il limite giornaliero dell\'API di YouTube. Il video è online; aggiungilo alla playlist in YouTube Studio.',
+            'failed' => 'YouTube non ha aggiunto il video alla playlist. Il video è online; aggiungilo in YouTube Studio.',
         ],
         'failure' => [
             'title' => 'Perché non è riuscito',

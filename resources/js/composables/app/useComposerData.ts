@@ -15,7 +15,11 @@ import {
     live as composerLive,
     takenSlots as composerTakenSlots,
 } from '@/routes/app/posts/composer';
-import type { PinterestBoardsPayload, SharedData } from '@/types';
+import type {
+    PinterestBoardsPayload,
+    SharedData,
+    YouTubePlaylistsPayload,
+} from '@/types';
 import type {
     ChannelTikTokCreatorInfo,
     SidebarChannel,
@@ -50,6 +54,7 @@ interface ComposerLiveData {
 interface ComposerAccountData {
     pinterestBoards?: PinterestBoardsPayload;
     tiktokCreatorInfo?: ChannelTikTokCreatorInfo | null;
+    youtubePlaylists?: YouTubePlaylistsPayload;
 }
 
 interface ComposerLiveState {
@@ -60,11 +65,14 @@ interface ComposerLiveState {
     /** Whether a Pinterest or TikTok channel's own data has arrived. */
     accountLoaded: (accountId: string) => boolean;
     /** The instants already held on a channel between two UTC instants. */
-    takenSlots: (accountId: string, from: string, to: string) => Promise<string[]>;
+    takenSlots: (
+        accountId: string,
+        from: string,
+        to: string,
+    ) => Promise<string[]>;
 }
 
-const composerLiveKey: InjectionKey<ComposerLiveState> =
-    Symbol('composerLive');
+const composerLiveKey: InjectionKey<ComposerLiveState> = Symbol('composerLive');
 
 /**
  * The per-open data: the bundle check, each Pinterest and TikTok channel's
@@ -100,9 +108,7 @@ const refreshedBundle = shallowRef<{
 export const useComposerData = () => {
     const page = usePage<SharedData>();
     const http = useHttp<Record<string, never>, ComposerLiveData>({});
-    const accountHttp = useHttp<Record<string, never>, ComposerAccountData>(
-        {},
-    );
+    const accountHttp = useHttp<Record<string, never>, ComposerAccountData>({});
     const slotsHttp = useHttp<Record<string, never>, { takenSlots: string[] }>(
         {},
     );
@@ -111,6 +117,9 @@ export const useComposerData = () => {
     );
     const tiktokCreatorInfos = shallowRef<
         Record<string, ChannelTikTokCreatorInfo>
+    >({});
+    const youtubePlaylists = shallowRef<
+        Record<string, YouTubePlaylistsPayload>
     >({});
     const loadedAccounts = reactive(new Set<string>());
     const failed = ref(false);
@@ -203,6 +212,12 @@ export const useComposerData = () => {
                 [accountId]: result.tiktokCreatorInfo,
             };
         }
+        if (result.youtubePlaylists) {
+            youtubePlaylists.value = {
+                ...youtubePlaylists.value,
+                [accountId]: result.youtubePlaylists,
+            };
+        }
         loadedAccounts.add(accountId);
     };
 
@@ -221,6 +236,7 @@ export const useComposerData = () => {
         ++latestLoad;
         pinterestBoards.value = {};
         tiktokCreatorInfos.value = {};
+        youtubePlaylists.value = {};
         loadedAccounts.clear();
         failed.value = false;
     };
@@ -231,7 +247,8 @@ export const useComposerData = () => {
         const liveAccounts = channels.value.filter(
             (channel) =>
                 channel.platform === Platform.Pinterest ||
-                channel.platform === Platform.TikTok,
+                channel.platform === Platform.TikTok ||
+                channel.platform === Platform.YouTube,
         );
         await Promise.all([
             guarded(loadId, loadBundle(loadId)),
@@ -279,6 +296,7 @@ export const useComposerData = () => {
         labels,
         pinterestBoards,
         tiktokCreatorInfos,
+        youtubePlaylists,
         load,
         reset,
     };

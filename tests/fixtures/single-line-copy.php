@@ -239,6 +239,7 @@ return [
     'posts.publish.actions.queue_setup.not_now' => 11,
     'posts.publish.actions.share_link' => 29,
     'posts.publish.deleted_on_network.badge' => 10,
+    'posts.publish.youtube_playlist_warning.badge' => 9,
     'posts.publish.youtube_thumbnail_warning.badge' => 9,
     'posts.publish.instagram_comment_warning.badge' => 9,
     'posts.publish.facebook_cover_warning.badge' => 9,

@@ -14,7 +14,7 @@ import TikTokSettings from '@/components/app/posts/editor/TikTokSettings.vue';
 import YouTubeSettings from '@/components/app/posts/editor/YouTubeSettings.vue';
 import { useComposerLiveState } from '@/composables/app/useComposerData';
 import { isVideo } from '@/lib/mediaType';
-import type { PinterestBoardsPayload } from '@/types';
+import type { PinterestBoardsPayload, YouTubePlaylistsPayload } from '@/types';
 import type { ChannelTikTokCreatorInfo } from '@/types/app/channel';
 import { ContentType } from '@/types/app/content-type';
 import type { MediaItem } from '@/types/app/media';
@@ -32,12 +32,14 @@ const props = withDefaults(
         platformConfig?: PlatformConfig | null;
         pinterestBoards?: PinterestBoardsPayload | null;
         tiktokCreatorInfo?: ChannelTikTokCreatorInfo | null;
+        youtubePlaylists?: YouTubePlaylistsPayload | null;
         disabled?: boolean;
     }>(),
     {
         platformConfig: null,
         pinterestBoards: null,
         tiktokCreatorInfo: null,
+        youtubePlaylists: null,
         disabled: false,
     },
 );
@@ -86,9 +88,18 @@ const AI_GENERATED_ROWS: Partial<
         metaKey: 'is_ai_generated',
         testId: 'instagram-ai-generated',
     },
-    [ContentType.TikTokVideo]: { metaKey: 'is_aigc', testId: 'tiktok-ai-generated' },
-    [ContentType.XPost]: { metaKey: 'is_ai_generated', testId: 'x-ai-generated' },
-    [ContentType.XPoll]: { metaKey: 'is_ai_generated', testId: 'x-ai-generated' },
+    [ContentType.TikTokVideo]: {
+        metaKey: 'is_aigc',
+        testId: 'tiktok-ai-generated',
+    },
+    [ContentType.XPost]: {
+        metaKey: 'is_ai_generated',
+        testId: 'x-ai-generated',
+    },
+    [ContentType.XPoll]: {
+        metaKey: 'is_ai_generated',
+        testId: 'x-ai-generated',
+    },
 };
 
 const aiRow = computed(
@@ -149,6 +160,7 @@ const aiGenerated = computed({
             v-else-if="account.platform === Platform.YouTube"
             :platform-index="platformIndex"
             :publish-config="platformConfig?.publishConfig ?? null"
+            :playlists="youtubePlaylists"
             :content="destination.content"
             :meta="destination.meta"
             :disabled="disabled"

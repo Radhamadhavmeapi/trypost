@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => '通知订阅者',
             'embeddable' => '允许嵌入',
             'made_for_kids' => '面向儿童',
+            'playlist' => '播放列表',
+            'playlist_none' => '无',
+            'playlist_empty' => '此频道还没有播放列表。',
             'categories' => [
                 'autos_and_vehicles' => '汽车',
                 'comedy' => '喜剧',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => '你的频道已达到 YouTube 每日自定义封面上限。明天起你的帖子会重新带上封面，这篇的封面可以在 YouTube 工作室中设置。',
             'invalid_image' => 'YouTube 无法读取你的封面图片。你可以在 YouTube 工作室中设置另一张。',
             'failed' => 'YouTube 未应用你的封面。你可以在 YouTube 工作室中设置。',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => '注意',
+            'title' => '未添加到播放列表',
+            'not_found' => 'YouTube 找不到该播放列表。视频已发布，请在 YouTube Studio 中将其添加到播放列表。',
+            'forbidden' => 'YouTube 不允许将视频添加到此播放列表。视频已发布，请在 YouTube Studio 中添加。',
+            'daily_limit' => '你的频道已达到 YouTube API 每日上限。视频已发布，请在 YouTube Studio 中将其添加到播放列表。',
+            'failed' => 'YouTube 未将视频添加到播放列表。视频已发布，请在 YouTube Studio 中添加。',
         ],
         'failure' => [
             'title' => '失败原因',

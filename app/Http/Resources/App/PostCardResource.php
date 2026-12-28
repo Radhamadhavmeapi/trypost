@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Services\Social\InstagramPublisher;
 use App\Support\Social\FacebookCover;
 use App\Support\Social\YouTubeCover;
+use App\Support\Social\YouTubePlaylist;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -50,11 +51,12 @@ class PostCardResource extends JsonResource
                 'name' => $user->name,
                 'photo_url' => $user->photo_url,
             ]),
-            'failure' => transform(Arr::except($post->error_context ?? [], [YouTubeCover::WARNING, FacebookCover::WARNING, FacebookCover::FAILURE, InstagramPublisher::COMMENT_SKIPPED]), fn (array $context): array => [
+            'failure' => transform(Arr::except($post->error_context ?? [], [YouTubeCover::WARNING, YouTubePlaylist::WARNING, FacebookCover::WARNING, FacebookCover::FAILURE, InstagramPublisher::COMMENT_SKIPPED]), fn (array $context): array => [
                 'category' => data_get($context, 'category'),
                 'failed_at' => data_get($context, 'failed_at'),
             ]),
             'youtube_thumbnail_warning' => YouTubeCover::warning($post->error_context)?->value,
+            'youtube_playlist_warning' => YouTubePlaylist::warning($post->error_context)?->value,
             'facebook_cover_warning' => FacebookCover::hasWarning($post->error_context),
             'instagram_comment_skipped' => data_get($post->error_context, InstagramPublisher::COMMENT_SKIPPED) === true,
         ];

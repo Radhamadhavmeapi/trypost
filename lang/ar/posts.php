@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => 'إشعار المشتركين',
             'embeddable' => 'السماح بالتضمين',
             'made_for_kids' => 'مخصص للأطفال',
+            'playlist' => 'قائمة التشغيل',
+            'playlist_none' => 'بلا',
+            'playlist_empty' => 'لا توجد قوائم تشغيل في هذه القناة بعد.',
             'categories' => [
                 'autos_and_vehicles' => 'السيارات والمركبات',
                 'comedy' => 'كوميديا',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => 'بلغت قناتك الحد اليومي للأغلفة المخصصة على YouTube. ستُنشر منشوراتك بأغلفتها مجددًا غدًا، ويمكنك تعيين غلاف هذا المنشور في YouTube Studio.',
             'invalid_image' => 'تعذّر على YouTube قراءة صورة الغلاف. يمكنك تعيين صورة أخرى في YouTube Studio.',
             'failed' => 'لم يطبّق YouTube صورة الغلاف. يمكنك تعيينها في YouTube Studio.',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => 'تنبيه',
+            'title' => 'لم تتم الإضافة إلى قائمة التشغيل',
+            'not_found' => 'لم يعثر YouTube على قائمة التشغيل. الفيديو منشور؛ أضفه إلى قائمة تشغيل في YouTube Studio.',
+            'forbidden' => 'لم يسمح YouTube بإضافة الفيديو إلى قائمة التشغيل هذه. الفيديو منشور؛ أضفه في YouTube Studio.',
+            'daily_limit' => 'بلغت قناتك الحد اليومي لواجهة YouTube البرمجية. الفيديو منشور؛ أضفه إلى قائمة التشغيل في YouTube Studio.',
+            'failed' => 'لم يُضف YouTube الفيديو إلى قائمة التشغيل. الفيديو منشور؛ أضفه في YouTube Studio.',
         ],
         'failure' => [
             'title' => 'سبب الفشل',

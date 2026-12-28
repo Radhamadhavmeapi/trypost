@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => 'Notifier les abonnés',
             'embeddable' => 'Autoriser l\'intégration',
             'made_for_kids' => 'Pour enfants',
+            'playlist' => 'Playlist',
+            'playlist_none' => 'Aucune',
+            'playlist_empty' => 'Cette chaîne n\'a pas encore de playlist.',
             'categories' => [
                 'autos_and_vehicles' => 'Auto/Moto',
                 'comedy' => 'Humour',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => 'Votre chaîne a atteint la limite quotidienne de couvertures personnalisées de YouTube. Demain, vos publications retrouvent leur couverture, et celle-ci peut être définie dans YouTube Studio.',
             'invalid_image' => 'YouTube n\'a pas pu lire votre image de couverture. Vous pouvez en définir une autre dans YouTube Studio.',
             'failed' => 'YouTube n\'a pas appliqué votre couverture. Vous pouvez la définir dans YouTube Studio.',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => 'Attention',
+            'title' => 'Non ajoutée à la playlist',
+            'not_found' => 'YouTube n\'a pas trouvé la playlist. La vidéo est en ligne ; ajoutez-la à une playlist dans YouTube Studio.',
+            'forbidden' => 'YouTube n\'a pas autorisé l\'ajout de la vidéo à cette playlist. La vidéo est en ligne ; ajoutez-la dans YouTube Studio.',
+            'daily_limit' => 'Votre chaîne a atteint la limite quotidienne de l\'API YouTube. La vidéo est en ligne ; ajoutez-la à la playlist dans YouTube Studio.',
+            'failed' => 'YouTube n\'a pas ajouté la vidéo à la playlist. La vidéo est en ligne ; ajoutez-la dans YouTube Studio.',
         ],
         'failure' => [
             'title' => 'Pourquoi l\'échec',

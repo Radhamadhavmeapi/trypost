@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => 'Beri tahu subscriber',
             'embeddable' => 'Izinkan penyematan',
             'made_for_kids' => 'Konten anak',
+            'playlist' => 'Playlist',
+            'playlist_none' => 'Tidak ada',
+            'playlist_empty' => 'Channel ini belum memiliki playlist.',
             'categories' => [
                 'autos_and_vehicles' => 'Mobil & Kendaraan',
                 'comedy' => 'Komedi',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => 'Channel-mu mencapai batas harian sampul kustom YouTube. Besok postinganmu kembali memakai sampulnya, dan sampul posting ini bisa kamu atur di YouTube Studio.',
             'invalid_image' => 'YouTube tidak dapat membaca gambar sampulmu. Kamu bisa mengatur yang lain di YouTube Studio.',
             'failed' => 'YouTube tidak menerapkan sampulmu. Kamu bisa mengaturnya di YouTube Studio.',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => 'Perhatian',
+            'title' => 'Tidak ditambahkan ke playlist',
+            'not_found' => 'YouTube tidak menemukan playlist. Video sudah tayang; tambahkan ke playlist di YouTube Studio.',
+            'forbidden' => 'YouTube tidak mengizinkan video ditambahkan ke playlist ini. Video sudah tayang; tambahkan di YouTube Studio.',
+            'daily_limit' => 'Channel Anda mencapai batas harian API YouTube. Video sudah tayang; tambahkan ke playlist di YouTube Studio.',
+            'failed' => 'YouTube tidak menambahkan video ke playlist. Video sudah tayang; tambahkan di YouTube Studio.',
         ],
         'failure' => [
             'title' => 'Kenapa gagal',

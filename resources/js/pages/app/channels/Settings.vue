@@ -8,6 +8,7 @@ import { toast } from 'vue-sonner';
 import ChannelAvatar from '@/components/app/ChannelAvatar.vue';
 import ChannelPostingGoalSetting from '@/components/app/channels/ChannelPostingGoalSetting.vue';
 import ChannelTimezoneSetting from '@/components/app/channels/ChannelTimezoneSetting.vue';
+import ChannelYouTubePlaylistSetting from '@/components/app/channels/ChannelYouTubePlaylistSetting.vue';
 import PostingScheduleAddSlot from '@/components/app/channels/PostingScheduleAddSlot.vue';
 import PostingScheduleGenerateMenu from '@/components/app/channels/PostingScheduleGenerateMenu.vue';
 import PostingScheduleGrid from '@/components/app/channels/PostingScheduleGrid.vue';
@@ -29,6 +30,7 @@ import type {
     TimezoneOption,
 } from '@/types/app/posting-schedule';
 import type { ConnectedAccount } from '@/types/app/social-account';
+import { Platform } from '@/types/platform';
 
 const DEFAULT_GOAL = 3;
 
@@ -36,6 +38,7 @@ const props = defineProps<{
     channel: ConnectedAccount;
     schedule: ChannelScheduleState;
     timezones: TimezoneOption[];
+    youtubeDefaultPlaylistId?: string | null;
     otherChannels: OtherChannel[];
 }>();
 
@@ -159,12 +162,7 @@ const clearAll = (): void => {
             data-testid="channel-settings-page"
         >
             <div class="flex min-h-12 items-center gap-2">
-                <Button
-                    as-child
-                    variant="ghost"
-                    size="icon"
-                    class="shrink-0"
-                >
+                <Button as-child variant="ghost" size="icon" class="shrink-0">
                     <Link
                         :href="channelsRoute.url()"
                         :aria-label="$t('channels.settings_page.back')"
@@ -213,6 +211,17 @@ const clearAll = (): void => {
 
                     <hr class="border-border" />
 
+                    <template v-if="channel.platform === Platform.YouTube">
+                        <ChannelYouTubePlaylistSetting
+                            :channel-id="channel.id"
+                            :default-playlist-id="
+                                youtubeDefaultPlaylistId ?? null
+                            "
+                        />
+
+                        <hr class="border-border" />
+                    </template>
+
                     <section class="flex flex-col gap-6">
                         <div
                             class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
@@ -221,7 +230,9 @@ const clearAll = (): void => {
                                 <h2
                                     class="text-base leading-5 font-emphasis text-foreground"
                                 >
-                                    {{ $t('channels.settings_page.slots_title') }}
+                                    {{
+                                        $t('channels.settings_page.slots_title')
+                                    }}
                                 </h2>
                                 <p class="text-sm text-muted-foreground">
                                     {{

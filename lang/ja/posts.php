@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => '登録者に通知',
             'embeddable' => '埋め込みを許可',
             'made_for_kids' => '子ども向け',
+            'playlist' => '再生リスト',
+            'playlist_none' => 'なし',
+            'playlist_empty' => 'このチャンネルにはまだ再生リストがありません。',
             'categories' => [
                 'autos_and_vehicles' => '自動車と乗り物',
                 'comedy' => 'コメディー',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => 'チャンネルがYouTubeのカスタムカバーの1日の上限に達しました。明日からは投稿にカバーが再び適用されます。この投稿のカバーはYouTube Studioで設定できます。',
             'invalid_image' => 'YouTubeがカバー画像を読み込めませんでした。YouTube Studioで別の画像を設定できます。',
             'failed' => 'YouTubeでカバー画像が適用されませんでした。YouTube Studioで設定できます。',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => '注意',
+            'title' => '再生リストに追加されませんでした',
+            'not_found' => 'YouTube で再生リストが見つかりませんでした。動画は公開済みです。YouTube Studio で再生リストに追加してください。',
+            'forbidden' => 'YouTube でこの再生リストへの追加が許可されませんでした。動画は公開済みです。YouTube Studio で追加してください。',
+            'daily_limit' => 'チャンネルが YouTube API の1日の上限に達しました。動画は公開済みです。YouTube Studio で再生リストに追加してください。',
+            'failed' => 'YouTube で動画が再生リストに追加されませんでした。動画は公開済みです。YouTube Studio で追加してください。',
         ],
         'failure' => [
             'title' => '失敗した理由',

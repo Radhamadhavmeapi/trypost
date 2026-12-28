@@ -65,6 +65,7 @@ use App\Http\Controllers\App\WorkspaceCreationCheckController;
 use App\Http\Controllers\App\WorkspaceInviteController;
 use App\Http\Controllers\App\WorkspaceLabelController;
 use App\Http\Controllers\App\WorkspaceSignatureController;
+use App\Http\Controllers\App\YouTubePlaylistController;
 use App\Http\Controllers\Auth\BlueskyController;
 use App\Http\Controllers\Auth\DiscordController;
 use App\Http\Controllers\Auth\FacebookController;
@@ -208,6 +209,13 @@ Route::middleware(['auth', EnsureAccountReady::class, EnsureHasWorkspace::class]
     Route::post('pinterest/accounts/{account}/boards', [PinterestBoardController::class, 'store'])
         ->middleware('throttle:10,1')
         ->name('app.pinterest.boards.store');
+
+    Route::get('youtube/accounts/{account}/playlists', [YouTubePlaylistController::class, 'index'])
+        ->middleware('throttle:30,1')
+        ->name('app.youtube.playlists.index');
+    Route::put('channels/{account}/youtube-default-playlist', [YouTubePlaylistController::class, 'updateDefault'])
+        ->middleware('throttle:30,1')
+        ->name('app.channels.youtube-default-playlist.update');
 
     Route::get('workspaces', [WorkspaceController::class, 'index'])->name('app.workspaces.index');
     Route::post('workspaces/{workspace}/switch', [WorkspaceController::class, 'switch'])->name('app.workspaces.switch');

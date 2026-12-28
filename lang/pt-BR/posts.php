@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => 'Notificar inscritos',
             'embeddable' => 'Permitir incorporar',
             'made_for_kids' => 'Para crianças',
+            'playlist' => 'Playlist',
+            'playlist_none' => 'Nenhuma',
+            'playlist_empty' => 'Este canal ainda não tem playlists.',
             'categories' => [
                 'autos_and_vehicles' => 'Automóveis e veículos',
                 'comedy' => 'Comédia',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => 'Seu canal atingiu o limite diário de capas personalizadas do YouTube. Amanhã seus posts voltam a sair com a capa, e a deste você pode definir no YouTube Studio.',
             'invalid_image' => 'O YouTube não conseguiu ler sua imagem de capa. Você pode definir outra no YouTube Studio.',
             'failed' => 'O YouTube não aplicou sua capa. Você pode definir a capa no YouTube Studio.',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => 'Atenção',
+            'title' => 'Não adicionado à playlist',
+            'not_found' => 'O YouTube não encontrou a playlist. O vídeo está no ar; adicione-o a uma playlist no YouTube Studio.',
+            'forbidden' => 'O YouTube não permitiu adicionar o vídeo a esta playlist. O vídeo está no ar; adicione-o no YouTube Studio.',
+            'daily_limit' => 'Seu canal atingiu o limite diário da API do YouTube. O vídeo está no ar; adicione-o à playlist no YouTube Studio.',
+            'failed' => 'O YouTube não adicionou o vídeo à playlist. O vídeo está no ar; adicione-o no YouTube Studio.',
         ],
         'failure' => [
             'title' => 'Por que falhou',

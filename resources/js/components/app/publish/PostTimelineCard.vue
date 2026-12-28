@@ -462,6 +462,18 @@ const onMenuSelect = (action: PostCardMenuAction): void => {
                 :test-key="post.id"
             />
             <PostWarningPopover
+                v-if="post.youtube_playlist_warning"
+                test-id="post-playlist-warning"
+                :test-key="post.id"
+                :badge="$t('posts.publish.youtube_playlist_warning.badge')"
+                :title="$t('posts.publish.youtube_playlist_warning.title')"
+                :description="
+                    $t(
+                        `posts.publish.youtube_playlist_warning.${post.youtube_playlist_warning}`,
+                    )
+                "
+            />
+            <PostWarningPopover
                 v-if="post.instagram_comment_skipped"
                 test-id="post-comment-warning"
                 :test-key="post.id"

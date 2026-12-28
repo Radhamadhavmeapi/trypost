@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => 'Notify subscribers',
             'embeddable' => 'Allow embedding',
             'made_for_kids' => 'Made for kids',
+            'playlist' => 'Playlist',
+            'playlist_none' => 'None',
+            'playlist_empty' => 'This channel has no playlists yet.',
             'categories' => [
                 'autos_and_vehicles' => 'Autos & Vehicles',
                 'comedy' => 'Comedy',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => 'Your channel reached YouTube\'s daily limit of custom covers. Your posts take their covers again tomorrow, and you can set this one in YouTube Studio.',
             'invalid_image' => 'YouTube couldn\'t read your cover image. You can set another one in YouTube Studio.',
             'failed' => 'YouTube didn\'t apply your cover image. You can set it in YouTube Studio.',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => 'Warning',
+            'title' => 'Not added to playlist',
+            'not_found' => 'YouTube couldn\'t find the playlist. The video is live; add it to a playlist in YouTube Studio.',
+            'forbidden' => 'YouTube didn\'t allow adding the video to this playlist. The video is live; add it in YouTube Studio.',
+            'daily_limit' => 'Your channel reached YouTube\'s daily API limit. The video is live; add it to the playlist in YouTube Studio.',
+            'failed' => 'YouTube didn\'t add the video to the playlist. The video is live; add it in YouTube Studio.',
         ],
         'failure' => [
             'title' => 'Why it failed',

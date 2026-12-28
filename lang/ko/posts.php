@@ -498,6 +498,9 @@ return [
             'notify_subscribers' => '구독자에게 알림',
             'embeddable' => '퍼가기 허용',
             'made_for_kids' => '아동용',
+            'playlist' => '재생목록',
+            'playlist_none' => '없음',
+            'playlist_empty' => '이 채널에는 아직 재생목록이 없습니다.',
             'categories' => [
                 'autos_and_vehicles' => '자동차',
                 'comedy' => '코미디',
@@ -1091,6 +1094,14 @@ return [
             'daily_limit' => '채널이 YouTube의 맞춤 커버 일일 한도에 도달했습니다. 내일부터 게시물에 다시 커버가 적용되며, 이 게시물의 커버는 YouTube 스튜디오에서 설정할 수 있습니다.',
             'invalid_image' => 'YouTube에서 커버 이미지를 읽지 못했습니다. YouTube 스튜디오에서 다른 이미지를 설정할 수 있습니다.',
             'failed' => 'YouTube에서 커버 이미지를 적용하지 않았습니다. YouTube 스튜디오에서 설정할 수 있습니다.',
+        ],
+        'youtube_playlist_warning' => [
+            'badge' => '주의',
+            'title' => '재생목록에 추가되지 않음',
+            'not_found' => 'YouTube에서 재생목록을 찾지 못했습니다. 동영상은 게시되었습니다. YouTube 스튜디오에서 재생목록에 추가하세요.',
+            'forbidden' => 'YouTube에서 이 재생목록에 동영상을 추가하도록 허용하지 않았습니다. 동영상은 게시되었습니다. YouTube 스튜디오에서 추가하세요.',
+            'daily_limit' => '채널이 YouTube API 일일 한도에 도달했습니다. 동영상은 게시되었습니다. YouTube 스튜디오에서 재생목록에 추가하세요.',
+            'failed' => 'YouTube에서 동영상을 재생목록에 추가하지 않았습니다. 동영상은 게시되었습니다. YouTube 스튜디오에서 추가하세요.',
         ],
         'failure' => [
             'title' => '실패한 이유',

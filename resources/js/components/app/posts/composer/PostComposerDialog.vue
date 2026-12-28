@@ -24,10 +24,7 @@ import {
     IconWand,
     IconX,
 } from '@tabler/icons-vue';
-import {
-    createReusableTemplate,
-    useResizeObserver,
-} from '@vueuse/core';
+import { createReusableTemplate, useResizeObserver } from '@vueuse/core';
 import { trans, transChoice } from 'laravel-vue-i18n';
 import {
     computed,
@@ -81,11 +78,7 @@ import WarningLine from '@/components/app/WarningLine.vue';
 import PlatformLogo from '@/components/PlatformLogo.vue';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
-import {
-    Dialog,
-    DialogContent,
-    DialogTitle,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import {
     Popover,
     PopoverAnchor,
@@ -108,7 +101,10 @@ import {
 } from '@/composables/app/composer/usePostComposition';
 import { useSaveAndLinkFacebook } from '@/composables/app/composer/useSaveAndLinkFacebook';
 import { useSaveAndReconnect } from '@/composables/app/composer/useSaveAndReconnect';
-import { useAtLeastBreakpoint, useBelowBreakpoint } from '@/composables/app/useBreakpoint';
+import {
+    useAtLeastBreakpoint,
+    useBelowBreakpoint,
+} from '@/composables/app/useBreakpoint';
 import { useCanHover } from '@/composables/app/useCanHover';
 import {
     AUTOSAVE_VERSION,
@@ -125,10 +121,13 @@ import { trackPostComposerOpen } from '@/composables/app/useGlobalPostComposer';
 import { useLinkCard } from '@/composables/app/useLinkCard';
 import {
     getMediaValidationWarning,
-    mediaWarningParams,
     type MediaValidationWarning,
+    mediaWarningParams,
 } from '@/composables/app/useMedia';
-import { useMediaEditSwap, withMediaAdded } from '@/composables/app/useMediaEditSwap';
+import {
+    useMediaEditSwap,
+    withMediaAdded,
+} from '@/composables/app/useMediaEditSwap';
 import {
     type MediaImportStarted,
     startMediaImport,
@@ -167,10 +166,7 @@ import {
 import { countHashtags } from '@/lib/app/hashtags';
 import { getInstagramImageAspectIssues } from '@/lib/app/instagramImageAspect';
 import { linkPreviewDroppable, linkPreviewUrl } from '@/lib/app/linkPreview';
-import {
-    editorTabsFor,
-    rulesFor,
-} from '@/lib/app/mediaEditor';
+import { editorTabsFor, rulesFor } from '@/lib/app/mediaEditor';
 import { uneditedMedia } from '@/lib/app/mediaEdits';
 import { isGooglePickerOpen } from '@/lib/app/mediaSources/googleDrive';
 import { evaluatePlatformMeta } from '@/lib/app/platformMeta';
@@ -201,6 +197,7 @@ import type {
     PinterestBoardsPayload,
     SharedData,
     User,
+    YouTubePlaylistsPayload,
 } from '@/types';
 import {
     CAPTIONLESS_CONTENT_TYPES,
@@ -209,7 +206,7 @@ import {
 } from '@/types/app/content-type';
 import type { MediaItem } from '@/types/app/media';
 import type { EditorTab } from '@/types/app/media-editor';
-import { ScheduleMode, type QueuePositionValue } from '@/types/app/post';
+import { type QueuePositionValue, ScheduleMode } from '@/types/app/post';
 import type {
     ComposerAccount,
     ComposerInitialDraft,
@@ -244,6 +241,7 @@ const props = withDefaults(
         submitting?: boolean;
         platformConfigs?: PlatformConfigs;
         pinterestBoards?: Record<string, PinterestBoardsPayload>;
+        youtubePlaylists?: Record<string, YouTubePlaylistsPayload>;
         tiktokCreatorInfos?: Record<
             string,
             {
@@ -271,6 +269,7 @@ const props = withDefaults(
         submitting: false,
         platformConfigs: () => ({}),
         pinterestBoards: () => ({}),
+        youtubePlaylists: () => ({}),
         tiktokCreatorInfos: () => ({}),
     },
 );
@@ -296,7 +295,9 @@ const composition = usePostComposition(
 if (!props.initialPost && props.initialDate) {
     if (/^\d{4}-\d{2}-\d{2}$/.test(props.initialDate)) {
         composition.scheduledAt.value = `${props.initialDate}T09:00`;
-    } else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(props.initialDate)) {
+    } else if (
+        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(props.initialDate)
+    ) {
         composition.scheduledAt.value = props.initialDate;
     }
 }
@@ -413,8 +414,8 @@ const updateAccountStripFade = (): void => {
     const strip = accountStrip.value;
     accountStripOverflows.value = Boolean(
         strip &&
-            Math.ceil(Math.abs(strip.scrollLeft) + strip.clientWidth) <
-                strip.scrollWidth,
+        Math.ceil(Math.abs(strip.scrollLeft) + strip.clientWidth) <
+            strip.scrollWidth,
     );
 };
 
@@ -487,7 +488,8 @@ const contentTypeOptionsFor = (group: NetworkGroup): ContentTypeOption[] => {
         attached && MEDIALESS_CONTENT_TYPE_REASONS[option.value]
             ? {
                   ...option,
-                  disabledReasonKey: MEDIALESS_CONTENT_TYPE_REASONS[option.value],
+                  disabledReasonKey:
+                      MEDIALESS_CONTENT_TYPE_REASONS[option.value],
               }
             : option,
     );
@@ -548,8 +550,10 @@ const groupMediaDisabledReasonKey = (group: NetworkGroup): string => {
     );
 
     return (
-        transform(contentType, (type) => MEDIALESS_CONTENT_TYPE_REASONS[type]) ??
-        'posts.composer.media_not_supported'
+        transform(
+            contentType,
+            (type) => MEDIALESS_CONTENT_TYPE_REASONS[type],
+        ) ?? 'posts.composer.media_not_supported'
     );
 };
 const openNetwork = (
@@ -882,7 +886,11 @@ const ownsMediaOverride = (accountId: string): boolean =>
     Object.hasOwn(composition.overrides.value[accountId] ?? {}, 'media');
 type SubmittedMedia = {
     shared: MediaItem[];
-    destinations: { groupKey: string; overridden: boolean; media: MediaItem[] }[];
+    destinations: {
+        groupKey: string;
+        overridden: boolean;
+        media: MediaItem[];
+    }[];
 };
 const snapshotMedia = (): SubmittedMedia => ({
     shared: [...composition.media.value],
@@ -935,7 +943,9 @@ const mediaErrorsFor = (groupKey: string | null): Record<number, string> => {
     const group = findGroup(groupKey);
     const target = group && ownsMediaOverride(group.anchor.id) ? group.key : '';
     const keyed = mediaErrorKeys.value[target] ?? {};
-    const items = group ? groupDestination(group).media : composition.media.value;
+    const items = group
+        ? groupDestination(group).media
+        : composition.media.value;
 
     return Object.fromEntries(
         items.flatMap((item, index) => {
@@ -1015,8 +1025,7 @@ watch(
     { immediate: true },
 );
 const currentDefaultPostAction = computed(
-    () =>
-        (page.props.auth?.user as User | null)?.default_post_action ?? 'next',
+    () => (page.props.auth?.user as User | null)?.default_post_action ?? 'next',
 );
 const preferenceHttp = useHttp<{ default_post_action: string }>({
     default_post_action: '',
@@ -1081,11 +1090,7 @@ const selectedLabels = computed(() =>
 );
 
 const hasSelectedLabels = computed(() => filled(selectedLabels.value));
-const addLabel = (label: {
-    id: string;
-    name: string;
-    color: string;
-}): void => {
+const addLabel = (label: { id: string; name: string; color: string }): void => {
     if (!availableLabels.value.some(({ id }) => id === label.id)) {
         availableLabels.value = [...availableLabels.value, label];
     }
@@ -1169,8 +1174,8 @@ const contentWarningLength = (account: ComposerAccount): number =>
     account.platform === Platform.Mastodon
         ? characterCount(
               String(
-                  composition.resolvedDestination(account).meta
-                      ?.spoiler_text ?? '',
+                  composition.resolvedDestination(account).meta?.spoiler_text ??
+                      '',
               ).trim(),
           )
         : 0;
@@ -1294,7 +1299,9 @@ const activeRemaining = (group: NetworkGroup): number | null => {
     if (filled(reply)) {
         return transform(
             replyTextLimit(group, reply),
-            (limit) => limit - displayLength(
+            (limit) =>
+                limit -
+                displayLength(
                     replyDisplayText(reply.text, group.platform, contentFor),
                 ),
         );
@@ -1422,16 +1429,13 @@ const onReplyImportStarted = (
     const uploader = replyUploaderFor(group, reply);
     if (uploader) mediaImport.track(uploader, started);
 };
-const replyHasActivity = (
-    group: NetworkGroup,
-    reply: ThreadReply,
-): boolean => {
+const replyHasActivity = (group: NetworkGroup, reply: ThreadReply): boolean => {
     const uploader = replyUploaderFor(group, reply);
 
     return Boolean(
         uploader &&
-            (uploader.entries.value.length > 0 ||
-                uploader.imports.value.length > 0),
+        (uploader.entries.value.length > 0 ||
+            uploader.imports.value.length > 0),
     );
 };
 const mediaFileInput = ref<HTMLInputElement | null>(null);
@@ -1642,7 +1646,11 @@ const destinationIssues = (account: ComposerAccount): DestinationIssue[] => {
                 account.platform,
                 contentFor,
             );
-            const over = transform(limit, (max) => displayLength(text) - max, 0);
+            const over = transform(
+                limit,
+                (max) => displayLength(text) - max,
+                0,
+            );
             const replyMediaWarning = transform(reply.media, (media) =>
                 getMediaValidationWarning(replyContentType, media),
             );
@@ -1802,23 +1810,25 @@ watch(scheduleMenuOpen, (open) => {
                 : 'menu';
     }
 });
-const scheduleOptions = computed(() => [
-    ...(['next', 'top'] as const).map((mode) => ({
-        mode,
-        titleKey: `posts.composer.queue.${mode}`,
-        descriptionKey: `posts.composer.queue.${mode}_description`,
-    })),
-    {
-        mode: 'now' as const,
-        titleKey: 'posts.composer.now',
-        descriptionKey: 'posts.composer.now_description',
-    },
-    {
-        mode: 'custom' as const,
-        titleKey: 'posts.composer.set_date_time',
-        descriptionKey: 'posts.composer.set_date_time_description',
-    },
-].filter((option) => !requiresApproval.value || option.mode !== 'now'));
+const scheduleOptions = computed(() =>
+    [
+        ...(['next', 'top'] as const).map((mode) => ({
+            mode,
+            titleKey: `posts.composer.queue.${mode}`,
+            descriptionKey: `posts.composer.queue.${mode}_description`,
+        })),
+        {
+            mode: 'now' as const,
+            titleKey: 'posts.composer.now',
+            descriptionKey: 'posts.composer.now_description',
+        },
+        {
+            mode: 'custom' as const,
+            titleKey: 'posts.composer.set_date_time',
+            descriptionKey: 'posts.composer.set_date_time_description',
+        },
+    ].filter((option) => !requiresApproval.value || option.mode !== 'now'),
+);
 
 const selectAccount = (account: ComposerAccount): void => {
     composition.toggleAccount(account.id);
@@ -2036,11 +2046,7 @@ const createsAnother = (leavesApp: boolean): boolean => {
  * back through history after the save, which would cancel that visit, and
  * `onSaved` waits for the unsaved-changes guard to drop its history entry.
  */
-const submit: SubmitPostComposition = (
-    status,
-    onSaved,
-    leavesApp = false,
-) => {
+const submit: SubmitPostComposition = (status, onSaved, leavesApp = false) => {
     if (
         !canSubmit.value ||
         (status !== PostStatus.Draft && hasBlockingIssues.value)
@@ -2137,8 +2143,8 @@ const resumeOpen = ref(
     autosaveEnabled &&
         Boolean(
             resumePreview.value ||
-                resumeAccounts.value.length ||
-                resumeMediaCount.value,
+            resumeAccounts.value.length ||
+            resumeMediaCount.value,
         ),
 );
 const autosaveSnapshot = (): AutosaveSnapshot => ({
@@ -2295,174 +2301,124 @@ const onDialogOpenChange = (value: boolean): void => {
             @confirm="confirmScheduledAt"
         />
         <template v-else>
-        <TooltipProvider :delay-duration="150" :disabled="!canHover">
-            <div
-                v-for="option in scheduleOptions"
-                :key="option.mode"
-                class="group/option relative"
-                :data-testid="`composer-schedule-row-${option.mode}`"
-            >
-                <Tooltip
-                    :disabled="
-                        !canHover ||
-                        !isScheduleModeDisabled(option.mode)
-                    "
+            <TooltipProvider :delay-duration="150" :disabled="!canHover">
+                <div
+                    v-for="option in scheduleOptions"
+                    :key="option.mode"
+                    class="group/option relative"
+                    :data-testid="`composer-schedule-row-${option.mode}`"
                 >
-                    <TooltipTrigger as-child>
-                        <span class="block">
+                    <Tooltip
+                        :disabled="
+                            !canHover || !isScheduleModeDisabled(option.mode)
+                        "
+                    >
+                        <TooltipTrigger as-child>
+                            <span class="block">
                                 <button
                                     type="button"
                                     :data-testid="`composer-schedule-${option.mode}`"
-                                    :aria-pressed="
-                                        scheduleMode ===
-                                        option.mode
-                                    "
+                                    :aria-pressed="scheduleMode === option.mode"
                                     :disabled="
-                                        isScheduleModeDisabled(
-                                            option.mode,
-                                        )
+                                        isScheduleModeDisabled(option.mode)
                                     "
                                     class="w-full space-y-1.5 rounded-md py-2 ps-3 pe-11 text-left text-sm transition-control outline-none disabled:cursor-not-allowed disabled:opacity-50"
                                     :class="
-                                        scheduleMode ===
-                                        option.mode
+                                        scheduleMode === option.mode
                                             ? 'bg-primary-subtle text-primary-text'
-                                            : 'text-foreground enabled:hover:bg-accent focus-visible:bg-accent'
+                                            : 'text-foreground focus-visible:bg-accent enabled:hover:bg-accent'
                                     "
-                                    @click="
-                                        selectScheduleMode(
-                                            option.mode,
-                                        )
-                                    "
+                                    @click="selectScheduleMode(option.mode)"
                                 >
                                     <span
                                         class="flex items-center gap-1 leading-[17.5px] font-emphasis"
                                         ><IconCheck
-                                            v-if="
-                                                scheduleMode ===
-                                                option.mode
-                                            "
+                                            v-if="scheduleMode === option.mode"
                                             class="size-4 shrink-0"
                                         /><span
                                             v-else
                                             class="size-4 shrink-0"
                                             aria-hidden="true"
-                                        />{{
-                                            $t(option.titleKey)
-                                        }}</span
+                                        />{{ $t(option.titleKey) }}</span
                                     >
-                                    <span
-                                        class="block ps-5 leading-[21px]"
-                                        >{{
-                                            $t(
-                                                option.descriptionKey,
-                                            )
-                                        }}</span
-                                    >
+                                    <span class="block ps-5 leading-[21px]">{{
+                                        $t(option.descriptionKey)
+                                    }}</span>
                                 </button>
-                        </span>
-                    </TooltipTrigger>
-                    <TooltipContent
-                        side="left"
-                        :data-testid="`composer-schedule-blocked-${option.mode}`"
-                    >
-                        {{
-                            $t(
-                                'posts.composer.queue.no_slots_tooltip',
-                                {
-                                    channels:
-                                        accountsWithoutSlotsLabel,
-                                },
-                            )
-                        }}
-                    </TooltipContent>
-                </Tooltip>
-                <Tooltip :disabled="!canHover">
-                    <TooltipTrigger as-child>
-                        <button
-                            type="button"
-                            :data-testid="`composer-schedule-default-${option.mode}`"
-                            :aria-pressed="
-                                currentDefaultPostAction ===
-                                option.mode
-                            "
-                            :aria-label="
-                                $t(
-                                    'posts.composer.queue.set_default',
-                                    {
-                                        option: $t(
-                                            option.titleKey,
-                                        ),
-                                    },
-                                )
-                            "
-                            class="absolute top-2 right-2 flex size-6 items-center justify-center rounded-md text-muted-foreground transition-[opacity,background-color,color] duration-150 outline-none hover:bg-sidebar-action-hover focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring"
-                            :class="
-                                currentDefaultPostAction ===
-                                option.mode
-                                    ? 'opacity-100'
-                                    : 'opacity-0 group-hover/option:opacity-100 [@media(hover:none)]:opacity-100'
-                            "
-                            @click.stop="
-                                setDefaultPostAction(
-                                    option.mode,
-                                )
-                            "
+                            </span>
+                        </TooltipTrigger>
+                        <TooltipContent
+                            side="left"
+                            :data-testid="`composer-schedule-blocked-${option.mode}`"
                         >
-                            <IconStarFilled
-                                v-if="
-                                    currentDefaultPostAction ===
-                                    option.mode
+                            {{
+                                $t('posts.composer.queue.no_slots_tooltip', {
+                                    channels: accountsWithoutSlotsLabel,
+                                })
+                            }}
+                        </TooltipContent>
+                    </Tooltip>
+                    <Tooltip :disabled="!canHover">
+                        <TooltipTrigger as-child>
+                            <button
+                                type="button"
+                                :data-testid="`composer-schedule-default-${option.mode}`"
+                                :aria-pressed="
+                                    currentDefaultPostAction === option.mode
                                 "
-                                class="size-4"
-                                :stroke-width="2.2"
-                            />
-                            <IconStar
-                                v-else
-                                class="size-4"
-                                :stroke-width="2.2"
-                            />
-                        </button>
-                    </TooltipTrigger>
-                    <TooltipContent side="top">
-                        {{
-                            $t(
-                                'posts.composer.queue.set_default',
-                                {
-                                    option: $t(
-                                        option.titleKey,
-                                    ),
-                                },
-                            )
-                        }}
-                    </TooltipContent>
-                </Tooltip>
-            </div>
-        </TooltipProvider>
-        <div
-            v-if="queueBlocked"
-            data-testid="composer-queue-hint"
-            class="mt-2 space-y-1 border-t border-border-strong px-3 pt-3 pb-1 text-xs text-muted-foreground"
-        >
-            <p>{{ $t('posts.composer.queue.no_slots_hint') }}</p>
-            <Link
-                v-if="accountsWithoutSlots.length === 1"
-                :href="
-                    channelSettings.url(
-                        accountsWithoutSlots[0].id,
-                    )
-                "
-                data-testid="composer-queue-manage-slots"
-                class="font-medium text-foreground underline underline-offset-2"
-                >{{
-                    $t('posts.composer.queue.manage_slots')
-                }}</Link
+                                :aria-label="
+                                    $t('posts.composer.queue.set_default', {
+                                        option: $t(option.titleKey),
+                                    })
+                                "
+                                class="absolute top-2 right-2 flex size-6 items-center justify-center rounded-md text-muted-foreground transition-[opacity,background-color,color] duration-150 outline-none hover:bg-sidebar-action-hover focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring"
+                                :class="
+                                    currentDefaultPostAction === option.mode
+                                        ? 'opacity-100'
+                                        : 'opacity-0 group-hover/option:opacity-100 [@media(hover:none)]:opacity-100'
+                                "
+                                @click.stop="setDefaultPostAction(option.mode)"
+                            >
+                                <IconStarFilled
+                                    v-if="
+                                        currentDefaultPostAction === option.mode
+                                    "
+                                    class="size-4"
+                                    :stroke-width="2.2"
+                                />
+                                <IconStar
+                                    v-else
+                                    class="size-4"
+                                    :stroke-width="2.2"
+                                />
+                            </button>
+                        </TooltipTrigger>
+                        <TooltipContent side="top">
+                            {{
+                                $t('posts.composer.queue.set_default', {
+                                    option: $t(option.titleKey),
+                                })
+                            }}
+                        </TooltipContent>
+                    </Tooltip>
+                </div>
+            </TooltipProvider>
+            <div
+                v-if="queueBlocked"
+                data-testid="composer-queue-hint"
+                class="mt-2 space-y-1 border-t border-border-strong px-3 pt-3 pb-1 text-xs text-muted-foreground"
             >
-            <p v-else>
-                {{
-                    $t(
-                        'posts.composer.queue.no_slots_channels',
-                        {
+                <p>{{ $t('posts.composer.queue.no_slots_hint') }}</p>
+                <Link
+                    v-if="accountsWithoutSlots.length === 1"
+                    :href="channelSettings.url(accountsWithoutSlots[0].id)"
+                    data-testid="composer-queue-manage-slots"
+                    class="font-medium text-foreground underline underline-offset-2"
+                    >{{ $t('posts.composer.queue.manage_slots') }}</Link
+                >
+                <p v-else>
+                    {{
+                        $t('posts.composer.queue.no_slots_channels', {
                             channels: accountsWithoutSlots
                                 .map(
                                     (account) =>
@@ -2470,11 +2426,10 @@ const onDialogOpenChange = (value: boolean): void => {
                                         account.display_name,
                                 )
                                 .join(', '),
-                        },
-                    )
-                }}
-            </p>
-        </div>
+                        })
+                    }}
+                </p>
+            </div>
         </template>
     </DefineScheduleMenu>
     <Dialog :open="open" @update:open="onDialogOpenChange">
@@ -2549,9 +2504,8 @@ const onDialogOpenChange = (value: boolean): void => {
                                 <span
                                     v-if="!hasSelectedLabels"
                                     class="max-sm:sr-only"
-                                    >{{
-                                    $t('posts.edit.labels')
-                                }}</span>
+                                    >{{ $t('posts.edit.labels') }}</span
+                                >
                                 <LabelChips
                                     v-else
                                     :labels="selectedLabels"
@@ -2582,9 +2536,10 @@ const onDialogOpenChange = (value: boolean): void => {
                                 : 'text-muted-foreground'
                         "
                         @click="showSidePanel('templates')"
-                        ><IconTemplate class="size-4" /><span class="max-lg:sr-only">{{
-                            $t('create.templates.panel.title')
-                        }}</span></Button
+                        ><IconTemplate class="size-4" /><span
+                            class="max-lg:sr-only"
+                            >{{ $t('create.templates.panel.title') }}</span
+                        ></Button
                     >
                     <Button
                         type="button"
@@ -2598,9 +2553,10 @@ const onDialogOpenChange = (value: boolean): void => {
                                 : 'text-muted-foreground'
                         "
                         @click="showSidePanel('assistant')"
-                        ><IconWand class="size-4" /><span class="max-lg:sr-only">{{
-                            $t('posts.composer.assistant_title')
-                        }}</span></Button
+                        ><IconWand class="size-4" /><span
+                            class="max-lg:sr-only"
+                            >{{ $t('posts.composer.assistant_title') }}</span
+                        ></Button
                     >
                     <Button
                         type="button"
@@ -2614,9 +2570,10 @@ const onDialogOpenChange = (value: boolean): void => {
                                 : 'text-muted-foreground'
                         "
                         @click="showSidePanel('preview')"
-                        ><IconEye class="size-4" /><span class="max-lg:sr-only">{{
-                            $t('posts.edit.tabs.preview')
-                        }}</span></Button
+                        ><IconEye class="size-4" /><span
+                            class="max-lg:sr-only"
+                            >{{ $t('posts.edit.tabs.preview') }}</span
+                        ></Button
                     >
                     <Button
                         type="button"
@@ -2661,7 +2618,7 @@ const onDialogOpenChange = (value: boolean): void => {
                         data-testid="composer-view-switch"
                     >
                         <button
-                            v-for="view in (['edit', 'preview'] as const)"
+                            v-for="view in ['edit', 'preview'] as const"
                             :key="view"
                             type="button"
                             :aria-pressed="mobileView === view"
@@ -2726,7 +2683,9 @@ const onDialogOpenChange = (value: boolean): void => {
                                     ? '[mask-image:linear-gradient(to_right,black_calc(100%-2.5rem),transparent)] rtl:[mask-image:linear-gradient(to_left,black_calc(100%-2.5rem),transparent)]'
                                     : ''
                             "
-                            :data-overflowing="accountStripOverflows ? '' : undefined"
+                            :data-overflowing="
+                                accountStripOverflows ? '' : undefined
+                            "
                             data-testid="composer-accounts"
                             @scroll.passive="updateAccountStripFade"
                         >
@@ -2736,7 +2695,9 @@ const onDialogOpenChange = (value: boolean): void => {
                                 :account="account"
                                 :active="previewAccountId === account.id"
                                 :removable="!initialPost"
-                                @focus="openNetwork(account.platform, account.id)"
+                                @focus="
+                                    openNetwork(account.platform, account.id)
+                                "
                                 @remove="selectAccount(account)"
                             />
                         </div>
@@ -2761,9 +2722,7 @@ const onDialogOpenChange = (value: boolean): void => {
                                     "
                                     class="shrink-0"
                                     :aria-label="
-                                        $t(
-                                            'posts.edit.platforms_dialog.title',
-                                        )
+                                        $t('posts.edit.platforms_dialog.title')
                                     "
                                     data-testid="composer-add-account"
                                 >
@@ -2820,9 +2779,7 @@ const onDialogOpenChange = (value: boolean): void => {
                                 size="lg"
                                 class="shrink-0 border-dashed ps-4 pe-2"
                                 data-testid="composer-last-used"
-                                @click="
-                                    selectAccounts(recentlyUsedAccounts)
-                                "
+                                @click="selectAccounts(recentlyUsedAccounts)"
                                 >{{ $t('posts.composer.last_used') }}
                                 <ComposerAccountStack
                                     :accounts="recentlyUsedAccounts"
@@ -2859,7 +2816,10 @@ const onDialogOpenChange = (value: boolean): void => {
                         >
                             <template #media>
                                 <MediaTray
-                                    v-if="acceptsMedia(null) || composition.media.value.length > 0"
+                                    v-if="
+                                        acceptsMedia(null) ||
+                                        composition.media.value.length > 0
+                                    "
                                     test-id-prefix="composer"
                                     :items="composition.media.value"
                                     :limits="mediaUploadLimits()"
@@ -2869,16 +2829,22 @@ const onDialogOpenChange = (value: boolean): void => {
                                     :content-types="editorContentTypes(null)"
                                     editing-locked
                                     :disabled="cropUploading"
-                                    @update:suggested="setSuggestions(null, $event)"
+                                    @update:suggested="
+                                        setSuggestions(null, $event)
+                                    "
                                     @update:items="updateMedia"
-                                    @import-started="onImportStarted($event, null)"
+                                    @import-started="
+                                        onImportStarted($event, null)
+                                    "
                                 />
                                 <p
                                     v-if="cropError"
                                     class="mt-2 text-sm text-destructive"
                                     data-testid="composer-crop-error"
                                 >
-                                    {{ $t('posts.composer.crop_upload_failed') }}
+                                    {{
+                                        $t('posts.composer.crop_upload_failed')
+                                    }}
                                 </p>
                             </template>
                             <template #toolbar>
@@ -2886,12 +2852,18 @@ const onDialogOpenChange = (value: boolean): void => {
                                     test-id-prefix="composer-base"
                                     :signatures="availableSignatures"
                                     :media-disabled="!acceptsMedia(null)"
-                                    @import-started="onImportStarted($event, null)"
+                                    @import-started="
+                                        onImportStarted($event, null)
+                                    "
                                     @open-giphy="openLibrary('giphy', null)"
-                                    @open-unsplash="openLibrary('unsplash', null)"
+                                    @open-unsplash="
+                                        openLibrary('unsplash', null)
+                                    "
                                     @upload="pickBaseFiles"
                                     @select-emoji="appendEmoji($event, null)"
-                                    @select-signature="appendSignature($event, null)"
+                                    @select-signature="
+                                        appendSignature($event, null)
+                                    "
                                     @save-signature="saveSignature"
                                 />
                             </template>
@@ -2912,11 +2884,16 @@ const onDialogOpenChange = (value: boolean): void => {
                                 :content-type-options="
                                     contentTypeOptionsFor(group)
                                 "
-                                :has-media="groupDestination(group).media.length > 0"
-                                :content-type="groupDestination(group).content_type"
+                                :has-media="
+                                    groupDestination(group).media.length > 0
+                                "
+                                :content-type="
+                                    groupDestination(group).content_type
+                                "
                                 :disabled="cropUploading"
                                 :caption-collapsed="
-                                    threadReplies(group)[threadActive] !== undefined
+                                    threadReplies(group)[threadActive] !==
+                                    undefined
                                 "
                                 :active-reply="threadActive"
                                 :threadable="canStartThreadFromCaption(group)"
@@ -2939,7 +2916,10 @@ const onDialogOpenChange = (value: boolean): void => {
                                 @open-templates="showSidePanel('templates')"
                             >
                                 <template
-                                    v-if="group.platform === Platform.GoogleBusiness"
+                                    v-if="
+                                        group.platform ===
+                                        Platform.GoogleBusiness
+                                    "
                                     #header
                                 >
                                     <GoogleBusinessTopicTypeRadios
@@ -2955,7 +2935,8 @@ const onDialogOpenChange = (value: boolean): void => {
                                                 group.key,
                                                 'meta',
                                                 googleBusinessTopicMeta(
-                                                    groupDestination(group).meta,
+                                                    groupDestination(group)
+                                                        .meta,
                                                     $event,
                                                 ),
                                             )
@@ -2971,7 +2952,9 @@ const onDialogOpenChange = (value: boolean): void => {
                                     </WarningLine>
                                     <ThreadUnavailableWarning
                                         :platform="group.platform"
-                                        :replies-enabled="groupRepliesEnabled(group)"
+                                        :replies-enabled="
+                                            groupRepliesEnabled(group)
+                                        "
                                         :content-type="
                                             groupDestination(group).content_type
                                         "
@@ -2998,7 +2981,8 @@ const onDialogOpenChange = (value: boolean): void => {
                                         {{
                                             $t(
                                                 `posts.form.warnings.${setMediaWarning(group.anchor)!.key}`,
-                                                setMediaWarning(group.anchor)!.params,
+                                                setMediaWarning(group.anchor)!
+                                                    .params,
                                             )
                                         }}
                                     </WarningLine>
@@ -3006,7 +2990,9 @@ const onDialogOpenChange = (value: boolean): void => {
                                         v-if="hasTextOnlyWarning(group)"
                                         :data-testid="`composer-text-only-warning-${group.anchor.id}`"
                                     >
-                                        {{ $t('posts.form.warnings.text_only') }}
+                                        {{
+                                            $t('posts.form.warnings.text_only')
+                                        }}
                                     </WarningLine>
                                     <WarningLine
                                         v-if="exceedsHashtags(group)"
@@ -3034,7 +3020,9 @@ const onDialogOpenChange = (value: boolean): void => {
                                             groupDestination(group).content_type
                                         "
                                         :media="groupDestination(group).media"
-                                        :shown-elsewhere="MEDIA_WARNINGS_ABOVE_EDITOR"
+                                        :shown-elsewhere="
+                                            MEDIA_WARNINGS_ABOVE_EDITOR
+                                        "
                                         :media-editing="true"
                                         :disabled="cropUploading"
                                         @edit:media="
@@ -3058,14 +3046,18 @@ const onDialogOpenChange = (value: boolean): void => {
                                         :replacing="replacingLinkCard"
                                         :disabled="cropUploading"
                                         @remove="dropLinkCard(group)"
-                                        @replace="replaceLinkCardWithMedia(group)"
+                                        @replace="
+                                            replaceLinkCardWithMedia(group)
+                                        "
                                     />
                                     <MediaTray
                                         v-if="!threadReplies(group).length"
                                         v-show="
                                             (acceptsMedia(group.key) ||
-                                                groupDestination(group).media.length > 0) &&
-                                            (!openLinkCard || trayHasActivity(group.key))
+                                                groupDestination(group).media
+                                                    .length > 0) &&
+                                            (!openLinkCard ||
+                                                trayHasActivity(group.key))
                                         "
                                         :test-id-prefix="`composer-${group.anchor.id}`"
                                         :items="groupDestination(group).media"
@@ -3117,9 +3109,13 @@ const onDialogOpenChange = (value: boolean): void => {
                                         :model-value="groupPoll(group)"
                                         :limits="groupPollLimits(group)!"
                                         :platform-index="
-                                            selectedAccounts.indexOf(group.anchor)
+                                            selectedAccounts.indexOf(
+                                                group.anchor,
+                                            )
                                         "
-                                        :test-id-prefix="pollTestIdPrefix(group)"
+                                        :test-id-prefix="
+                                            pollTestIdPrefix(group)
+                                        "
                                         :disabled="cropUploading"
                                         @update:model-value="
                                             setGroupPoll(group, $event)
@@ -3132,7 +3128,9 @@ const onDialogOpenChange = (value: boolean): void => {
                                         v-if="
                                             (threadActive === -1 &&
                                                 !isPollGroup(group)) ||
-                                            filled(groupDestination(group).media) ||
+                                            filled(
+                                                groupDestination(group).media,
+                                            ) ||
                                             trayHasActivity(group.key)
                                         "
                                         class="px-[9px] pt-1"
@@ -3169,17 +3167,23 @@ const onDialogOpenChange = (value: boolean): void => {
                                         v-model:active="threadActive"
                                         :toolbar-target="`composer-${group.anchor.id}-reply-toolbar`"
                                         :max="groupReplyLimit(group)"
-                                        :comment="repliesAreComments(group.platform)"
+                                        :comment="
+                                            repliesAreComments(group.platform)
+                                        "
                                         :model-value="threadReplies(group)"
                                         :platform="group.platform"
-                                        :limit="threadReplyLimit(group) ?? Infinity"
+                                        :limit="
+                                            threadReplyLimit(group) ?? Infinity
+                                        "
                                         :poll-limit="replyPollLimit(group)"
                                         :errors="threadReplyErrors(group)"
                                         :disabled="cropUploading"
                                         @update:model-value="
                                             setThreadReplies(group, $event)
                                         "
-                                        @paste="onReplyMediaPasted($event, group)"
+                                        @paste="
+                                            onReplyMediaPasted($event, group)
+                                        "
                                     >
                                         <template #media="{ reply, index }">
                                             <PollField
@@ -3191,26 +3195,44 @@ const onDialogOpenChange = (value: boolean): void => {
                                                 :key="`reply-poll-${index}`"
                                                 class="px-[9px]"
                                                 :model-value="reply.poll"
-                                                :limits="groupPollLimits(group)!"
+                                                :limits="
+                                                    groupPollLimits(group)!
+                                                "
                                                 :platform-index="
-                                                    selectedAccounts.indexOf(group.anchor)
+                                                    selectedAccounts.indexOf(
+                                                        group.anchor,
+                                                    )
                                                 "
                                                 :field-prefix="`thread_replies.${index}.`"
                                                 :test-id-prefix="`thread-reply-${index}-poll`"
                                                 :disabled="cropUploading"
                                                 @update:model-value="
-                                                    setReplyPoll(group, reply.key, $event)
+                                                    setReplyPoll(
+                                                        group,
+                                                        reply.key,
+                                                        $event,
+                                                    )
                                                 "
                                                 @remove="
-                                                    setReplyPoll(group, reply.key, undefined)
+                                                    setReplyPoll(
+                                                        group,
+                                                        reply.key,
+                                                        undefined,
+                                                    )
                                                 "
                                             />
                                             <div
                                                 v-else-if="
                                                     reply.media.length ||
-                                                    (replyAcceptsMedia(group.platform) &&
-                                                        (threadActive === index ||
-                                                            replyHasActivity(group, reply)))
+                                                    (replyAcceptsMedia(
+                                                        group.platform,
+                                                    ) &&
+                                                        (threadActive ===
+                                                            index ||
+                                                            replyHasActivity(
+                                                                group,
+                                                                reply,
+                                                            )))
                                                 "
                                                 class="flex flex-col gap-2 px-[9px] pt-1"
                                             >
@@ -3227,8 +3249,10 @@ const onDialogOpenChange = (value: boolean): void => {
                                                     @edit:media="
                                                         openEditor(
                                                             {
-                                                                groupKey: group.key,
-                                                                replyKey: reply.key,
+                                                                groupKey:
+                                                                    group.key,
+                                                                replyKey:
+                                                                    reply.key,
                                                             },
                                                             $event,
                                                             'edit',
@@ -3236,12 +3260,19 @@ const onDialogOpenChange = (value: boolean): void => {
                                                     "
                                                 />
                                                 <MediaTray
-                                                    :items-only="threadActive !== index"
+                                                    :items-only="
+                                                        threadActive !== index
+                                                    "
                                                     :test-id-prefix="`composer-${group.anchor.id}-reply-${index}`"
                                                     :items="reply.media"
-                                                    :limits="mediaUploadLimits()"
+                                                    :limits="
+                                                        mediaUploadLimits()
+                                                    "
                                                     :uploader="
-                                                        replyUploaderFor(group, reply)
+                                                        replyUploaderFor(
+                                                            group,
+                                                            reply,
+                                                        )
                                                     "
                                                     :content-types="
                                                         editorContentTypes(
@@ -3260,8 +3291,10 @@ const onDialogOpenChange = (value: boolean): void => {
                                                     @edit="
                                                         openEditor(
                                                             {
-                                                                groupKey: group.key,
-                                                                replyKey: reply.key,
+                                                                groupKey:
+                                                                    group.key,
+                                                                replyKey:
+                                                                    reply.key,
                                                             },
                                                             $event.index,
                                                             $event.tab,
@@ -3283,11 +3316,15 @@ const onDialogOpenChange = (value: boolean): void => {
                                     <ComposerEditorToolbar
                                         :test-id-prefix="`composer-${group.anchor.id}`"
                                         :signatures="availableSignatures"
-                                        :media-disabled="!groupAcceptsMedia(group)"
+                                        :media-disabled="
+                                            !groupAcceptsMedia(group)
+                                        "
                                         :media-disabled-reason-key="
                                             groupMediaDisabledReasonKey(group)
                                         "
-                                        :poll-available="replyPollAvailable(group)"
+                                        :poll-available="
+                                            replyPollAvailable(group)
+                                        "
                                         :poll-disabled-reason-key="
                                             replyPollDisabledReasonKey(group)
                                         "
@@ -3311,13 +3348,20 @@ const onDialogOpenChange = (value: boolean): void => {
                                         @save-signature="saveSignature"
                                     >
                                         <CharacterCounter
-                                            v-if="activeRemaining(group) !== null"
+                                            v-if="
+                                                activeRemaining(group) !== null
+                                            "
                                             :data-testid="`composer-char-count-${group.anchor.id}`"
-                                            :exceeded="(activeRemaining(group) ?? 0) < 0"
+                                            :exceeded="
+                                                (activeRemaining(group) ?? 0) <
+                                                0
+                                            "
                                         >
                                             {{ activeRemaining(group) }}
                                         </CharacterCounter>
-                                        <template v-if="canAddThreadReply(group)">
+                                        <template
+                                            v-if="canAddThreadReply(group)"
+                                        >
                                             <Button
                                                 v-if="!hasThreadReplies(group)"
                                                 type="button"
@@ -3328,9 +3372,15 @@ const onDialogOpenChange = (value: boolean): void => {
                                                 :disabled="cropUploading"
                                                 @click="addThreadReply(group)"
                                             >
-                                                <IconCirclePlus class="size-4" />
+                                                <IconCirclePlus
+                                                    class="size-4"
+                                                />
                                                 <span data-single-line>{{
-                                                    $t(startThreadKey(group.platform))
+                                                    $t(
+                                                        startThreadKey(
+                                                            group.platform,
+                                                        ),
+                                                    )
                                                 }}</span>
                                             </Button>
                                             <Tooltip v-else>
@@ -3342,23 +3392,41 @@ const onDialogOpenChange = (value: boolean): void => {
                                                         class="ms-1 size-7 text-primary-text"
                                                         data-testid="thread-add-reply"
                                                         :aria-label="
-                                                            $t('posts.form.thread.add')
+                                                            $t(
+                                                                'posts.form.thread.add',
+                                                            )
                                                         "
-                                                        :disabled="cropUploading"
-                                                        @click="addThreadReply(group)"
+                                                        :disabled="
+                                                            cropUploading
+                                                        "
+                                                        @click="
+                                                            addThreadReply(
+                                                                group,
+                                                            )
+                                                        "
                                                     >
-                                                        <IconCirclePlus class="size-4" />
+                                                        <IconCirclePlus
+                                                            class="size-4"
+                                                        />
                                                     </Button>
                                                 </TooltipTrigger>
                                                 <TooltipContent
                                                     data-testid="thread-add-reply-tooltip"
                                                 >
-                                                    {{ $t('posts.form.thread.add') }}
+                                                    {{
+                                                        $t(
+                                                            'posts.form.thread.add',
+                                                        )
+                                                    }}
                                                 </TooltipContent>
                                             </Tooltip>
                                         </template>
                                         <CharacterCounter
-                                            v-if="(groupHashtagsRemaining(group) ?? -1) >= 0"
+                                            v-if="
+                                                (groupHashtagsRemaining(
+                                                    group,
+                                                ) ?? -1) >= 0
+                                            "
                                             :data-testid="`composer-hashtags-remaining-${group.anchor.id}`"
                                             data-single-line
                                         >
@@ -3408,15 +3476,25 @@ const onDialogOpenChange = (value: boolean): void => {
                                                     )
                                                 "
                                                 :platform-index="
-                                                    selectedAccounts.indexOf(account)
+                                                    selectedAccounts.indexOf(
+                                                        account,
+                                                    )
                                                 "
-                                                :platform-config="platformConfigs[account.id]"
+                                                :platform-config="
+                                                    platformConfigs[account.id]
+                                                "
                                                 :pinterest-boards="
-                                                    pinterestBoards[account.id] ??
-                                                    null
+                                                    pinterestBoards[
+                                                        account.id
+                                                    ] ?? null
                                                 "
                                                 :tiktok-creator-info="
                                                     tiktokCreatorInfos[
+                                                        account.id
+                                                    ] ?? null
+                                                "
+                                                :youtube-playlists="
+                                                    youtubePlaylists[
                                                         account.id
                                                     ] ?? null
                                                 "
@@ -3436,9 +3514,13 @@ const onDialogOpenChange = (value: boolean): void => {
                                         :account="group.anchor"
                                         :destination="groupDestination(group)"
                                         :platform-index="
-                                            selectedAccounts.indexOf(group.anchor)
+                                            selectedAccounts.indexOf(
+                                                group.anchor,
+                                            )
                                         "
-                                        :platform-config="platformConfigs[group.anchor.id]"
+                                        :platform-config="
+                                            platformConfigs[group.anchor.id]
+                                        "
                                         @update:meta="
                                             composition.setGroupOverride(
                                                 group.key,
@@ -3447,9 +3529,7 @@ const onDialogOpenChange = (value: boolean): void => {
                                             )
                                         "
                                         @link-facebook="
-                                            saveAndLinkFacebook(
-                                                group.anchor.id,
-                                            )
+                                            saveAndLinkFacebook(group.anchor.id)
                                         "
                                     />
                                 </template>
@@ -3484,7 +3564,9 @@ const onDialogOpenChange = (value: boolean): void => {
                         v-if="isDesktop && sidePanel === 'templates'"
                         @select="insertAssistantText"
                     />
-                    <template v-else-if="isDesktop && sidePanel === 'assistant'">
+                    <template
+                        v-else-if="isDesktop && sidePanel === 'assistant'"
+                    >
                         <h3
                             class="shrink-0 px-8 pt-[22px] pb-[18px] text-base leading-5 font-medium"
                         >
@@ -3536,7 +3618,9 @@ const onDialogOpenChange = (value: boolean): void => {
                                         data-testid="composer-preview-frame"
                                         :platform="group.platform"
                                         :social-account="group.anchor"
-                                        :content="groupDestination(group).content"
+                                        :content="
+                                            groupDestination(group).content
+                                        "
                                         :media="groupDestination(group).media"
                                         :content-type="
                                             groupDestination(group).content_type
@@ -3546,7 +3630,9 @@ const onDialogOpenChange = (value: boolean): void => {
                                             platformConfigs[group.anchor.id]
                                                 ?.publishConfig
                                         "
-                                        :replies-enabled="groupRepliesEnabled(group)"
+                                        :replies-enabled="
+                                            groupRepliesEnabled(group)
+                                        "
                                         :active-post="threadActive"
                                     />
                                 </section>
@@ -3574,7 +3660,9 @@ const onDialogOpenChange = (value: boolean): void => {
                                         platformConfigs[previewAccount.id]
                                             ?.publishConfig
                                     "
-                                    :replies-enabled="accountRepliesEnabled(previewAccount)"
+                                    :replies-enabled="
+                                        accountRepliesEnabled(previewAccount)
+                                    "
                                     :active-post="threadActive"
                                 />
                             </div>
@@ -3675,91 +3763,110 @@ const onDialogOpenChange = (value: boolean): void => {
                             >
                                 <ReuseScheduleMenu />
                             </PopoverContent>
-                        <Button
-                            v-if="sharedStep"
-                            type="button"
-                            size="lg"
-                            class="rounded-l-none rounded-r-xl max-sm:min-w-0 max-sm:flex-1"
-                            data-testid="composer-next"
-                            @click="customizeNetworks"
-                            >{{ $t('posts.composer.customize_networks')
-                            }}<IconArrowRight class="size-4"
-                        /></Button>
-                        <TooltipProvider
-                            v-else
-                            :delay-duration="150"
-                            :disabled="!canHover"
-                        >
-                            <Tooltip :disabled="!canHover || !blockingIssue">
-                                <TooltipTrigger as-child>
-                                    <Button
-                                        type="button"
-                                        size="lg"
-                                        class="rounded-l-none rounded-r-xl max-sm:min-w-0 max-sm:flex-1 aria-disabled:cursor-not-allowed aria-disabled:bg-border-strong aria-disabled:text-subtle-foreground aria-disabled:hover:bg-border-strong aria-disabled:active:translate-y-0"
-                                        data-testid="composer-submit"
-                                        :data-schedule-mode="scheduleMode"
-                                        :disabled="
-                                            !canSubmit ||
-                                            (scheduleMode === 'custom' &&
-                                                !composition.scheduledAt.value)
-                                        "
-                                        :aria-disabled="
-                                            hasBlockingIssues ? 'true' : undefined
-                                        "
-                                        @click="submitSelectedSchedule"
-                                        ><IconLoader2
-                                            v-if="submitting || cropUploading"
-                                            class="size-4 animate-spin"
-                                        />{{
-                                            requiresApproval
-                                                ? $t('posts.composer.request_approval')
-                                                : isQueueMode && !postId
-                                                ? isBatch
-                                                    ? $t('posts.composer.queue.add_many', {
-                                                          count: String(
-                                                              selectedAccounts.length,
-                                                          ),
-                                                      })
-                                                    : $t('posts.composer.queue.add')
-                                                : scheduleMode === 'now'
-                                                ? $t(
-                                                      isBatch
-                                                          ? 'posts.composer.publish_posts'
-                                                          : 'posts.composer.publish_now',
-                                                  )
-                                                : $t(
-                                                      isBatch
-                                                          ? 'posts.composer.schedule_posts'
-                                                          : 'posts.edit.schedule',
-                                                  )
-                                        }}</Button
-                                    >
-                                </TooltipTrigger>
-                                <TooltipContent
-                                    v-if="blockingIssue"
-                                    side="top"
-                                    data-testid="composer-blocked-tooltip"
+                            <Button
+                                v-if="sharedStep"
+                                type="button"
+                                size="lg"
+                                class="rounded-l-none rounded-r-xl max-sm:min-w-0 max-sm:flex-1"
+                                data-testid="composer-next"
+                                @click="customizeNetworks"
+                                >{{ $t('posts.composer.customize_networks')
+                                }}<IconArrowRight class="size-4"
+                            /></Button>
+                            <TooltipProvider
+                                v-else
+                                :delay-duration="150"
+                                :disabled="!canHover"
+                            >
+                                <Tooltip
+                                    :disabled="!canHover || !blockingIssue"
                                 >
-                                    {{
-                                        $t('posts.composer.blocked_tooltip', {
-                                            issue: $t(
-                                                blockingIssue.key,
-                                                blockingIssue.warning
-                                                    ? mediaWarningParams(
-                                                          blockingIssue.warning,
-                                                          blockingIssue.contentType,
-                                                          $t,
+                                    <TooltipTrigger as-child>
+                                        <Button
+                                            type="button"
+                                            size="lg"
+                                            class="rounded-l-none rounded-r-xl aria-disabled:cursor-not-allowed aria-disabled:bg-border-strong aria-disabled:text-subtle-foreground aria-disabled:hover:bg-border-strong aria-disabled:active:translate-y-0 max-sm:min-w-0 max-sm:flex-1"
+                                            data-testid="composer-submit"
+                                            :data-schedule-mode="scheduleMode"
+                                            :disabled="
+                                                !canSubmit ||
+                                                (scheduleMode === 'custom' &&
+                                                    !composition.scheduledAt
+                                                        .value)
+                                            "
+                                            :aria-disabled="
+                                                hasBlockingIssues
+                                                    ? 'true'
+                                                    : undefined
+                                            "
+                                            @click="submitSelectedSchedule"
+                                            ><IconLoader2
+                                                v-if="
+                                                    submitting || cropUploading
+                                                "
+                                                class="size-4 animate-spin"
+                                            />{{
+                                                requiresApproval
+                                                    ? $t(
+                                                          'posts.composer.request_approval',
                                                       )
-                                                    : blockingIssue.params,
-                                            ),
-                                            channel:
-                                                blockingIssue.account.display_name ||
-                                                blockingIssue.account.username,
-                                        })
-                                    }}
-                                </TooltipContent>
-                            </Tooltip>
-                        </TooltipProvider>
+                                                    : isQueueMode && !postId
+                                                      ? isBatch
+                                                          ? $t(
+                                                                'posts.composer.queue.add_many',
+                                                                {
+                                                                    count: String(
+                                                                        selectedAccounts.length,
+                                                                    ),
+                                                                },
+                                                            )
+                                                          : $t(
+                                                                'posts.composer.queue.add',
+                                                            )
+                                                      : scheduleMode === 'now'
+                                                        ? $t(
+                                                              isBatch
+                                                                  ? 'posts.composer.publish_posts'
+                                                                  : 'posts.composer.publish_now',
+                                                          )
+                                                        : $t(
+                                                              isBatch
+                                                                  ? 'posts.composer.schedule_posts'
+                                                                  : 'posts.edit.schedule',
+                                                          )
+                                            }}</Button
+                                        >
+                                    </TooltipTrigger>
+                                    <TooltipContent
+                                        v-if="blockingIssue"
+                                        side="top"
+                                        data-testid="composer-blocked-tooltip"
+                                    >
+                                        {{
+                                            $t(
+                                                'posts.composer.blocked_tooltip',
+                                                {
+                                                    issue: $t(
+                                                        blockingIssue.key,
+                                                        blockingIssue.warning
+                                                            ? mediaWarningParams(
+                                                                  blockingIssue.warning,
+                                                                  blockingIssue.contentType,
+                                                                  $t,
+                                                              )
+                                                            : blockingIssue.params,
+                                                    ),
+                                                    channel:
+                                                        blockingIssue.account
+                                                            .display_name ||
+                                                        blockingIssue.account
+                                                            .username,
+                                                },
+                                            )
+                                        }}
+                                    </TooltipContent>
+                                </Tooltip>
+                            </TooltipProvider>
                         </div>
                     </PopoverAnchor>
                 </Popover>
@@ -3823,7 +3930,10 @@ const onDialogOpenChange = (value: boolean): void => {
         v-model:open="unsplashOpen"
         @import-started="onLibraryImportStarted"
     />
-    <GiphyDialog v-model:open="giphyOpen" @import-started="onLibraryImportStarted" />
+    <GiphyDialog
+        v-model:open="giphyOpen"
+        @import-started="onLibraryImportStarted"
+    />
     <ComposerDiscardDialog
         v-model:open="unsavedChanges.confirming.value"
         :title="$t('common.unsaved_changes.title')"

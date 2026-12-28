@@ -5,7 +5,12 @@ import type {
 } from '@/types/analytics';
 import type { ContentTypeValue } from '@/types/app/content-type';
 import type { MediaItem } from '@/types/app/media';
-import type { PostOriginValue, PublishStatusValue, QueuePositionValue, ScheduleModeValue } from '@/types/app/post';
+import type {
+    PostOriginValue,
+    PublishStatusValue,
+    QueuePositionValue,
+    ScheduleModeValue,
+} from '@/types/app/post';
 import type { VerifiedBadge } from '@/types/app/social-account';
 import type { MissingPermissions } from '@/types/channel-permission';
 import type { PlatformValue } from '@/types/platform';
@@ -58,10 +63,21 @@ export interface UnavailablePostMetrics {
     reason: MetricsUnavailableReason;
 }
 
-export type PostCardMetrics = PublicationAnalyticsDetail | UnavailablePostMetrics;
+export type PostCardMetrics =
+    | PublicationAnalyticsDetail
+    | UnavailablePostMetrics;
 
 /** Why YouTube did not set the cover image of a live video as its thumbnail (`App\Enums\YouTube\ThumbnailWarning`). */
-export type YouTubeThumbnailWarning = 'forbidden' | 'daily_limit' | 'invalid_image' | 'failed';
+export type YouTubeThumbnailWarning =
+    | 'forbidden'
+    | 'daily_limit'
+    | 'invalid_image'
+    | 'failed';
+export type YouTubePlaylistWarning =
+    | 'not_found'
+    | 'forbidden'
+    | 'daily_limit'
+    | 'failed';
 
 export interface PostCardFailure {
     category?: string | null;
@@ -82,6 +98,7 @@ export interface PostCard {
     error_message?: string | null;
     failure?: PostCardFailure | null;
     youtube_thumbnail_warning: YouTubeThumbnailWarning | null;
+    youtube_playlist_warning: YouTubePlaylistWarning | null;
     /** Facebook kept its own cover on this video instead of the image picked for it (`FacebookCover::hasWarning()`). */
     facebook_cover_warning: boolean;
     /** Instagram returned no media id, so the first comment did not go out (`InstagramPublisher::COMMENT_SKIPPED`). */
@@ -148,7 +165,11 @@ export interface ScrollPostCards {
 
 export type PostCardMove = 'top' | 'up' | 'down';
 
-export type PostScheduleAction = 'draft' | 'publish_now' | 'queue_next' | 'queue_top';
+export type PostScheduleAction =
+    | 'draft'
+    | 'publish_now'
+    | 'queue_next'
+    | 'queue_top';
 
 export type PostCardMenuAction =
     | 'publish_now'

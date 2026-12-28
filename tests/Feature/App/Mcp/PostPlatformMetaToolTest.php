@@ -816,6 +816,68 @@ test('create post rejects an unknown youtube privacy status in MCP', function ()
     ])->assertHasErrors();
 });
 
+test('a youtube post takes, changes and clears its playlist in MCP', function () {
+    $account = SocialAccount::factory()->youtube()->create(['workspace_id' => $this->workspace->id]);
+
+    TryPostServer::actingAs($this->user)->tool(CreatePostTool::class, [
+        'content' => 'Short title',
+        'social_account_id' => $account->id,
+        'content_type' => ContentType::YouTubeShort->value,
+        'meta' => ['title' => 'Title', 'playlist_id' => 'PLtutorials_1'],
+    ])->assertOk();
+
+    $post = Post::where('social_account_id', $account->id)->sole();
+
+    expect($post->meta)->toEqual(['title' => 'Title', 'playlist_id' => 'PLtutorials_1']);
+
+    TryPostServer::actingAs($this->user)->tool(UpdatePostTool::class, [
+        'post_id' => $post->id,
+        'meta' => ['playlist_id' => 'PLother-2'],
+    ])->assertOk();
+
+    expect($post->fresh()->meta)->toEqual(['title' => 'Title', 'playlist_id' => 'PLother-2']);
+
+    TryPostServer::actingAs($this->user)->tool(UpdatePostTool::class, [
+        'post_id' => $post->id,
+        'meta' => ['playlist_id' => 'none'],
+    ])->assertOk();
+
+    expect($post->fresh()->meta)->toEqual(['title' => 'Title', 'playlist_id' => 'none']);
+
+    TryPostServer::actingAs($this->user)->tool(UpdatePostTool::class, [
+        'post_id' => $post->id,
+        'meta' => ['playlist_id' => null],
+    ])->assertOk();
+
+    expect($post->fresh()->meta)->toEqual(['title' => 'Title']);
+});
+
+test('create post refuses a youtube playlist id YouTube never makes in MCP', function (mixed $playlistId) {
+    $account = SocialAccount::factory()->youtube()->create(['workspace_id' => $this->workspace->id]);
+
+    TryPostServer::actingAs($this->user)->tool(CreatePostTool::class, [
+        'content' => 'Short title',
+        'social_account_id' => $account->id,
+        'content_type' => ContentType::YouTubeShort->value,
+        'meta' => ['playlist_id' => $playlistId],
+    ])->assertHasErrors();
+
+    expect(Post::where('social_account_id', $account->id)->exists())->toBeFalse();
+})->with([
+    'spaces' => 'PL with spaces',
+    'a url' => 'https://www.youtube.com/playlist?list=PL1',
+    'a list' => [['PL1']],
+]);
+
+test('the mcp post tools describe the youtube playlist id', function () {
+    TryPostServer::actingAs($this->user)
+        ->tool(CreatePostTool::class, [])
+        ->assertHasErrors();
+
+    expect((string) json_encode((new CreatePostTool)->toArray()))->toContain('playlist_id')
+        ->toContain('list-youtube-playlists-tool');
+});
+
 test('create post persists instagram options in MCP', function () {
     $instagram = SocialAccount::factory()->create(['workspace_id' => $this->workspace->id, 'platform' => Platform::Instagram]);
 

@@ -41,6 +41,7 @@ use App\Support\Social\PublishCheckpoint;
 use App\Support\Social\ThreadProgress;
 use App\Support\Social\TikTokPhotoDerivativeCleaner;
 use App\Support\Social\YouTubeCover;
+use App\Support\Social\YouTubePlaylist;
 use App\Support\ThreadReplies;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -246,6 +247,10 @@ class PublishToSocialPlatform implements ShouldBeUnique, ShouldQueue
             ResolveTikTokVideoId::dispatch($this->post)
                 ->delay(now()->addSeconds(ResolveTikTokVideoId::FIRST_CHECK_AFTER_SECONDS))
                 ->afterCommit();
+        }
+
+        if (YouTubePlaylist::isAwaitedBy($this->post)) {
+            AddYouTubeVideoToPlaylist::dispatch($this->post)->afterCommit();
         }
 
         if (YouTubeCover::isAwaitedBy($this->post)) {

@@ -25,6 +25,7 @@ use App\Exceptions\Social\LinkedInPublishException;
 use App\Exceptions\Social\SocialPublishException;
 use App\Exceptions\Social\YouTubePublishException;
 use App\Exceptions\TokenExpiredException;
+use App\Jobs\AddYouTubeVideoToPlaylist;
 use App\Jobs\DispatchWebhook;
 use App\Jobs\PublishToSocialPlatform;
 use App\Jobs\ResolveTikTokVideoId;
@@ -2692,6 +2693,50 @@ test('a youtube video published with a cover image sets it once youtube processe
 })->with([
     'with a cover image' => [true],
     'without one' => [false],
+]);
+
+test('a youtube video published with a playlist is added to it after the upload', function (array $meta, ?string $default, bool $adds) {
+    Event::fake();
+    Mail::fake();
+    Queue::fake([AddYouTubeVideoToPlaylist::class]);
+
+    $account = SocialAccount::factory()->youtube()->create([
+        'workspace_id' => $this->workspace->id,
+        'token_expires_at' => now()->addDay(),
+        'meta' => $default === null ? [] : ['youtube_default_playlist_id' => $default],
+    ]);
+    $this->post->update([
+        'media' => [[
+            'id' => 'video',
+            'path' => 'media/video.mp4',
+            'url' => 'https://example.com/media/video.mp4',
+            'type' => 'video',
+            'mime_type' => 'video/mp4',
+        ]],
+    ]);
+    $post = publishJobRetarget($this->post, $account, [
+        'content_type' => ContentType::YouTubeShort,
+        'publish_status' => PlatformStatus::Pending,
+        'meta' => $meta,
+    ]);
+
+    $publisher = Mockery::mock(YouTubePublisher::class);
+    $publisher->shouldReceive('publish')->once()->andReturn(['id' => 'short-id', 'url' => 'https://www.youtube.com/shorts/short-id']);
+    $publisher->shouldNotReceive('addToPlaylist');
+    $this->app->instance(YouTubePublisher::class, $publisher);
+
+    (new PublishToSocialPlatform($post))->handle();
+
+    expect($post->fresh()->publish_status)->toBe(PlatformStatus::Published);
+
+    $adds
+        ? Queue::assertPushedOn(Platform::YouTube->queue(), AddYouTubeVideoToPlaylist::class, fn (AddYouTubeVideoToPlaylist $job): bool => $job->post->is($post))
+        : Queue::assertNotPushed(AddYouTubeVideoToPlaylist::class);
+})->with([
+    'a picked playlist' => [['playlist_id' => 'PLpicked'], null, true],
+    'the channel default when none was picked' => [[], 'PLdefault', true],
+    'none picked over the channel default' => [['playlist_id' => 'none'], 'PLdefault', false],
+    'no playlist and no default' => [[], null, false],
 ]);
 
 test('a facebook reel published with a cover image sets it a minute later', function (ContentType $type, bool $hasCover, bool $sets) {
